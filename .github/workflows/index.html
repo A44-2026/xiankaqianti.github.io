@@ -1,0 +1,2123 @@
+# Sample workflow for building and deploying a Next.js site to GitHub Pages
+#<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HARDWIRE // 显卡天梯图 2014+ · 247 款显卡规格 / 矿卡概率 / 制程</title>
+<style>
+/* ============ HARDWIRE / GPU ARCHIVE ============ */
+:root{
+  --bg:#060a10; --panel:#0b121b; --panel2:#080f17; --panel3:#101b27;
+  --ink:#d7e9e4; --ink2:#9fb8b5; --muted:#6e8b8c; --faint:#47605f;
+  --line:#1b3040; --line2:#152533;
+  --accent:#00e5a0; --accent-soft:#062a22; --accent2:#00c8ff;
+  --nv:#a6ff00; --amd:#ff4d4d; --intel:#00c8ff; --other:#b98cff;
+  --risk5:#ff3b3b; --risk4:#ff7a1a; --risk3:#ffc400; --risk2:#00e08a; --risk1:#00a8c8;
+  --amber:#ffb000;
+  --grid:rgba(0,229,160,.045);
+  --mono:"Cascadia Code","Cascadia Mono","Consolas","JetBrains Mono","SFMono-Regular",Menlo,Consolas,"Microsoft YaHei",monospace;
+  --shadow:0 0 0 1px rgba(0,229,160,.04),0 6px 22px rgba(0,0,0,.5);
+  --glow:0 0 12px rgba(0,229,160,.22);
+  --radius:2px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--mono);font-size:13.5px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;letter-spacing:.01em;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:9998;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0px,rgba(0,0,0,.16) 1px,transparent 1px,transparent 3px);
+  opacity:.32;
+}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:9997;
+  background:radial-gradient(ellipse at 50% 0%,rgba(0,229,160,.055),transparent 62%);
+}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+a{color:var(--accent);text-decoration:none}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+::selection{background:rgba(0,229,160,.3);color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#060a10;border-left:1px solid var(--line)}
+::-webkit-scrollbar-thumb{background:#1e3a42;border:2px solid #060a10}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+/* ---------- 顶部系统状态栏 ---------- */
+.sysbar{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  background:#03070c;border-bottom:1px solid #164032;padding:6px 26px;
+  font-size:10.5px;letter-spacing:.12em;color:#5f8a80;text-transform:uppercase;
+  position:relative;z-index:60;
+}
+.sysbar .grp{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.sysbar b{color:var(--accent);font-weight:700}
+.sysbar .sep{color:#24483f}
+.sysbar .led{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 9px var(--accent);display:inline-block;animation:blink 2.4s infinite}
+@keyframes blink{0%,72%,100%{opacity:1}78%,88%{opacity:.25}}
+.sysbar .cursor{display:inline-block;width:6px;height:12px;background:var(--accent);vertical-align:-2px;animation:blink 1.1s steps(1) infinite}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;overflow:hidden;background:
+    linear-gradient(180deg,rgba(3,12,14,.2),rgba(6,10,16,.96)),
+    repeating-linear-gradient(90deg,rgba(0,229,160,.05) 0 1px,transparent 1px 64px),
+    #071018;
+  border-bottom:1px solid #1d4a3c;padding:26px 0 22px;
+}
+.hero::before{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.7;
+}
+.hero::after{
+  content:"";position:absolute;right:-90px;top:-120px;width:460px;height:460px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,229,160,.10),transparent 68%);pointer-events:none;
+}
+.wrap{max-width:1500px;margin:0 auto;padding:0 26px;position:relative;z-index:1}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:22px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--accent);border:1px solid #1d5a46;padding:4px 10px;background:rgba(0,229,160,.05);
+}
+.eyebrow i{width:5px;height:5px;background:var(--accent);display:block;box-shadow:0 0 8px var(--accent)}
+h1{
+  font-size:38px;line-height:1.1;margin:14px 0 6px;font-weight:700;letter-spacing:-.03em;
+  color:#eafff7;text-shadow:0 0 22px rgba(0,229,160,.28);
+}
+h1 span{color:var(--accent);font-weight:400}
+h1::before{content:"[ ";color:#2a6a55;font-weight:400}
+h1::after{content:" ]";color:#2a6a55;font-weight:400}
+.ascii{color:#2f7a63;font-size:11px;letter-spacing:.14em;margin:0 0 10px;white-space:pre-wrap;line-height:1.4}
+.sub{color:var(--ink2);max-width:900px;margin:0;font-size:13px;line-height:1.8}
+.sub b{color:var(--accent);font-weight:600}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.theme-btn,.hbtn{
+  background:rgba(0,229,160,.05);border:1px solid #1d5a46;color:var(--accent);
+  padding:8px 13px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;
+  transition:.16s;
+}
+.theme-btn:hover,.hbtn:hover{background:var(--accent);color:#04120d;box-shadow:var(--glow)}
+.theme-btn:active,.hbtn:active{transform:translateY(1px)}
+.stats{display:flex;gap:0;margin-top:22px;flex-wrap:wrap;border:1px solid var(--line);background:rgba(3,10,14,.6)}
+.stat{flex:1 1 150px;padding:11px 16px;border-right:1px solid var(--line);position:relative}
+.stat:last-child{border-right:0}
+.stat::before{content:"";position:absolute;left:0;top:0;width:14px;height:1px;background:var(--accent)}
+.stat b{display:block;font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.2;color:#eafff7}
+.stat small{color:var(--muted);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.stat .unit{color:var(--accent);font-size:11px;font-weight:400;margin-left:3px}
+
+/* ---------- 通用 ---------- */
+.notice{
+  background:linear-gradient(90deg,rgba(255,176,0,.07),rgba(3,10,14,.4));
+  border:1px solid #4a3a12;border-left:3px solid var(--amber);
+  padding:11px 15px;margin:16px 0 0;color:var(--ink2);font-size:11.5px;line-height:1.8;
+}
+.notice b{color:var(--amber);font-weight:700}
+.notice .prompt{color:var(--accent);margin-right:8px;letter-spacing:.04em}
+.panel{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow)}
+
+/* ---------- 控制栏 ---------- */
+.controls{
+  position:sticky;top:0;z-index:50;background:rgba(6,10,16,.95);
+  backdrop-filter:blur(10px);padding:12px 0 10px;border-bottom:1px solid var(--line);margin-top:16px;
+  box-shadow:0 8px 24px rgba(0,0,0,.45);
+}
+.ctrl-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.ctrl-row::before{
+  content:"FILTER//";color:var(--accent);font-size:10px;letter-spacing:.16em;
+  border:1px solid #1d5a46;padding:8px 9px;background:rgba(0,229,160,.05);white-space:nowrap;
+}
+.search{position:relative;flex:1 1 250px;max-width:360px}
+.search input{
+  width:100%;border:1px solid var(--line);background:#050b11;border-radius:0;
+  padding:8px 11px 8px 30px;outline:none;transition:.16s;font-size:12px;color:var(--ink);
+}
+.search input::placeholder{color:#4b6b68}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--glow)}
+.search svg{position:absolute;left:9px;top:9px;color:#4b7d70}
+select{
+  border:1px solid var(--line);background:#050b11;border-radius:0;padding:8px 28px 8px 10px;
+  outline:none;cursor:pointer;font-size:11px;appearance:none;color:var(--ink2);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2300e5a0' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 9px center;
+}
+select:hover,select:focus{border-color:var(--accent);color:var(--ink)}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line);background:#050b11;border-radius:0;padding:7px 11px;
+  font-size:10.5px;color:var(--ink2);transition:.15s;white-space:nowrap;letter-spacing:.06em;text-transform:uppercase;
+}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#04120d;font-weight:700;box-shadow:var(--glow)}
+.chip.nv.on{background:var(--nv);border-color:var(--nv);box-shadow:0 0 12px rgba(166,255,0,.3)}
+.chip.amd.on{background:var(--amd);border-color:var(--amd);box-shadow:0 0 12px rgba(255,77,77,.3)}
+.chip.intel.on{background:var(--intel);border-color:var(--intel);box-shadow:0 0 12px rgba(0,200,255,.3)}
+.chip.other.on{background:var(--other);border-color:var(--other);box-shadow:0 0 12px rgba(185,140,255,.3)}
+.toggle{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;color:var(--ink2);cursor:pointer;user-select:none;white-space:nowrap;letter-spacing:.06em}
+.toggle input{appearance:none;width:32px;height:16px;border:1px solid var(--line);border-radius:0;background:#050b11;position:relative;transition:.16s;cursor:pointer;margin:0}
+.toggle input:checked{background:var(--accent);border-color:var(--accent);box-shadow:var(--glow)}
+.toggle input::after{content:"";position:absolute;width:10px;height:10px;background:#4d6e69;top:2px;left:2px;transition:.16s}
+.toggle input:checked::after{left:18px;background:#04120d}
+.result-line{font-size:11px;color:var(--muted);margin-top:9px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;letter-spacing:.05em}
+.result-line b{color:var(--accent);font-weight:700}
+.link-btn{border:0;background:none;color:var(--accent);font-size:10.5px;padding:0;letter-spacing:.08em;text-transform:uppercase}
+.link-btn:hover{text-decoration:underline}
+
+/* ---------- 天梯 ---------- */
+.ladder-head{display:grid;grid-template-columns:104px repeat(3,1fr);gap:9px;margin:22px 0 9px;align-items:end}
+.ladder-head .axis{font-size:10px;color:var(--faint);letter-spacing:.16em;text-transform:uppercase}
+.brand-head{
+  display:flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid var(--line);
+  background:linear-gradient(90deg,rgba(0,229,160,.06),transparent);
+  font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);
+}
+.brand-head .dot{width:8px;height:8px;border-radius:0;box-shadow:0 0 8px currentColor}
+.brand-head small{font-weight:400;color:var(--faint);font-size:9.5px;margin-left:auto;letter-spacing:.08em}
+.tier{display:grid;grid-template-columns:104px repeat(3,1fr);gap:9px;margin-bottom:8px;align-items:stretch}
+.axis-cell{
+  border-right:1px solid var(--line);padding:10px 10px 10px 0;text-align:right;position:relative;
+  background:repeating-linear-gradient(0deg,transparent 0 11px,rgba(0,229,160,.05) 11px 12px);
+}
+.axis-cell::after{content:"";position:absolute;right:-3px;top:16px;width:5px;height:5px;background:var(--tier-color,#47605f);box-shadow:0 0 8px var(--tier-color,#47605f)}
+.axis-cell .lv{font-size:10px;font-weight:700;color:var(--tier-color,#47605f);letter-spacing:.16em}
+.axis-cell .nm{font-size:12px;font-weight:700;margin-top:2px;color:var(--ink)}
+.axis-cell .rg{font-size:9.5px;color:var(--faint);margin-top:2px;letter-spacing:.04em}
+.col{
+  background:rgba(5,11,17,.5);border:1px dashed #172b38;padding:7px;
+  display:flex;flex-direction:column;gap:6px;min-height:56px;
+}
+.col.has{border-style:solid;border-color:#1a3540}
+.col-empty{font-size:9.5px;color:#2c4a4a;letter-spacing:.14em;padding:6px 4px;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:6px}
+.card{
+  background:linear-gradient(180deg,rgba(16,27,39,.9),rgba(8,15,23,.9));
+  border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:0;
+  padding:8px 10px 7px;cursor:pointer;transition:.15s;position:relative;
+}
+.card::after{
+  content:"";position:absolute;right:0;top:0;width:8px;height:8px;
+  border-top:1px solid var(--brand);border-right:1px solid var(--brand);opacity:.55;
+}
+.card:hover{transform:translateY(-2px);border-color:var(--accent);border-left-color:var(--brand);box-shadow:0 0 0 1px rgba(0,229,160,.25),0 8px 22px rgba(0,0,0,.6);z-index:3}
+.card.picked{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--glow)}
+.card.soft{background:repeating-linear-gradient(135deg,#0b121b,#0b121b 6px,#0e1823 6px,#0e1823 12px)}
+.card-top{display:flex;align-items:baseline;gap:6px}
+.card .idx{font-size:9px;color:var(--faint);letter-spacing:.04em;flex:0 0 auto}
+.card .name{font-weight:700;font-size:12.5px;line-height:1.3;color:#e2f5ee;word-break:break-word}
+.card .yr{font-size:9.5px;color:var(--faint);margin-left:auto;white-space:nowrap}
+.card .spec{font-size:11px;color:var(--muted);margin-top:4px;display:flex;gap:8px;flex-wrap:wrap}
+.card .spec b{color:var(--ink);font-weight:700}
+.tagline{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.tag{font-size:9.5px;padding:1px 5px;border:1px solid #1d3540;background:#0a141d;color:#6e9a92;letter-spacing:.04em;white-space:nowrap}
+.tag.special{background:rgba(255,176,0,.08);color:var(--amber);border-color:#5a4310}
+.tag.unverified{background:rgba(185,140,255,.09);color:#c7a5ff;border-color:#4b3670}
+.risk{display:flex;align-items:center;gap:6px;margin-top:7px}
+.risk .track{flex:1;height:3px;background:#152532;min-width:24px;overflow:hidden}
+.risk .track i{display:block;height:100%}
+.risk .txt{font-size:10px;color:var(--muted);white-space:nowrap;padding-right:22px;letter-spacing:.02em}
+.addcmp{position:absolute;right:6px;bottom:5px;width:18px;height:18px;border:1px solid var(--line);background:#0a141d;color:var(--muted);font-size:12px;line-height:15px;text-align:center;opacity:0;transition:.15s;padding:0}
+.card:hover .addcmp{opacity:1}
+.addcmp:hover,.addcmp.on{background:var(--accent);border-color:var(--accent);color:#04120d}
+
+/* ---------- 特别收录 ---------- */
+.section-title{display:flex;align-items:center;gap:10px;margin:30px 0 10px;font-size:15px;font-weight:700;letter-spacing:.04em}
+.section-title::before{content:"//";color:var(--accent)}
+.section-title .bar{width:3px;height:16px;background:var(--accent);box-shadow:var(--glow)}
+.section-title small{font-weight:400;color:var(--muted);font-size:10.5px;letter-spacing:.04em}
+.mini-note{font-size:10.5px;color:var(--muted);margin:0 0 10px;letter-spacing:.03em}
+.special-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:7px;padding:12px}
+.special-grid .col{padding:0;border:0;background:transparent}
+
+/* ---------- 详情抽屉 ---------- */
+.overlay{position:fixed;inset:0;background:rgba(2,6,10,.76);z-index:80;opacity:0;pointer-events:none;transition:.22s;backdrop-filter:blur(2px)}
+.overlay.show{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;right:0;top:0;bottom:0;width:min(620px,100%);background:#070d14;z-index:90;
+  transform:translateX(102%);transition:transform .28s cubic-bezier(.2,.8,.3,1);
+  box-shadow:-14px 0 48px rgba(0,0,0,.7);overflow-y:auto;
+  border-left:1px solid var(--accent);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+.drawer.show{transform:translateX(0)}
+.dhead{background:rgba(7,14,21,.96);border-bottom:1px solid var(--line);padding:16px 22px 15px;position:sticky;top:0;z-index:3;backdrop-filter:blur(8px)}
+.dhead::before{content:"";position:absolute;left:0;top:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent)}
+.dhead .row1{display:flex;align-items:center;gap:9px;font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.brand-pill{font-size:10px;font-weight:700;color:#04120d;padding:3px 8px;letter-spacing:.08em}
+.close{margin-left:auto;border:1px solid var(--line);background:#0a141d;border-radius:0;width:26px;height:26px;font-size:16px;line-height:1;color:var(--muted)}
+.close:hover{background:var(--risk5);border-color:var(--risk5);color:#fff}
+.dhead h2{margin:9px 0 4px;font-size:21px;letter-spacing:-.02em;line-height:1.3;color:#eafff7;word-break:break-word}
+.dhead h2::before{content:"> ";color:var(--accent)}
+.dhead .meta{font-size:10.5px;color:var(--muted);letter-spacing:.04em}
+.dbody{padding:16px 22px 40px}
+.dblock{background:rgba(11,18,27,.94);border:1px solid var(--line);padding:14px 16px;margin-bottom:12px}
+.dblock h3{margin:0 0 12px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:8px}
+.dblock h3::before{content:"[";color:#2a6a55;font-weight:400}
+.dblock h3::after{content:"]";color:#2a6a55;font-weight:400;margin-left:auto;order:3}
+.perf-track{height:8px;background:#152532;position:relative;overflow:hidden;border:1px solid #1c3540}
+.perf-track i{display:block;height:100%;background:linear-gradient(90deg,#007a5c,var(--accent));box-shadow:0 0 12px rgba(0,229,160,.6)}
+.perf-labels{display:flex;justify-content:space-between;font-size:9.5px;color:var(--faint);margin-top:6px;gap:8px;flex-wrap:wrap}
+.perf-labels b{color:var(--accent)}
+.risk-hero{display:flex;gap:18px;align-items:center}
+.gauge{width:108px;height:108px;flex:0 0 108px;position:relative}
+.gauge svg{transform:rotate(-90deg)}
+.gauge .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gauge .val b{font-size:25px;line-height:1;font-weight:700;text-shadow:0 0 14px currentColor}
+.gauge .val small{font-size:9px;color:var(--faint);margin-top:3px;letter-spacing:.08em}
+.risk-info{flex:1;min-width:0}
+.risk-level{display:inline-block;font-size:10.5px;font-weight:700;padding:3px 9px;color:#04120d;margin-bottom:8px;letter-spacing:.1em}
+.risk-info p{margin:0;font-size:12px;color:var(--ink2);line-height:1.8}
+.era{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.era span{font-size:9.5px;background:#0a1822;border:1px solid #1d3e46;border-radius:0;padding:3px 7px;color:#7fb9ab;letter-spacing:.03em}
+.ai-warn{margin-top:11px;background:rgba(185,140,255,.07);border:1px solid #443166;padding:10px 12px;font-size:11px;color:#c9aaff;line-height:1.7}
+.ai-warn b{color:#dcc4ff}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.spec-row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed #172b38;font-size:11.5px}
+.spec-row .k{color:var(--muted);white-space:nowrap}
+.spec-row .v{font-weight:700;text-align:right;word-break:break-word;color:#d7f2e9}
+.spec-row .v b{color:var(--accent)}
+.group-title{grid-column:1/-1;font-size:9.5px;font-weight:700;color:var(--accent);letter-spacing:.16em;text-transform:uppercase;margin:12px 0 2px;padding-top:8px;border-top:1px solid var(--line)}
+.group-title:first-child{margin-top:0;padding-top:0;border-top:0}
+.note-box{background:#09141d;border:1px solid #1b3440;border-left:2px solid var(--accent2);padding:10px 12px;font-size:11px;color:var(--ink2);line-height:1.75;margin-top:11px}
+.note-box b{color:var(--accent2)}
+.checklist{list-style:none;padding:0;margin:0;counter-reset:ck}
+.checklist li{display:flex;gap:9px;padding:6px 0;border-bottom:1px dashed #172b38;font-size:11px;color:var(--ink2);line-height:1.7;counter-increment:ck}
+.checklist li:last-child{border-bottom:0}
+.checklist li::before{content:"[" counter(ck,decimal-leading-zero) "]";color:var(--accent);font-weight:700;flex:0 0 auto;font-size:10px;padding-top:1px}
+.rivals{display:flex;gap:6px;flex-wrap:wrap}
+.rival{border:1px solid var(--line);background:#0a141d;padding:6px 10px;font-size:10.5px;color:var(--ink2);transition:.15s}
+.rival:hover{border-color:var(--accent);color:var(--accent);box-shadow:var(--glow)}
+.dactions{display:flex;gap:8px;margin-top:4px}
+.btn-primary{flex:1;border:1px solid var(--accent);background:var(--accent);color:#04120d;padding:10px;font-weight:700;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+.btn-primary:hover{background:#00ffb3;box-shadow:var(--glow)}
+.btn-ghost{border:1px solid var(--line);background:#0a141d;color:var(--ink2);padding:10px 16px;font-size:11.5px;letter-spacing:.08em}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- 对比 ---------- */
+.cmpbar{
+  position:fixed;left:50%;bottom:18px;transform:translate(-50%,150%);background:#050d13;
+  border:1px solid var(--accent);z-index:70;box-shadow:0 0 24px rgba(0,229,160,.18),0 12px 40px rgba(0,0,0,.7);
+  display:flex;align-items:center;gap:10px;padding:10px 12px;transition:.28s;max-width:calc(100% - 24px);
+}
+.cmpbar.show{transform:translate(-50%,0)}
+.cmpslot{font-size:11.5px;min-width:148px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.cmpslot small{color:var(--faint);display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.cmpbar button{border:1px solid #1d5a46;background:rgba(0,229,160,.05);color:var(--accent);padding:7px 11px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.cmpbar button:hover{border-color:var(--accent)}
+.cmpbar button.solid{background:var(--accent);color:#04120d;font-weight:700}
+.cmpbar button:disabled{opacity:.35;cursor:not-allowed}
+.cmp-overlay{position:fixed;inset:0;background:rgba(2,6,10,.8);z-index:95;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}
+.cmp-overlay.show{display:flex}
+.cmp-modal{background:#070d14;border:1px solid var(--accent);width:min(900px,100%);max-height:88vh;overflow:auto;box-shadow:0 0 40px rgba(0,229,160,.15),var(--shadow-lg,0 20px 60px rgba(0,0,0,.7))}
+.cmp-modal header{padding:14px 20px;background:#0a141d;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:2}
+.cmp-modal header h3{margin:0;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.cmp-modal header h3::before{content:"// "}
+.cmp-table{width:100%;border-collapse:collapse;font-size:11.5px}
+.cmp-table th,.cmp-table td{padding:9px 14px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:top}
+.cmp-table th{background:#0a141d;font-weight:700;color:var(--ink);position:sticky;top:52px}
+.cmp-table td:first-child{color:var(--muted);width:150px;background:rgba(8,15,23,.7)}
+.cmp-table .win{color:var(--accent);font-weight:700}
+.cmp-inner{padding:0 0 10px}
+
+/* ---------- 页脚 ---------- */
+footer{margin:36px 0 28px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:10.5px;line-height:1.9;letter-spacing:.02em}
+footer b{color:var(--accent2)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0 4px;font-size:10px;color:var(--muted);letter-spacing:.04em}
+.legend i{display:inline-block;width:8px;height:8px;margin-right:5px;vertical-align:middle}
+.empty{text-align:center;padding:50px 20px;color:var(--muted);border:1px dashed var(--line)}
+.empty b{display:block;font-size:14px;color:var(--accent);margin-bottom:6px;letter-spacing:.06em}
+
+/* ---------- 浅色蓝图模式 ---------- */
+body.light{
+  --bg:#eef2f5;--panel:#ffffff;--panel2:#f7fafb;--panel3:#eaf0f3;
+  --ink:#10242a;--ink2:#33505a;--muted:#5a7780;--faint:#8aa1a8;
+  --line:#c6d8dc;--line2:#dbe6e9;--accent:#007a5c;--accent-soft:#dff5ec;--accent2:#0068a8;
+  --nv:#4d7a00;--amd:#c22b2b;--intel:#0068a8;--other:#6d45b8;
+  --grid:rgba(0,90,120,.055);--shadow:0 1px 3px rgba(16,36,42,.1);
+  --glow:0 0 10px rgba(0,122,92,.18);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+}
+body.light::before{opacity:.12}
+body.light::after{background:radial-gradient(ellipse at 50% 0%,rgba(0,122,92,.05),transparent 62%)}
+body.light .hero{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(226,238,240,.9)),repeating-linear-gradient(90deg,rgba(0,122,92,.05) 0 1px,transparent 1px 64px),#e3eef0;border-bottom-color:#7fb5a5}
+body.light h1{color:#0b2c27;text-shadow:none}
+body.light h1 span{color:#007a5c}
+body.light .ascii{color:#5d9a88}
+body.light .sub{color:#33505a}
+body.light .sysbar{background:#0b2026;border-bottom-color:#1d5a46}
+body.light .stat b{color:#0b2c27}
+body.light .card{background:linear-gradient(180deg,#fff,#f7fafb)}
+body.light .card .name{color:#10242a}
+body.light .card.soft{background:repeating-linear-gradient(135deg,#fff,#fff 6px,#f2f7f8 6px,#f2f7f8 12px)}
+body.light .col{background:rgba(255,255,255,.55);border-color:#c6d8dc}
+body.light .axis-cell{background:repeating-linear-gradient(0deg,transparent 0 11px,rgba(0,122,92,.05) 11px 12px)}
+body.light .brand-head{background:linear-gradient(90deg,rgba(0,122,92,.07),transparent)}
+body.light .search input,body.light select,body.light .chip,body.light .addcmp,body.light .close,body.light .btn-ghost,body.light .rival{background:#fff}
+body.light .controls{background:rgba(238,242,245,.95)}
+body.light .drawer{background:#f3f8f9;border-left-color:#007a5c}
+body.light .dhead{background:rgba(255,255,255,.96)}
+body.light .dhead h2,body.light .spec-row .v{color:#10242a}
+body.light .dblock,body.light .note-box{background:#fff}
+body.light .era span,body.light .cmpbar,body.light .cmp-modal,body.light .cmp-modal header{background:#fff}
+body.light .cmpbar{border-color:#007a5c}
+body.light .notice{background:linear-gradient(90deg,rgba(255,176,0,.1),#fff)}
+body.light .tag{background:#f2f7f8;border-color:#c6d8dc;color:#5a7780}
+
+@media(max-width:1100px){
+  .ladder-head,.tier{grid-template-columns:78px repeat(3,1fr);gap:7px}
+  .cards{grid-template-columns:1fr}
+  .axis-cell{padding-right:7px}
+}
+@media(max-width:760px){
+  .wrap{padding:0 13px}
+  .sysbar{padding:6px 13px;font-size:9.5px}
+  .sysbar .grp.opt{display:none}
+  h1{font-size:26px}
+  .ascii{font-size:9px}
+  .stats{gap:0}
+  .stat{flex:1 1 33%;padding:9px 11px;border-bottom:1px solid var(--line)}
+  .stat b{font-size:18px}
+  .hero-actions{justify-content:flex-start}
+  .ladder-head{display:none}
+  .tier{grid-template-columns:1fr;gap:5px;margin-bottom:14px}
+  .axis-cell{border-right:0;border-left:2px solid var(--tier-color,#47605f);text-align:left;padding:5px 0 5px 9px;background:none}
+  .axis-cell::after{display:none}
+  .axis-cell .nm{display:inline;font-size:11px;margin-left:8px}
+  .axis-cell .rg{display:inline;margin-left:8px}
+  .col{min-height:0}
+  .col::before{content:attr(data-brand);font-size:9px;font-weight:700;color:var(--faint);letter-spacing:.12em}
+  .col:empty{display:none}
+  .cards{grid-template-columns:1fr}
+  .spec-grid{grid-template-columns:1fr}
+  .risk-hero{flex-direction:column;align-items:flex-start}
+  .gauge{align-self:center}
+  .dbody,.dhead{padding-left:15px;padding-right:15px}
+  .cmpbar{flex-wrap:wrap;justify-content:center;gap:7px}
+  .cmpslot{min-width:120px}
+  .ctrl-row::before{display:none}
+  .search{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+/* ============ v2.7 视觉增强层 ============ */
+
+/* 顶部滚动进度 */
+.scroll-progress{
+  position:fixed;left:0;top:0;height:2px;width:0;z-index:200;pointer-events:none;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  box-shadow:0 0 12px var(--accent),0 0 3px var(--accent);
+  transition:width .1s linear;
+}
+
+/* HERO 下方数据遥测 */
+.telemetry{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:11px}
+.tm{
+  background:var(--panel);border:1px solid var(--line);padding:10px 13px 11px;position:relative;overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(0,229,160,.05);
+}
+.tm::before{content:"";position:absolute;left:0;top:0;width:18px;height:1px;background:var(--accent)}
+.tm::after{
+  content:"";position:absolute;right:-24px;bottom:-38px;width:90px;height:90px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,229,160,.07),transparent 70%);pointer-events:none;
+}
+.tm-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.tm-head b{color:var(--accent);font-size:11px;letter-spacing:.04em}
+.tm-bar{display:flex;height:8px;gap:2px;margin-top:10px;padding:1px;background:var(--panel2);border:1px solid var(--line2)}
+.tm-bar i{display:block;height:100%;min-width:2px;transition:width .5s cubic-bezier(.2,.8,.3,1);box-shadow:0 0 7px currentColor;opacity:.9}
+.tm-bar i:hover{opacity:1;filter:brightness(1.35)}
+.tm-legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:9.5px;color:var(--muted);letter-spacing:.03em}
+.tm-legend span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.tm-legend i{width:6px;height:6px;display:inline-block}
+.tm-legend b{color:var(--ink2);font-weight:700}
+body.light .tm{box-shadow:inset 0 1px 0 rgba(0,122,92,.06)}
+
+/* 右侧档位导航 */
+.tier-nav{
+  position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:48;
+  display:flex;flex-direction:column;gap:3px;padding:7px 6px;
+  background:rgba(6,12,18,.82);border:1px solid var(--line);backdrop-filter:blur(6px);
+  box-shadow:0 6px 22px rgba(0,0,0,.45);
+}
+.tier-nav::before{content:"TIER";writing-mode:vertical-rl;position:absolute;left:-16px;top:50%;transform:translateY(-50%);font-size:8px;letter-spacing:.24em;color:var(--faint)}
+.tier-nav button{
+  width:30px;height:21px;border:1px solid var(--line2);background:rgba(10,20,29,.8);color:var(--faint);
+  font-size:9px;letter-spacing:.06em;padding:0;transition:.16s;position:relative;
+}
+.tier-nav button:hover{border-color:var(--accent);color:var(--accent)}
+.tier-nav button.on{background:var(--accent);border-color:var(--accent);color:#04120d;font-weight:700;box-shadow:0 0 10px rgba(0,229,160,.4)}
+.tier-nav button::after{content:"";position:absolute;right:-7px;top:50%;width:6px;height:1px;background:var(--line)}
+.tier-nav button.on::after{background:var(--accent)}
+body.light .tier-nav{background:rgba(255,255,255,.9)}
+body.light .tier-nav button{background:#fff;color:var(--muted)}
+
+/* 品牌列头细色条 */
+.ladder-head .brand-head{position:relative;overflow:hidden}
+.ladder-head .brand-head::after{content:"";position:absolute;left:0;top:0;height:2px;width:100%;opacity:.75}
+.ladder-head .brand-head:nth-child(2)::after{background:var(--nv)}
+.ladder-head .brand-head:nth-child(3)::after{background:var(--amd)}
+.ladder-head .brand-head:nth-child(4)::after{background:var(--other)}
+.ladder-head .brand-head .dot{box-shadow:0 0 10px currentColor}
+
+/* 卡片层次 */
+.card{overflow:hidden}
+.card::before{
+  content:attr(data-vendor);position:absolute;right:8px;bottom:16px;
+  font-size:22px;font-weight:700;letter-spacing:.12em;line-height:1;
+  color:var(--brand);opacity:.055;pointer-events:none;z-index:0;
+}
+.card>.card-top,.card>.spec,.card>.tagline,.card>.risk{position:relative;z-index:1}
+.card .spec b.pi{color:var(--accent);text-shadow:0 0 8px rgba(0,229,160,.35)}
+.card .risk .track i{box-shadow:0 0 7px currentColor}
+.card::after{transition:.18s}
+.card:hover::after{width:14px;height:14px;opacity:1}
+.card:hover{border-top-color:var(--accent);border-right-color:var(--accent);border-bottom-color:var(--accent)}
+.card:hover .name{color:var(--accent);text-shadow:0 0 12px rgba(0,229,160,.25)}
+.card:hover::before{opacity:.1}
+.card.picked{background:linear-gradient(180deg,rgba(0,229,160,.09),rgba(8,15,23,.92))}
+
+/* 卡片入场 stagger */
+@keyframes cardIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.cards .card{animation:cardIn .32s cubic-bezier(.2,.8,.3,1) both}
+.cards .card:nth-child(1){animation-delay:.01s}.cards .card:nth-child(2){animation-delay:.04s}
+.cards .card:nth-child(3){animation-delay:.07s}.cards .card:nth-child(4){animation-delay:.10s}
+.cards .card:nth-child(5){animation-delay:.13s}.cards .card:nth-child(6){animation-delay:.16s}
+.cards .card:nth-child(7){animation-delay:.19s}.cards .card:nth-child(8){animation-delay:.22s}
+.cards .card:nth-child(n+9){animation-delay:.25s}
+
+/* 空列质感 */
+.col-empty{
+  background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(0,229,160,.025) 5px 10px);
+  border:1px dashed rgba(0,229,160,.12);margin:auto 0;
+}
+
+/* 档位轴线渐隐 */
+.axis-cell .lv{text-shadow:0 0 10px currentColor;opacity:.92}
+.tier:hover .axis-cell{border-right-color:var(--tier-color,#47605f)}
+
+/* 详情：遥测头 / 表 / 清单 */
+.dhead{box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.dhead::after{
+  content:"● TELEMETRY ACTIVE";position:absolute;right:22px;bottom:8px;
+  font-size:8.5px;letter-spacing:.14em;color:var(--accent);opacity:.55;
+}
+body.light .dhead::after{color:var(--accent)}
+.gauge svg circle:nth-child(2){opacity:.35}
+.dblock{transition:border-color .18s,box-shadow .18s}
+.dblock:hover{border-color:#25545a;box-shadow:0 0 0 1px rgba(0,229,160,.06)}
+.spec-row{transition:background .15s}
+.spec-row:hover{background:rgba(0,229,160,.05)}
+.spec-row .v b{text-shadow:0 0 9px rgba(0,229,160,.3)}
+.checklist li{cursor:pointer;transition:.15s;user-select:none}
+.checklist li:hover{background:rgba(0,229,160,.045);padding-left:5px}
+.checklist li::before{transition:.15s}
+.checklist li.done{opacity:.4;text-decoration:line-through}
+.checklist li.done::before{content:"[OK]";color:var(--risk2)}
+.risk-level{box-shadow:0 0 14px currentColor}
+.ai-warn{border-left:2px solid #b98cff}
+
+/* 全局柔和过渡与页脚 */
+body,body .hero,body .controls,body .drawer,body .panel,body .card,body .dblock{
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease;
+}
+footer{border-top:1px solid var(--line);padding-top:20px;position:relative}
+footer::before{content:"// END OF ARCHIVE";display:block;color:var(--accent);font-size:9.5px;letter-spacing:.2em;margin-bottom:10px;opacity:.7}
+.legend{padding:9px 12px;background:var(--panel);border:1px solid var(--line)}
+.section-title{letter-spacing:.08em}
+
+@media(max-width:1240px){.tier-nav{display:none}}
+@media(max-width:760px){
+  .telemetry{grid-template-columns:1fr}
+  .card::before{font-size:18px}
+  .dhead::after{display:none}
+}
+/* ============ v2.7.1 精修 ============ */
+.telemetry{counter-reset:tm}
+.tm{padding:12px 14px 13px;transition:border-color .18s,box-shadow .18s}
+.tm:hover{border-color:#2a5a55;box-shadow:inset 0 1px 0 rgba(0,229,160,.12),0 0 18px rgba(0,229,160,.06)}
+.tm::before{width:26px;height:2px}
+.tm-head{font-size:10px}
+.tm-head b{font-size:12px}
+.tm-head::before{counter-increment:tm;content:"0" counter(tm) " /";color:var(--accent);font-weight:700;margin-right:6px;letter-spacing:.06em}
+.tm-bar{height:10px;margin-top:11px}
+.tm-legend{font-size:10px;gap:11px;margin-top:9px}
+.tier-nav{right:16px;padding:9px 7px;gap:4px}
+.tier-nav button{width:34px;height:23px;font-size:10px}
+.gauge svg circle:nth-child(2){stroke:rgba(0,229,160,.55);opacity:1}
+.notice .prompt{font-weight:700;letter-spacing:.06em;margin-right:11px}
+.checklist li:hover{background:rgba(0,229,160,.06)}
+@media(max-width:760px){.tm-head::before{content:""}}
+/* ============ v2.8 模式切换 UI ============ */
+.mode-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  margin:14px 0 0;padding:10px 14px;background:var(--panel);
+  border:1px solid var(--line);border-left:3px solid var(--accent);
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.mode-bar::after{
+  content:"";position:absolute;right:-30px;top:-60px;width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,229,160,.06),transparent 70%);pointer-events:none;
+}
+.mb-label{font-size:10px;letter-spacing:.18em;color:var(--accent);font-weight:700;text-transform:uppercase;white-space:nowrap}
+.mode-switch{display:inline-flex;border:1px solid var(--line);background:var(--panel2);padding:3px;gap:3px}
+.mode-switch button{
+  border:1px solid transparent;background:transparent;color:var(--ink2);
+  padding:7px 15px;font-size:11.5px;letter-spacing:.06em;white-space:nowrap;transition:.18s;
+}
+.mode-switch button:hover{color:var(--accent);border-color:var(--line)}
+.mode-switch button.on{
+  background:var(--accent);color:#04120d;border-color:var(--accent);font-weight:700;
+  box-shadow:0 0 14px rgba(0,229,160,.35);
+}
+.mb-desc{font-size:11px;color:var(--muted);flex:1 1 260px;letter-spacing:.02em}
+.mb-key{font-size:9.5px;color:var(--faint);border:1px solid var(--line);padding:3px 7px;letter-spacing:.08em;white-space:nowrap}
+body.light .mode-switch button.on{color:#fff}
+
+/* RT 模式：紫 / 青霓虹，与光栅绿明显区分 */
+body.mode-rt{
+  --accent:#b98cff;--accent2:#00c8ff;--accent-soft:#251a3d;
+  --grid:rgba(185,140,255,.055);
+}
+body.mode-rt.light{--accent:#7a3fd6;--accent2:#0068a8}
+body.mode-rt .hero{
+  background:linear-gradient(180deg,rgba(10,4,22,.25),rgba(7,8,16,.96)),
+    repeating-linear-gradient(90deg,rgba(185,140,255,.055) 0 1px,transparent 1px 64px),#0b0716;
+  border-bottom-color:#4b3670;
+}
+body.mode-rt .hero::before{background:linear-gradient(90deg,transparent,#b98cff,transparent)}
+body.mode-rt .hero::after{background:radial-gradient(circle,rgba(185,140,255,.12),transparent 68%)}
+body.mode-rt h1{text-shadow:0 0 24px rgba(185,140,255,.35)}
+body.mode-rt h1 span,body.mode-rt .eyebrow{color:#c9a5ff}
+body.mode-rt .eyebrow{border-color:#4b3670;background:rgba(185,140,255,.07)}
+body.mode-rt .eyebrow i{background:#c9a5ff;box-shadow:0 0 9px #c9a5ff}
+body.mode-rt .sysbar{border-bottom-color:#3b2b5e}
+body.mode-rt .sysbar b,body.mode-rt .sysbar .led{color:#c9a5ff}
+body.mode-rt .sysbar .led{background:#c9a5ff;box-shadow:0 0 9px #c9a5ff}
+body.mode-rt .sysbar .cursor{background:#c9a5ff}
+body.mode-rt .mode-switch button.on{background:#b98cff;border-color:#b98cff;box-shadow:0 0 16px rgba(185,140,255,.45)}
+body.mode-rt .stat::before,body.mode-rt .tm::before,body.mode-rt .section-title .bar{background:#b98cff}
+body.mode-rt .perf-track i{background:linear-gradient(90deg,#5b2a9c,#b98cff);box-shadow:0 0 12px rgba(185,140,255,.6)}
+body.mode-rt .gauge svg circle:nth-child(2){stroke:rgba(185,140,255,.6)}
+body.mode-rt .ai-warn{background:rgba(185,140,255,.09);border-color:#4b3670;color:#d9c2ff}
+body.mode-rt .card:hover{border-top-color:#b98cff;border-right-color:#b98cff;border-bottom-color:#b98cff}
+body.mode-rt .card:hover .name{color:#c9a5ff;text-shadow:0 0 12px rgba(185,140,255,.3)}
+body.mode-rt .card.picked{background:linear-gradient(180deg,rgba(185,140,255,.10),rgba(8,15,23,.92))}
+body.mode-rt .col-empty{border-color:rgba(185,140,255,.14);background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(185,140,255,.028) 5px 10px)}
+body.mode-rt .notice{background:linear-gradient(90deg,rgba(185,140,255,.08),rgba(3,10,14,.4));border-left-color:#b98cff}
+body.mode-rt .notice b{color:#c9a5ff}
+body.mode-rt .spec-row:hover,body.mode-rt .checklist li:hover{background:rgba(185,140,255,.06)}
+body.mode-rt .dblock:hover{border-color:#4b3670;box-shadow:0 0 0 1px rgba(185,140,255,.07)}
+body.mode-rt .dhead{border-color:var(--line)}
+body.mode-rt .tier-nav button.on{background:#b98cff;border-color:#b98cff;box-shadow:0 0 10px rgba(185,140,255,.45)}
+
+@media(max-width:760px){
+  .mode-bar{gap:9px;padding:9px 11px}
+  .mode-switch{width:100%}
+  .mode-switch button{flex:1;padding:7px 8px;font-size:10.5px}
+  .mb-desc{flex:1 1 100%;font-size:10px}
+  .mb-key{display:none}
+}
+/* ============ v2.9 分辨率模式 UI ============ */
+.mb-sep{color:var(--line);font-size:15px;user-select:none}
+.res-switch button{min-width:56px;text-align:center}
+.res-switch button[data-res="fhd"].on{background:var(--accent);border-color:var(--accent);color:#04120d}
+.res-switch button[data-res="qhd"].on{background:#00c8ff;border-color:#00c8ff;color:#04120d;box-shadow:0 0 14px rgba(0,200,255,.4)}
+.res-switch button[data-res="uhd"].on{background:#ffb000;border-color:#ffb000;color:#231500;box-shadow:0 0 14px rgba(255,176,0,.4)}
+.res-switch button[data-res="fuhd"].on{background:#ff4d9d;border-color:#ff4d9d;color:#fff;box-shadow:0 0 14px rgba(255,77,157,.4)}
+
+/* 分辨率只改副强调色 / 装饰，主色仍由性能模式决定 */
+body.res-qhd{--accent2:#00c8ff}
+body.res-uhd{--accent2:#ffb000}
+body.res-fuhd{--accent2:#ff4d9d}
+body.res-qhd .hero::before{background:linear-gradient(90deg,transparent,#00c8ff,transparent)}
+body.res-uhd .hero::before{background:linear-gradient(90deg,transparent,#ffb000,transparent)}
+body.res-fuhd .hero::before{background:linear-gradient(90deg,transparent,#ff4d9d,transparent)}
+body.res-qhd .mode-bar{border-right:3px solid #00c8ff}
+body.res-uhd .mode-bar{border-right:3px solid #ffb000}
+body.res-fuhd .mode-bar{border-right:3px solid #ff4d9d}
+body.res-qhd .sysbar b{color:#7fe3ff}
+body.res-uhd .sysbar b{color:#ffd27a}
+body.res-fuhd .sysbar b{color:#ff9ac7}
+body.res-qhd .section-title .bar{background:#00c8ff}
+body.res-uhd .section-title .bar{background:#ffb000}
+body.res-fuhd .section-title .bar{background:#ff4d9d}
+
+/* 详情：分辨率曲线 */
+.res-curve{display:flex;flex-direction:column;gap:5px;margin-bottom:13px}
+.res-row{display:flex;align-items:center;gap:9px;padding:3px 5px;border:1px solid transparent}
+.res-row.on{background:rgba(0,229,160,.055);border-color:var(--line)}
+.res-row .rk{width:44px;flex:0 0 44px;font-size:10px;color:var(--muted);letter-spacing:.08em}
+.res-row.on .rk{color:var(--accent);font-weight:700}
+.rtrack{flex:1;height:6px;background:var(--panel2);border:1px solid var(--line2);overflow:hidden;min-width:40px}
+.rtrack i{display:block;height:100%;opacity:.9;box-shadow:0 0 8px currentColor}
+.res-row .rv{width:82px;flex:0 0 82px;text-align:right;font-size:10.5px;color:var(--ink2)}
+.res-row .rv em{font-style:normal;color:var(--faint);font-size:9.5px}
+
+@media(max-width:760px){
+  .mb-sep{display:none}
+  .res-switch{width:100%}
+  .res-switch button{flex:1;min-width:0;padding:7px 4px;font-size:10px}
+}
+.res-curve-hint{font-size:9px;color:var(--faint);letter-spacing:.12em;margin-bottom:8px;text-transform:uppercase}
+/* ============ v3.0 制程工艺 UI ============ */
+.telemetry{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1240px){.telemetry{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.telemetry{grid-template-columns:1fr}}
+
+.proc-chip{
+  font-size:9px;padding:0 4px;border:1px solid #2a4a52;color:#8fc4c0;
+  background:rgba(0,229,160,.06);letter-spacing:.04em;white-space:nowrap;
+}
+body.mode-rt .proc-chip{border-color:#4b3670;color:#c9a5ff;background:rgba(185,140,255,.07)}
+body.light .proc-chip{border-color:#b9ced2;color:#3d6b70;background:#eef6f6}
+
+.proc-steps{display:flex;gap:3px;flex-wrap:wrap;margin:12px 0 2px}
+.proc-steps .ps{
+  font-size:9px;padding:3px 5px;border:1px solid var(--line);color:var(--faint);
+  background:var(--panel2);letter-spacing:.02em;white-space:nowrap;
+}
+.proc-steps .ps.on{
+  background:var(--accent);border-color:var(--accent);color:#04120d;font-weight:700;
+  box-shadow:0 0 10px rgba(0,229,160,.35);
+}
+body.mode-rt .proc-steps .ps.on{box-shadow:0 0 10px rgba(185,140,255,.45)}
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+<nav class="tier-nav" id="tierNav" aria-label="档位导航"></nav>
+<div class="sysbar">
+  <div class="grp">
+    <span class="led"></span><span>SYS://GPU_ARCHIVE</span>
+    <span class="sep">│</span><span>UPLINK <b>OK</b></span>
+    <span class="sep">│</span><span>LOCAL_DB <b>MOUNTED</b></span>
+    <span class="sep">│</span><span id="sysClock">--:--:-- UTC+8</span>
+  </div>
+  <div class="grp opt">
+    <span>BUILD STABLE</span><span class="sep">│</span>
+    <span id="sysCount">0000 RECORDS</span><span class="sep">│</span>
+    <span id="sysMode">MODE RASTER</span><span class="sep">│</span>
+    <span id="sysRes">RES 1080P</span><span class="sep">│</span>
+    <span>RENDER <b>EDGE/CHROMIUM</b></span><span class="sep">│</span><span class="cursor"></span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow"><i></i> GPU LADDER / 2014—2026 / HARDWIRE MODE</div>
+        <h1>显卡天梯图<span>_2014+</span></h1>
+        <pre class="ascii">┌─ RASTER_PERF_INDEX [RTX3060=100] ── VRAM_SPEC ── SHADER_COUNT ── MINING_RISK ─┐
+└─ CLICK ANY MODULE TO OPEN FULL TELEMETRY · SELECT TWO MODULES TO DIFF ────────┘</pre>
+        <p class="sub">按光栅游戏性能分档排列，收录 <b>2014 年至今</b> 的主流型号，以及地区特供、OEM 马甲、纯矿卡、专业工作站卡、国产 GPU 等小众型号。点击任意模块调出完整遥测：显存规格、流处理器数量、矿卡概率与历史依据。</p>
+      </div>
+      <div class="hero-actions">
+        <button class="theme-btn" id="themeBtn" type="button">◐ 蓝图模式</button>
+        <button class="hbtn" id="exportBtn" type="button">↓ 导出 CSV</button>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="telemetry" id="telemetry"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="notice">
+    <span class="prompt">root@gpu-archive:~$ </span><b>数据口径：</b>收录 2014 年 1 月起发布的桌面独立显卡（含显卡规格未公开的国产型号，参数标记为「未公开」）；规格以公版 / 参考设计为准，非公版可能不同。本站提供两个性能模式：<b>光栅基准</b>（1080p 原生光栅，RTX 3060 = 100）与 <b>RT + DLSS/FSR</b>（计入硬件光追开销、超分与帧生成后的感知帧率，按架构代际推算）。叠加 1080p / 2K / 4K / 8K 画质档位后，按像素量、显存与带宽推算高分辨率衰减。所有指数均为分档排序用的经验估算，非实测帧率；制程信息按架构与核心代号推断，等效节点不代表实际栅极尺寸。<b>矿卡概率是基于型号历史用途的群体估计</b>，用于提示二手风险，不是对某一张实卡的鉴定结论，请以实物检测为准。标注「待核实」的新型号规格来自第三方公开汇总，可能与实际零售产品有出入。
+  </div>
+
+  <div class="mode-bar" id="modeBar">
+  <span class="mb-label">PERF_MODE //</span>
+  <div class="mode-switch" id="modeSwitch">
+    <button type="button" data-mode="raster" class="on">▣ 光栅基准</button>
+    <button type="button" data-mode="rt">◈ RT + DLSS/FSR</button>
+  </div>
+  <span class="mb-sep">│</span>
+  <span class="mb-label">RES_MODE //</span>
+  <div class="mode-switch res-switch" id="resSwitch">
+    <button type="button" data-res="fhd" class="on">1080p</button>
+    <button type="button" data-res="qhd">2K</button>
+    <button type="button" data-res="uhd">4K</button>
+    <button type="button" data-res="fuhd">8K</button>
+  </div>
+  <span class="mb-desc" id="modeDesc">光栅基准 @ 1080P · 原生光栅 · 归一化分档 · 非实测</span>
+  <span class="mb-key">[M] 性能 · [R / 1-4] 画质</span>
+</div>
+
+<section class="controls" id="controls">
+    <div class="ctrl-row">
+      <div class="search">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="q" type="search" placeholder="搜索型号 / 架构 / 核心代号…" autocomplete="off">
+      </div>
+      <div class="chips" id="brandChips"></div>
+      <select id="catSel" aria-label="型号分类"></select>
+      <select id="yearSel" aria-label="发布年代"></select>
+      <select id="vramSel" aria-label="显存容量"></select>
+      <select id="procSel" aria-label="制程节点"></select>
+      <select id="sortSel" aria-label="排序方式">
+        <option value="ladder">按天梯排序</option>
+        <option value="riskDesc">矿卡概率：高 → 低</option>
+        <option value="riskAsc">矿卡概率：低 → 高</option>
+        <option value="yearDesc">发布年份：新 → 旧</option>
+        <option value="yearAsc">发布年份：旧 → 新</option>
+        <option value="sp">流处理器数量</option>
+        <option value="procAsc">制程节点：先进 → 落后</option>
+      </select>
+      <label class="toggle"><input type="checkbox" id="lowRisk"> 只看低矿卡风险</label>
+    </div>
+    <div class="result-line">
+      <span id="resultText">—</span>
+      <button class="link-btn" id="resetBtn" type="button">重置全部筛选</button>
+    </div>
+  </section>
+
+  <div class="ladder-head">
+    <div class="axis">性能档位 / 指数</div>
+    <div class="brand-head"><span class="dot" style="background:var(--nv)"></span>NVIDIA <small>CUDA 核心</small></div>
+    <div class="brand-head"><span class="dot" style="background:var(--amd)"></span>AMD <small>流处理器</small></div>
+    <div class="brand-head"><span class="dot" style="background:var(--other)"></span>Intel · 国产 · 其他 <small>着色单元 / 其他</small></div>
+  </div>
+
+  <main id="ladder"></main>
+
+  <h2 class="section-title"><span class="bar"></span>特别收录 · 不参与游戏天梯 <small>纯矿卡 / 无显示输出 / 性能口径不可比</small></h2>
+  <p class="mini-note">这些型号没有官方显示输出或不面向游戏市场，无法给出可比的光栅性能指数，因此单独列出。点击仍可查看完整规格与矿卡 / 算力负载分析。</p>
+  <div class="panel special-grid" id="special"></div>
+
+  <div class="legend" id="legend"></div>
+
+  <footer>
+    <b>关于矿卡概率模型</b>：综合 ① 型号发布年份与生命周期 ② 显存容量 / 带宽对 Ethash、Scrypt、Equihash、KawPow 等算法的适配度 ③ 同期矿场主流选型 ④ 二手市场流通特征 四项推断。关键时间节点：2016–2018 以太坊第一波、2020–2022.09 第二波（含 LHR 限算力卡转挖其他币种）、2022 年 9 月 The Merge 后 ETH 转 PoS。2023 年起，24GB 以上大显存卡更多面临本地 AI 推理 / 训练的高负载二手风险，页面单独标注。<br>
+    <b>免责声明</b>：本站为资料整理与风险评估工具，所有规格与性能指数仅供参考，不构成购买建议；实测性能受驱动、平台、分辨率与游戏影响。型号众多，个别参数可能存在偏差，欢迎按需直接修改本文件顶部的数据数组。<br>
+    <span id="footerStat"></span>
+    <br><b>性能模式：</b>「光栅基准」为 1080p 原生光栅经验归一化（RTX 3060 = 100）；「RT + DLSS/FSR」在此基础上按架构代际计入硬件光追开销、DLSS / FSR / XeSS 超分与帧生成增益，同样以 RTX 3060 = 100 归一化。两者均为分档排序用的估算值，不是实测帧率，实际表现受游戏支持、画质、分辨率与驱动影响极大。按 <b>M</b> 或顶部开关切换，也可用 <b>?mode=rt</b> 直达；画质档位按 <b>R</b> 或数字键 <b>1–4</b> 切换，<b>?res=4k</b> 可直达 4K。每个「性能模式 × 分辨率」组合各自归一化到该组合最强卡 = 400，因此十档天梯在任何组合下都均衡；高分辨率按像素量幂律（原生 α=0.85 / 超分 α=0.55）与显存、带宽达标情况折减。制程信息按架构与核心代号映射到代工厂、工艺节点与等效节点，并补充公开资料中的晶体管数与核心面积，未收录者显示「未公开」。
+  </footer>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="显卡详情"></aside>
+
+<div class="cmpbar" id="cmpbar">
+  <div class="cmpslot" id="cmpA"><small>对比位 A</small>未选择</div>
+  <div class="cmpslot" id="cmpB"><small>对比位 B</small>未选择</div>
+  <button type="button" id="cmpGo" class="solid" disabled>开始对比</button>
+  <button type="button" id="cmpClear">清空</button>
+</div>
+<div class="cmp-overlay" id="cmpOverlay"><div class="cmp-modal" id="cmpModal"></div></div>
+
+<script>
+/* =========================================================================
+   数据字典
+   n 型号 | b 品牌 | y 年份 | s 系列 | a 架构 | c 核心代号
+   sp 流处理器数量 | v 显存GB | mt 显存类型 | bus 位宽 | bw 带宽GB/s | ms 显存速率Gbps
+   clk 基础频率MHz | bst 加速频率MHz | tdp 整板功耗W | proc 制程
+   p 性能指数(RTX 3060=100，null 表示不参与天梯) | m 矿卡概率0-100 | ai 算力/AI高负载风险0-3
+   t 标签数组 | note 备注 | mr 自定义矿卡依据 | uv 规格待核实 | soft 性能口径不可比
+   ========================================================================= */
+const DATA = [
+/* ---------- NVIDIA · Maxwell / Pascal / Volta ---------- */
+{n:'GeForce GTX 750 Ti',b:'NVIDIA',y:2014,s:'GTX 700',a:'Maxwell 1',c:'GM107',sp:640,v:2,mt:'GDDR5',bus:128,bw:86,ms:5.4,clk:1020,bst:1085,tdp:60,proc:'28nm',p:25,m:5,t:['主流'],note:'首代 Maxwell，无需外接供电的能效神卡，2014 年网吧与老平台升级常客。'},
+{n:'GeForce GTX 750',b:'NVIDIA',y:2014,s:'GTX 700',a:'Maxwell 1',c:'GM107',sp:512,v:1,mt:'GDDR5',bus:128,bw:80,ms:5.0,clk:1020,bst:1085,tdp:55,proc:'28nm',p:20,m:4,t:['主流']},
+{n:'GeForce GTX 970',b:'NVIDIA',y:2014,s:'GTX 900',a:'Maxwell 2',c:'GM204',sp:1664,v:4,mt:'GDDR5',bus:256,bw:224,ms:7.0,clk:1050,bst:1178,tdp:145,proc:'28nm',p:62,m:20,t:['主流'],note:'著名的 3.5GB + 0.5GB 显存分区争议：最后 512MB 带宽明显下降，高纹理负载下容易掉帧。'},
+{n:'GeForce GTX 980',b:'NVIDIA',y:2014,s:'GTX 900',a:'Maxwell 2',c:'GM204',sp:2048,v:4,mt:'GDDR5',bus:256,bw:224,ms:7.0,clk:1126,bst:1216,tdp:165,proc:'28nm',p:75,m:18,t:['主流']},
+{n:'GeForce GTX 960',b:'NVIDIA',y:2015,s:'GTX 900',a:'Maxwell 2',c:'GM206',sp:1024,v:2,mt:'GDDR5',bus:128,bw:112,ms:7.0,clk:1127,bst:1178,tdp:120,proc:'28nm',p:42,m:12,t:['主流'],note:'市面大量 4GB 非公版，显存位宽仍为 128bit。'},
+{n:'GeForce GTX 950',b:'NVIDIA',y:2015,s:'GTX 900',a:'Maxwell 2',c:'GM206',sp:768,v:2,mt:'GDDR5',bus:128,bw:106,ms:6.6,clk:1024,bst:1188,tdp:75,proc:'28nm',p:33,m:10,t:['主流']},
+{n:'GeForce GTX Titan X',b:'NVIDIA',y:2015,s:'Titan',a:'Maxwell 2',c:'GM200',sp:3072,v:12,mt:'GDDR5',bus:384,bw:336,ms:7.0,clk:1000,bst:1075,tdp:250,proc:'28nm',p:100,m:15,t:['旗舰/发烧'],ai:1},
+{n:'GeForce GTX 980 Ti',b:'NVIDIA',y:2015,s:'GTX 900',a:'Maxwell 2',c:'GM200',sp:2816,v:6,mt:'GDDR5',bus:384,bw:336,ms:7.0,clk:1000,bst:1075,tdp:250,proc:'28nm',p:90,m:22,t:['主流']},
+{n:'GeForce GTX Titan Z',b:'NVIDIA',y:2014,s:'Titan',a:'Kepler',c:'2×GK110',sp:5760,v:12,mt:'GDDR5',bus:768,bw:672,ms:7.0,clk:705,bst:876,tdp:375,proc:'28nm',p:70,m:8,t:['双芯','小众'],note:'双芯卡，游戏内 SLI 支持参差；功耗与发热极高，二手多为收藏或折腾用途。'},
+{n:'GeForce GTX 1080',b:'NVIDIA',y:2016,s:'GTX 10',a:'Pascal',c:'GP104',sp:2560,v:8,mt:'GDDR5X',bus:256,bw:320,ms:10.0,clk:1607,bst:1733,tdp:180,proc:'16nm',p:110,m:72,t:['主流'],note:'8GB GDDR5X 大显存 + 高能效，2017–2018 与 2021 两波挖矿都被大量征用。'},
+{n:'GeForce GTX 1070',b:'NVIDIA',y:2016,s:'GTX 10',a:'Pascal',c:'GP104',sp:1920,v:8,mt:'GDDR5',bus:256,bw:256,ms:8.0,clk:1506,bst:1683,tdp:150,proc:'16nm',p:92,m:75,t:['主流']},
+{n:'GeForce GTX 1060 6GB',b:'NVIDIA',y:2016,s:'GTX 10',a:'Pascal',c:'GP106',sp:1280,v:6,mt:'GDDR5',bus:192,bw:192,ms:8.0,clk:1506,bst:1708,tdp:120,proc:'16nm',p:72,m:88,t:['主流'],mr:'2016–2018 与 2020–2022 两波以太坊挖矿的绝对主力：6GB 显存刚好跨过 DAG 门槛，120W 功耗下算力/瓦比极高，网吧与矿场出货量巨大。2022 年矿难后二手市场流入量极大，是该名单中风险最高的主流卡之一。'},
+{n:'GeForce GTX 1060 3GB',b:'NVIDIA',y:2016,s:'GTX 10',a:'Pascal',c:'GP106',sp:1152,v:3,mt:'GDDR5',bus:192,bw:192,ms:8.0,clk:1506,bst:1708,tdp:120,proc:'16nm',p:62,m:82,t:['主流'],note:'3GB 显存在 2017 年底 DAG 文件增大后退出 ETH 挖矿，但此前已被大量采购，且后期转挖其他币种。'},
+{n:'GeForce GTX 1060 5GB',b:'NVIDIA',y:2017,s:'GTX 10',a:'Pascal',c:'GP106-350',sp:1280,v:5,mt:'GDDR5',bus:160,bw:160,ms:8.0,clk:1506,bst:1708,tdp:120,proc:'16nm',p:68,m:70,t:['地区特供','OEM/网吧'],note:'中国大陆网吧渠道专属型号，砍位宽至 160bit、显存 5GB，核心规格与 6GB 版一致。多为批量采购与整机拆机卡，来源可追溯性差。'},
+{n:'GeForce GTX 1050 Ti',b:'NVIDIA',y:2016,s:'GTX 10',a:'Pascal',c:'GP107',sp:768,v:4,mt:'GDDR5',bus:128,bw:112,ms:7.0,clk:1290,bst:1392,tdp:75,proc:'14nm',p:38,m:45,t:['主流']},
+{n:'GeForce GTX 1050',b:'NVIDIA',y:2016,s:'GTX 10',a:'Pascal',c:'GP107',sp:640,v:2,mt:'GDDR5',bus:128,bw:112,ms:7.0,clk:1354,bst:1455,tdp:75,proc:'14nm',p:30,m:32,t:['主流']},
+{n:'GeForce GT 1030',b:'NVIDIA',y:2017,s:'GT 10',a:'Pascal',c:'GP108',sp:384,v:2,mt:'GDDR5',bus:64,bw:48,ms:6.0,clk:1227,bst:1468,tdp:30,proc:'14nm',p:15,m:3,t:['亮机卡'],note:'后期出现过 DDR4 版本，显存带宽腰斩，性能差异极大，购买时务必确认显存类型。'},
+{n:'GeForce GT 1010',b:'NVIDIA',y:2021,s:'GT 10',a:'Pascal',c:'GP108',sp:256,v:2,mt:'GDDR5',bus:64,bw:40,ms:5.0,clk:1151,bst:1379,tdp:30,proc:'14nm',p:8,m:2,t:['OEM/马甲','亮机卡'],note:'仅通过 OEM 整机流通，几乎无零售，属于典型的亮机 / 多屏输出卡。'},
+{n:'GeForce GT 730',b:'NVIDIA',y:2014,s:'GT 700',a:'Fermi/Kepler',c:'GF108/GK208',sp:96,v:2,mt:'DDR3',bus:128,bw:14,ms:1.8,clk:700,bst:0,tdp:49,proc:'40/28nm',p:5,m:2,t:['亮机卡','OEM/马甲'],note:'同型号存在 Fermi 96 核 DDR3 与 Kepler 384 核 GDDR5 等多个版本，规格差异极大，这里取最常见的 DDR3 版。'},
+{n:'Titan X (Pascal)',b:'NVIDIA',y:2016,s:'Titan',a:'Pascal',c:'GP102',sp:3584,v:12,mt:'GDDR5X',bus:384,bw:480,ms:10.0,clk:1417,bst:1531,tdp:250,proc:'16nm',p:145,m:55,t:['旗舰/发烧'],ai:1},
+{n:'Titan Xp',b:'NVIDIA',y:2017,s:'Titan',a:'Pascal',c:'GP102',sp:3840,v:12,mt:'GDDR5X',bus:384,bw:547,ms:11.4,clk:1405,bst:1582,tdp:250,proc:'16nm',p:155,m:52,t:['旗舰/发烧'],ai:1},
+{n:'Titan V',b:'NVIDIA',y:2017,s:'Titan',a:'Volta',c:'GV100',sp:5120,v:12,mt:'HBM2',bus:3072,bw:652,ms:1.7,clk:1200,bst:1455,tdp:250,proc:'12nm',p:175,m:12,t:['专业/工作站','小众'],ai:2,note:'面向计算/AI 开发者的 Volta 卡，带 Tensor Core，游戏表现并非设计目标；二手多来自实验室与深度学习工作站。'},
+{n:'GeForce GTX 1080 Ti',b:'NVIDIA',y:2017,s:'GTX 10',a:'Pascal',c:'GP102',sp:3584,v:11,mt:'GDDR5X',bus:352,bw:484,ms:11.0,clk:1480,bst:1582,tdp:250,proc:'16nm',p:140,m:78,t:['主流'],note:'11GB 大显存 + 高带宽，在 2021 年那波行情里被大量重新启用，至今二手存量中矿卡占比偏高。'},
+{n:'GeForce GTX 1070 Ti',b:'NVIDIA',y:2017,s:'GTX 10',a:'Pascal',c:'GP104',sp:2432,v:8,mt:'GDDR5',bus:256,bw:256,ms:8.0,clk:1607,bst:1683,tdp:180,proc:'16nm',p:100,m:74,t:['主流']},
+
+/* ---------- NVIDIA · Turing / GTX 16 ---------- */
+{n:'GeForce RTX 2080 Ti',b:'NVIDIA',y:2018,s:'RTX 20',a:'Turing',c:'TU102',sp:4352,v:11,mt:'GDDR6',bus:352,bw:616,ms:14.0,clk:1350,bst:1545,tdp:250,proc:'12nm',p:145,m:68,t:['主流'],ai:2},
+{n:'GeForce RTX 2080',b:'NVIDIA',y:2018,s:'RTX 20',a:'Turing',c:'TU104',sp:2944,v:8,mt:'GDDR6',bus:256,bw:448,ms:14.0,clk:1515,bst:1710,tdp:215,proc:'12nm',p:115,m:72,t:['主流']},
+{n:'GeForce RTX 2070',b:'NVIDIA',y:2018,s:'RTX 20',a:'Turing',c:'TU106',sp:2304,v:8,mt:'GDDR6',bus:256,bw:448,ms:14.0,clk:1410,bst:1620,tdp:175,proc:'12nm',p:100,m:72,t:['主流']},
+{n:'GeForce RTX 2060',b:'NVIDIA',y:2019,s:'RTX 20',a:'Turing',c:'TU106',sp:1920,v:6,mt:'GDDR6',bus:192,bw:336,ms:14.0,clk:1365,bst:1680,tdp:160,proc:'12nm',p:82,m:70,t:['主流']},
+{n:'GeForce RTX 2060 SUPER',b:'NVIDIA',y:2019,s:'RTX 20 SUPER',a:'Turing',c:'TU106',sp:2176,v:8,mt:'GDDR6',bus:256,bw:448,ms:14.0,clk:1470,bst:1650,tdp:175,proc:'12nm',p:95,m:70,t:['主流']},
+{n:'GeForce RTX 2070 SUPER',b:'NVIDIA',y:2019,s:'RTX 20 SUPER',a:'Turing',c:'TU104',sp:2560,v:8,mt:'GDDR6',bus:256,bw:448,ms:14.0,clk:1605,bst:1770,tdp:215,proc:'12nm',p:110,m:72,t:['主流']},
+{n:'GeForce RTX 2080 SUPER',b:'NVIDIA',y:2019,s:'RTX 20 SUPER',a:'Turing',c:'TU104',sp:3072,v:8,mt:'GDDR6',bus:256,bw:496,ms:15.5,clk:1650,bst:1815,tdp:250,proc:'12nm',p:125,m:72,t:['主流']},
+{n:'Titan RTX',b:'NVIDIA',y:2018,s:'Titan',a:'Turing',c:'TU102',sp:4608,v:24,mt:'GDDR6',bus:384,bw:672,ms:14.0,clk:1350,bst:1770,tdp:280,proc:'12nm',p:200,m:38,t:['专业/工作站','小众'],ai:3,note:'24GB 大显存，2019 年后大量进入深度学习 / 渲染工作站；2023 年 LLM 热潮中又被用作本地推理卡，二手应重点考察累计负载时长。'},
+{n:'GeForce RTX 2060 12GB',b:'NVIDIA',y:2021,s:'RTX 20',a:'Turing',c:'TU106',sp:2176,v:12,mt:'GDDR6',bus:192,bw:336,ms:14.0,clk:1470,bst:1650,tdp:185,proc:'12nm',p:95,m:55,t:['复产/特供'],note:'2021 年底为缓解缺货而复产的特殊型号，12GB 显存明显超过其定位，被视作面向挖矿与入门 AI 的“甜点”。'},
+{n:'GeForce GTX 1660 Ti',b:'NVIDIA',y:2019,s:'GTX 16',a:'Turing',c:'TU116',sp:1536,v:6,mt:'GDDR6',bus:192,bw:288,ms:12.0,clk:1500,bst:1770,tdp:120,proc:'12nm',p:72,m:60,t:['主流']},
+{n:'GeForce GTX 1660 SUPER',b:'NVIDIA',y:2019,s:'GTX 16',a:'Turing',c:'TU116',sp:1408,v:6,mt:'GDDR6',bus:192,bw:336,ms:14.0,clk:1530,bst:1785,tdp:125,proc:'12nm',p:68,m:70,t:['主流'],note:'GDDR6 带宽拉满、功耗仅 125W，是 2021 年 ETH 挖矿极具性价比的选择，二手矿卡占比高。'},
+{n:'GeForce GTX 1660',b:'NVIDIA',y:2019,s:'GTX 16',a:'Turing',c:'TU116',sp:1408,v:6,mt:'GDDR5',bus:192,bw:192,ms:8.0,clk:1530,bst:1785,tdp:120,proc:'12nm',p:62,m:55,t:['主流']},
+{n:'GeForce GTX 1650 SUPER',b:'NVIDIA',y:2019,s:'GTX 16',a:'Turing',c:'TU116',sp:1280,v:4,mt:'GDDR6',bus:128,bw:192,ms:12.0,clk:1530,bst:1725,tdp:100,proc:'12nm',p:55,m:52,t:['主流']},
+{n:'GeForce GTX 1650',b:'NVIDIA',y:2019,s:'GTX 16',a:'Turing',c:'TU117',sp:896,v:4,mt:'GDDR5',bus:128,bw:192,ms:8.0,clk:1485,bst:1665,tdp:75,proc:'12nm',p:42,m:38,t:['主流'],note:'后期有 GDDR6 版本，带宽下降，购买时需确认显存类型。'},
+{n:'GeForce GTX 1630',b:'NVIDIA',y:2022,s:'GTX 16',a:'Turing',c:'TU117',sp:512,v:4,mt:'GDDR6',bus:64,bw:96,ms:12.0,clk:1740,bst:1785,tdp:75,proc:'12nm',p:22,m:4,t:['OEM/马甲'],note:'64bit 位宽的入门马甲卡，性价比极低，主要出现在品牌整机中。'},
+
+/* ---------- NVIDIA · Ampere ---------- */
+{n:'GeForce RTX 3090',b:'NVIDIA',y:2020,s:'RTX 30',a:'Ampere',c:'GA102',sp:10496,v:24,mt:'GDDR6X',bus:384,bw:936,ms:19.5,clk:1395,bst:1695,tdp:350,proc:'8nm',p:190,m:76,t:['旗舰/发烧'],ai:3,mr:'2020–2022 第二波以太坊挖矿的顶级主力之一：24GB GDDR6X 不受 DAG 增长限制，算力高且显存大，大量进入专业矿场；2022 年 9 月 The Merge 后集中出清。2023 年后 24GB 显存又成为本地 LLM 推理的性价比选择，二手卡常见“挖完矿再跑 AI”的双重高负载史。显存颗粒背面温度高，是该型号的重点检测项。'},
+{n:'GeForce RTX 3080',b:'NVIDIA',y:2020,s:'RTX 30',a:'Ampere',c:'GA102',sp:8704,v:10,mt:'GDDR6X',bus:320,bw:760,ms:19.0,clk:1440,bst:1710,tdp:320,proc:'8nm',p:170,m:82,t:['主流'],mr:'2020–2022 矿潮中算力/功耗比最突出的型号之一，10GB GDDR6X 高带宽非常适合 Ethash。矿场批量采购、LHR 版本又转挖 Ergo / Ravencoin，2022 年后二手市场大量“女生自用 99 新”即来自这批卡。建议默认按矿卡验货。'},
+{n:'GeForce RTX 3070',b:'NVIDIA',y:2020,s:'RTX 30',a:'Ampere',c:'GA104',sp:5888,v:8,mt:'GDDR6',bus:256,bw:448,ms:14.0,clk:1500,bst:1725,tdp:220,proc:'8nm',p:145,m:80,t:['主流']},
+{n:'GeForce RTX 3060 Ti',b:'NVIDIA',y:2020,s:'RTX 30',a:'Ampere',c:'GA104',sp:4864,v:8,mt:'GDDR6',bus:256,bw:448,ms:14.0,clk:1410,bst:1665,tdp:200,proc:'8nm',p:130,m:82,t:['主流']},
+{n:'GeForce RTX 3060 12GB',b:'NVIDIA',y:2021,s:'RTX 30',a:'Ampere',c:'GA106',sp:3584,v:12,mt:'GDDR6',bus:192,bw:360,ms:15.0,clk:1320,bst:1780,tdp:170,proc:'8nm',p:100,m:80,t:['主流'],ai:1,mr:'12GB 显存 + 170W 功耗，是 2021 年最抢手的矿卡之一，NVIDIA 甚至专门推出 LHR 限算力版本与 CMP 专用矿卡应对。后期出现破解驱动恢复算力，LHR 并不等于非矿。2023 年后 12GB 显存也常用于入门本地 AI，累计负载普遍偏高。'},
+{n:'GeForce RTX 3060 8GB',b:'NVIDIA',y:2022,s:'RTX 30',a:'Ampere',c:'GA106',sp:2560,v:8,mt:'GDDR6',bus:128,bw:240,ms:15.0,clk:1320,bst:1777,tdp:170,proc:'8nm',p:85,m:52,t:['地区特供'],note:'亚洲部分市场后期推出的缩减版，位宽砍到 128bit，同价下明显不如 12GB 版。'},
+{n:'GeForce RTX 3050 8GB',b:'NVIDIA',y:2022,s:'RTX 30',a:'Ampere',c:'GA106',sp:2560,v:8,mt:'GDDR6',bus:128,bw:224,ms:14.0,clk:1552,bst:1777,tdp:130,proc:'8nm',p:65,m:42,t:['主流']},
+{n:'GeForce RTX 3050 6GB',b:'NVIDIA',y:2024,s:'RTX 30',a:'Ampere',c:'GA107',sp:2048,v:6,mt:'GDDR6',bus:96,bw:168,ms:14.0,clk:1042,bst:1470,tdp:70,proc:'8nm',p:50,m:3,t:['OEM/马甲'],note:'2024 年低调推出的免供电版本，96bit 位宽，主要面向整机与低功耗升级市场。'},
+{n:'GeForce RTX 3080 Ti',b:'NVIDIA',y:2021,s:'RTX 30',a:'Ampere',c:'GA102',sp:10240,v:12,mt:'GDDR6X',bus:384,bw:912,ms:19.0,clk:1365,bst:1665,tdp:350,proc:'8nm',p:185,m:80,t:['主流']},
+{n:'GeForce RTX 3070 Ti',b:'NVIDIA',y:2021,s:'RTX 30',a:'Ampere',c:'GA104',sp:6144,v:8,mt:'GDDR6X',bus:256,bw:608,ms:19.0,clk:1575,bst:1770,tdp:290,proc:'8nm',p:155,m:80,t:['主流']},
+{n:'GeForce RTX 3090 Ti',b:'NVIDIA',y:2022,s:'RTX 30',a:'Ampere',c:'GA102',sp:10752,v:24,mt:'GDDR6X',bus:384,bw:1008,ms:21.0,clk:1560,bst:1860,tdp:450,proc:'8nm',p:200,m:68,t:['旗舰/发烧'],ai:3,note:'Ampere 末期旗舰，发布时已临近 The Merge，矿场采购窗口短；但 24GB 显存使其在 AI 推理市场极受欢迎，二手需关注累计高负载。'},
+
+/* ---------- NVIDIA · Ada Lovelace ---------- */
+{n:'GeForce RTX 4090',b:'NVIDIA',y:2022,s:'RTX 40',a:'Ada Lovelace',c:'AD102',sp:16384,v:24,mt:'GDDR6X',bus:384,bw:1008,ms:21.0,clk:2230,bst:2520,tdp:450,proc:'4N',p:340,m:5,t:['旗舰/发烧'],ai:3,note:'发布于 2022 年 10 月，晚于 9 月 The Merge，游戏卡本身基本无矿卡风险；但 24GB 显存 + 高 FP 算力使其大量进入 AI 推理 / 渲染农场，另有被拆解改装成涡轮版流入二手市场的情况。'},
+{n:'GeForce RTX 4090 D',b:'NVIDIA',y:2024,s:'RTX 40',a:'Ada Lovelace',c:'AD102-250',sp:14592,v:24,mt:'GDDR6X',bus:384,bw:1008,ms:21.0,clk:2280,bst:2520,tdp:425,proc:'4N',p:320,m:3,t:['地区特供'],ai:3,note:'为符合出口管制推出的中国大陆特供版，削减 CUDA 核心与 AI 算力；游戏性能与原版差距很小。'},
+{n:'GeForce RTX 4080',b:'NVIDIA',y:2022,s:'RTX 40',a:'Ada Lovelace',c:'AD103',sp:9728,v:16,mt:'GDDR6X',bus:256,bw:717,ms:22.4,clk:2210,bst:2505,tdp:320,proc:'4N',p:245,m:4,t:['主流']},
+{n:'GeForce RTX 4080 SUPER',b:'NVIDIA',y:2024,s:'RTX 40 SUPER',a:'Ada Lovelace',c:'AD103',sp:10240,v:16,mt:'GDDR6X',bus:256,bw:736,ms:23.0,clk:2295,bst:2550,tdp:320,proc:'4N',p:255,m:2,t:['主流']},
+{n:'GeForce RTX 4070 Ti',b:'NVIDIA',y:2023,s:'RTX 40',a:'Ada Lovelace',c:'AD104',sp:7680,v:12,mt:'GDDR6X',bus:192,bw:504,ms:21.0,clk:2310,bst:2610,tdp:285,proc:'4N',p:195,m:3,t:['主流']},
+{n:'GeForce RTX 4070 Ti SUPER',b:'NVIDIA',y:2024,s:'RTX 40 SUPER',a:'Ada Lovelace',c:'AD103',sp:8448,v:16,mt:'GDDR6X',bus:256,bw:672,ms:21.0,clk:2340,bst:2610,tdp:285,proc:'4N',p:215,m:2,t:['主流']},
+{n:'GeForce RTX 4070',b:'NVIDIA',y:2023,s:'RTX 40',a:'Ada Lovelace',c:'AD104',sp:5888,v:12,mt:'GDDR6X',bus:192,bw:504,ms:21.0,clk:1920,bst:2475,tdp:200,proc:'4N',p:155,m:2,t:['主流']},
+{n:'GeForce RTX 4070 SUPER',b:'NVIDIA',y:2024,s:'RTX 40 SUPER',a:'Ada Lovelace',c:'AD104',sp:7168,v:12,mt:'GDDR6X',bus:192,bw:504,ms:21.0,clk:1980,bst:2475,tdp:220,proc:'4N',p:180,m:2,t:['主流']},
+{n:'GeForce RTX 4060 Ti 16GB',b:'NVIDIA',y:2023,s:'RTX 40',a:'Ada Lovelace',c:'AD106',sp:4352,v:16,mt:'GDDR6',bus:128,bw:288,ms:18.0,clk:2310,bst:2535,tdp:165,proc:'4N',p:115,m:2,t:['主流'],ai:1,note:'同核心 8GB 与 16GB 两个版本，128bit 位宽不变；16GB 版对本地 AI 与大模型推理更友好。'},
+{n:'GeForce RTX 4060 Ti 8GB',b:'NVIDIA',y:2023,s:'RTX 40',a:'Ada Lovelace',c:'AD106',sp:4352,v:8,mt:'GDDR6',bus:128,bw:288,ms:18.0,clk:2310,bst:2535,tdp:160,proc:'4N',p:112,m:2,t:['主流']},
+{n:'GeForce RTX 4060',b:'NVIDIA',y:2023,s:'RTX 40',a:'Ada Lovelace',c:'AD107',sp:3072,v:8,mt:'GDDR6',bus:128,bw:272,ms:17.0,clk:1830,bst:2460,tdp:115,proc:'4N',p:95,m:2,t:['主流']},
+
+/* ---------- NVIDIA · Blackwell ---------- */
+{n:'GeForce RTX 5090',b:'NVIDIA',y:2025,s:'RTX 50',a:'Blackwell',c:'GB202-300',sp:21760,v:32,mt:'GDDR7',bus:512,bw:1792,ms:28.0,clk:2010,bst:2410,tdp:575,proc:'4N',p:400,m:2,t:['旗舰/发烧'],ai:3,note:'消费级首款 32GB GDDR7 / 512bit 显卡，575W 整板功耗对电源与 12V-2×6 接口供电质量要求极高。'},
+{n:'GeForce RTX 5090 D',b:'NVIDIA',y:2025,s:'RTX 50',a:'Blackwell',c:'GB202-250',sp:21760,v:32,mt:'GDDR7',bus:512,bw:1792,ms:28.0,clk:2017,bst:2407,tdp:575,proc:'4N',p:395,m:2,t:['地区特供'],ai:2,note:'中国市场特供初版，核心规模不变但 AI TOPS 被限制到约 2375；游戏性能与标准版基本一致。'},
+{n:'GeForce RTX 5090 D v2',b:'NVIDIA',y:2025,s:'RTX 50',a:'Blackwell',c:'GB202-240',sp:21760,v:24,mt:'GDDR7',bus:384,bw:1344,ms:28.0,clk:2010,bst:2407,tdp:575,proc:'4N',p:392,m:2,t:['地区特供'],note:'2025 年 8 月为符合新出口规定推出的替代型号，显存由 32GB/512bit 缩减为 24GB/384bit，带宽降至 1344GB/s，用于逐步取代初版 5090 D。'},
+{n:'GeForce RTX 5080',b:'NVIDIA',y:2025,s:'RTX 50',a:'Blackwell',c:'GB203',sp:10752,v:16,mt:'GDDR7',bus:256,bw:960,ms:30.0,clk:2300,bst:2620,tdp:360,proc:'4N',p:290,m:2,t:['主流']},
+{n:'GeForce RTX 5070 Ti',b:'NVIDIA',y:2025,s:'RTX 50',a:'Blackwell',c:'GB203',sp:8960,v:16,mt:'GDDR7',bus:256,bw:896,ms:28.0,clk:2300,bst:2450,tdp:300,proc:'4N',p:225,m:2,t:['主流']},
+{n:'GeForce RTX 5070',b:'NVIDIA',y:2025,s:'RTX 50',a:'Blackwell',c:'GB205',sp:6144,v:12,mt:'GDDR7',bus:192,bw:672,ms:28.0,clk:2330,bst:2510,tdp:250,proc:'4N',p:180,m:2,t:['主流']},
+{n:'GeForce RTX 5060 Ti 16GB',b:'NVIDIA',y:2025,s:'RTX 50',a:'Blackwell',c:'GB206',sp:4608,v:16,mt:'GDDR7',bus:128,bw:448,ms:28.0,clk:2410,bst:2570,tdp:180,proc:'4N',p:140,m:2,t:['主流']},
+{n:'GeForce RTX 5060 Ti 8GB',b:'NVIDIA',y:2025,s:'RTX 50',a:'Blackwell',c:'GB206',sp:4608,v:8,mt:'GDDR7',bus:128,bw:448,ms:28.0,clk:2410,bst:2570,tdp:180,proc:'4N',p:135,m:2,t:['主流']},
+{n:'GeForce RTX 5060',b:'NVIDIA',y:2025,s:'RTX 50',a:'Blackwell',c:'GB206',sp:3840,v:8,mt:'GDDR7',bus:128,bw:448,ms:28.0,clk:2280,bst:2500,tdp:145,proc:'4N',p:110,m:2,t:['主流']},
+{n:'GeForce RTX 5050',b:'NVIDIA',y:2025,s:'RTX 50',a:'Blackwell',c:'GB207',sp:2560,v:8,mt:'GDDR6',bus:128,bw:320,ms:20.0,clk:2310,bst:2570,tdp:130,proc:'4N',p:78,m:2,t:['主流'],note:'50 系入门款，仍沿用 GDDR6 而非 GDDR7。'},
+
+/* ---------- NVIDIA · 纯矿卡 / 专业卡 / 魔改 ---------- */
+{n:'NVIDIA CMP 30HX',b:'NVIDIA',y:2021,s:'CMP 矿卡',a:'Turing',c:'TU106',sp:1408,v:6,mt:'GDDR6',bus:192,bw:336,ms:14.0,tdp:125,proc:'12nm',p:null,m:100,t:['纯矿卡','无显示输出'],mr:'CMP（Crypto Mining Processor）是 NVIDIA 2021 年专门面向矿场推出的产品线，出厂即无显示输出、无视频接口、仅 90 天质保。该型号 100% 用于挖矿，不存在非矿个体；流入消费者市场多为矿场清仓后经商家改装散热/刷 BIOS 的产物。'},
+{n:'NVIDIA CMP 40HX',b:'NVIDIA',y:2021,s:'CMP 矿卡',a:'Turing',c:'TU106',sp:2304,v:8,mt:'GDDR6',bus:256,bw:448,ms:14.0,tdp:185,proc:'12nm',p:null,m:100,t:['纯矿卡','无显示输出'],mr:'CMP 专用矿卡，出厂即用于 Ethash 挖矿，无显示输出接口。100% 矿卡，市面上偶见魔改驱动后当亮机卡出售，驱动与兼容性极差。'},
+{n:'NVIDIA CMP 50HX',b:'NVIDIA',y:2021,s:'CMP 矿卡',a:'Turing',c:'TU102',sp:3584,v:10,mt:'GDDR6',bus:320,bw:560,ms:14.0,tdp:250,proc:'12nm',p:null,m:100,t:['纯矿卡','无显示输出'],mr:'CMP 系列中高端挖矿专用卡，3584 CUDA 核心 + 10GB GDDR6 / 320bit 高带宽专为 Ethash 算力优化，出厂即无显示输出、无视频接口，仅提供 90 天有限质保。100% 矿卡，不存在非矿个体；2022 年矿难后少量经商家改装散热器、刷写 GeForce BIOS 后流入二手市场，需用 GPU-Z 核对设备 ID 与 BIOS 版本辨伪。'},
+{n:'NVIDIA CMP 90HX',b:'NVIDIA',y:2021,s:'CMP 矿卡',a:'Ampere',c:'GA102',sp:6400,v:10,mt:'GDDR6X',bus:320,bw:760,ms:19.0,tdp:320,proc:'8nm',p:null,m:100,t:['纯矿卡','无显示输出'],mr:'CMP 系列旗舰矿卡，GDDR6X 高带宽，出厂无显示输出，100% 用于矿场。2022 年后有大量被改刷成 GeForce BIOS 流入二手市场，购买时需用 GPU-Z 核对设备 ID 与 BIOS。'},
+{n:'Quadro P620',b:'NVIDIA',y:2018,s:'Quadro',a:'Pascal',c:'GP107',sp:512,v:2,mt:'GDDR5',bus:128,bw:80,ms:5.0,clk:1266,bst:1354,tdp:40,proc:'14nm',p:15,m:3,t:['专业/工作站','小众'],note:'半高刀卡，常见 4× miniDP 输出，多屏办公与轻量 CAD 用途；游戏性能接近 GT 1030。'},
+{n:'T400 2GB',b:'NVIDIA',y:2021,s:'T 系列专业卡',a:'Turing',c:'TU117',sp:384,v:2,mt:'GDDR6',bus:64,bw:80,ms:10.0,tdp:30,proc:'12nm',p:12,m:2,t:['专业/工作站','小众']},
+{n:'T600 4GB',b:'NVIDIA',y:2021,s:'T 系列专业卡',a:'Turing',c:'TU117',sp:640,v:4,mt:'GDDR6',bus:128,bw:160,ms:10.0,tdp:40,proc:'12nm',p:20,m:2,t:['专业/工作站','小众']},
+{n:'T1000 8GB',b:'NVIDIA',y:2021,s:'T 系列专业卡',a:'Turing',c:'TU117',sp:896,v:8,mt:'GDDR6',bus:128,bw:160,ms:10.0,tdp:50,proc:'12nm',p:30,m:2,t:['专业/工作站','小众']},
+{n:'RTX A2000 6GB',b:'NVIDIA',y:2021,s:'RTX A 系列',a:'Ampere',c:'GA106',sp:3328,v:6,mt:'GDDR6',bus:192,bw:288,ms:12.0,tdp:70,proc:'8nm',p:65,m:8,t:['专业/工作站','小众'],note:'半高双槽、免外接供电，性能接近 RTX 3060 但受专业驱动与 70W 功耗墙限制；二手主要来自工作站拆机。'},
+{n:'RTX A4000 16GB',b:'NVIDIA',y:2021,s:'RTX A 系列',a:'Ampere',c:'GA104',sp:6144,v:16,mt:'GDDR6',bus:256,bw:448,ms:14.0,tdp:140,proc:'8nm',p:140,m:10,t:['专业/工作站','小众'],ai:2,note:'单槽涡轮设计，16GB 显存，工作站与渲染农场常见；2023 年后也被用于本地 AI 推理。'},
+{n:'Tesla P40 24GB（魔改）',b:'NVIDIA',y:2016,s:'Tesla 魔改',a:'Pascal',c:'GP102',sp:3840,v:24,mt:'GDDR5X',bus:384,bw:346,ms:8.5,clk:1303,bst:1531,tdp:250,proc:'16nm',p:55,m:8,t:['魔改/改装','无显示输出','小众'],ai:3,soft:1,note:'数据中心被动散热计算卡，无显示输出，需改装散热 + 魔改驱动才能当游戏卡用。24GB 大显存在 2023 年后被大量用于本地 LLM 推理，几乎全为服务器退役件；游戏兼容性与驱动支持都很差，性能指数仅为粗略估算。'},
+{n:'GeForce RTX 2080 Ti 22GB（魔改）',b:'NVIDIA',y:2019,s:'魔改卡',a:'Turing',c:'TU102',sp:4352,v:22,mt:'GDDR6',bus:352,bw:616,ms:14.0,clk:1350,bst:1545,tdp:250,proc:'12nm',p:145,m:35,t:['魔改/改装','地区特供','小众'],ai:3,note:'中国第三方厂商用原厂 PCB 换装 22GB 显存颗粒的改装卡，非 NVIDIA 官方型号。2023 年起因 22GB 大显存被大量采购用于本地 AI 推理，几乎所有流通个体都经历过长时间高负载，且无官方保修。'},
+{n:'GeForce RTX 4090 48GB（魔改）',b:'NVIDIA',y:2023,s:'魔改卡',a:'Ada Lovelace',c:'AD102',sp:16384,v:48,mt:'GDDR6X',bus:384,bw:1008,ms:21.0,clk:2230,bst:2520,tdp:450,proc:'4N',p:340,m:4,t:['魔改/改装','小众'],ai:3,note:'第三方将显存翻倍至 48GB 的改装卡，面向本地大模型推理，非官方型号、无原厂保修。游戏性能与标准 4090 基本一致，但显存改造的可靠性与散热需重点检查。'},
+
+/* ---------- AMD · GCN / HBM ---------- */
+{n:'Radeon R9 295X2',b:'AMD',y:2014,s:'R9 200',a:'GCN 1.0',c:'2×Hawaii',sp:5632,v:8,mt:'GDDR5',bus:1024,bw:640,ms:5.0,clk:1018,bst:0,tdp:500,proc:'28nm',p:70,m:28,t:['双芯','小众'],note:'双芯 + 一体式水冷，500W 功耗的怪物；2014 年前后 Scrypt 挖矿曾少量使用，但功耗比不划算，流通量小。'},
+{n:'Radeon R9 285',b:'AMD',y:2014,s:'R9 200',a:'GCN 3',c:'Tonga',sp:1792,v:2,mt:'GDDR5',bus:256,bw:176,ms:5.5,clk:918,bst:0,tdp:190,proc:'28nm',p:45,m:32,t:['主流']},
+{n:'Radeon R9 390X',b:'AMD',y:2015,s:'R9 300',a:'GCN 2',c:'Grenada',sp:2816,v:8,mt:'GDDR5',bus:512,bw:384,ms:6.0,clk:1050,bst:0,tdp:275,proc:'28nm',p:58,m:72,t:['主流'],note:'512bit 大位宽 + 8GB 显存，2016 年 ETH 早期挖矿热门，但 275W 功耗偏高。'},
+{n:'Radeon R9 390',b:'AMD',y:2015,s:'R9 300',a:'GCN 2',c:'Grenada',sp:2560,v:8,mt:'GDDR5',bus:512,bw:384,ms:6.0,clk:1000,bst:0,tdp:275,proc:'28nm',p:55,m:70,t:['主流']},
+{n:'Radeon R9 380X',b:'AMD',y:2015,s:'R9 300',a:'GCN 3',c:'Antigua',sp:2048,v:4,mt:'GDDR5',bus:256,bw:182,ms:5.7,clk:970,bst:0,tdp:190,proc:'28nm',p:48,m:65,t:['主流']},
+{n:'Radeon R9 380',b:'AMD',y:2015,s:'R9 300',a:'GCN 3',c:'Antigua',sp:1792,v:2,mt:'GDDR5',bus:256,bw:176,ms:5.5,clk:918,bst:0,tdp:190,proc:'28nm',p:43,m:68,t:['主流'],note:'市面以 4GB 非公版为主。GCN 架构在 2016 年 Ethash 算法上算力突出，是早期矿场主力之一。'},
+{n:'Radeon R9 Fury X',b:'AMD',y:2015,s:'Fury',a:'GCN 3',c:'Fiji',sp:4096,v:4,mt:'HBM',bus:4096,bw:512,ms:1.0,clk:1050,bst:0,tdp:275,proc:'28nm',p:80,m:42,t:['旗舰/发烧','HBM'],note:'首款 HBM 显存游戏卡，一体式水冷；4GB 容量限制后期表现，但超高带宽对部分算法有利。'},
+{n:'Radeon R9 Fury',b:'AMD',y:2015,s:'Fury',a:'GCN 3',c:'Fiji',sp:3584,v:4,mt:'HBM',bus:4096,bw:512,ms:1.0,clk:1000,bst:0,tdp:275,proc:'28nm',p:72,m:42,t:['旗舰/发烧','HBM']},
+{n:'Radeon R9 Nano',b:'AMD',y:2015,s:'Fury',a:'GCN 3',c:'Fiji',sp:4096,v:4,mt:'HBM',bus:4096,bw:512,ms:1.0,clk:1000,bst:0,tdp:175,proc:'28nm',p:68,m:38,t:['小众','ITX'],note:'15cm 短卡 + HBM，ITX 经典型号，功耗/体积比出色；因 4GB HBM 成本极高导致产量小，二手多为收藏。'},
+{n:'Radeon R7 370X',b:'AMD',y:2015,s:'R7 300',a:'GCN 1',c:'Trinidad',sp:1280,v:2,mt:'GDDR5',bus:256,bw:179,ms:5.6,clk:980,bst:0,tdp:180,proc:'28nm',p:30,m:25,t:['主流']},
+{n:'Radeon R7 370',b:'AMD',y:2015,s:'R7 300',a:'GCN 1',c:'Trinidad',sp:1024,v:2,mt:'GDDR5',bus:256,bw:179,ms:5.6,clk:925,bst:0,tdp:150,proc:'28nm',p:26,m:22,t:['主流']},
+{n:'Radeon R7 360',b:'AMD',y:2015,s:'R7 300',a:'GCN 2',c:'Tobago',sp:768,v:2,mt:'GDDR5',bus:128,bw:96,ms:6.0,clk:1050,bst:0,tdp:100,proc:'28nm',p:20,m:15,t:['主流']},
+{n:'Radeon Pro Duo',b:'AMD',y:2016,s:'Pro Duo',a:'GCN 3',c:'2×Fiji',sp:8192,v:8,mt:'HBM',bus:4096,bw:1024,ms:1.0,clk:1000,bst:0,tdp:350,proc:'28nm',p:90,m:20,t:['双芯','专业/工作站','小众'],note:'双 Fiji + 双 HBM + 一体水冷，面向 VR 内容创作与专业渲染，流通量极小。'},
+{n:'Radeon Pro WX 2100',b:'AMD',y:2017,s:'Radeon Pro',a:'GCN 4',c:'Lexa',sp:512,v:2,mt:'GDDR5',bus:64,bw:48,ms:6.0,tdp:35,proc:'14nm',p:12,m:4,t:['专业/工作站','小众']},
+{n:'Radeon Pro WX 3100',b:'AMD',y:2017,s:'Radeon Pro',a:'GCN 4',c:'Lexa',sp:512,v:4,mt:'GDDR5',bus:128,bw:96,ms:6.0,tdp:50,proc:'14nm',p:16,m:4,t:['专业/工作站','小众']},
+{n:'Radeon Pro WX 7100',b:'AMD',y:2016,s:'Radeon Pro',a:'GCN 4',c:'Polaris 10',sp:2304,v:8,mt:'GDDR5',bus:256,bw:224,ms:7.0,tdp:130,proc:'14nm',p:60,m:18,t:['专业/工作站','小众']},
+
+/* ---------- AMD · Polaris / Vega ---------- */
+{n:'Radeon RX 480 8GB',b:'AMD',y:2016,s:'RX 400',a:'GCN 4 Polaris',c:'Ellesmere',sp:2304,v:8,mt:'GDDR5',bus:256,bw:256,ms:8.0,clk:1120,bst:1266,tdp:150,proc:'14nm',p:62,m:90,t:['主流'],mr:'Polaris 架构在 Ethash 上的整数运算效率极高，8GB 显存 + 256bit 带宽 + 150W 功耗，是 2016–2018 第一波以太坊挖矿的标杆卡，矿场采购量极大；2020–2022 第二波中大量存量卡又被重新点亮。二手市场几乎默认按矿卡处理。'},
+{n:'Radeon RX 470 4GB',b:'AMD',y:2016,s:'RX 400',a:'GCN 4 Polaris',c:'Ellesmere',sp:2048,v:4,mt:'GDDR5',bus:256,bw:224,ms:7.0,clk:926,bst:1206,tdp:120,proc:'14nm',p:58,m:90,t:['主流']},
+{n:'Radeon RX 470D',b:'AMD',y:2016,s:'RX 400',a:'GCN 4 Polaris',c:'Ellesmere',sp:1792,v:4,mt:'GDDR5',bus:256,bw:224,ms:7.0,clk:926,bst:1206,tdp:120,proc:'14nm',p:52,m:88,t:['地区特供'],note:'中国大陆特供的屏蔽核心版本，可通过刷 BIOS 解锁部分单元；因价格低、核心与 470 同源，曾被大量用于矿场。'},
+{n:'Radeon RX 460',b:'AMD',y:2016,s:'RX 400',a:'GCN 4 Polaris',c:'Baffin',sp:896,v:2,mt:'GDDR5',bus:128,bw:112,ms:7.0,clk:1090,bst:1200,tdp:75,proc:'14nm',p:32,m:42,t:['主流'],note:'市面常见 4GB 版本；部分 4GB 版解锁了被屏蔽的 SP。'},
+{n:'Radeon RX 580 2304SP',b:'AMD',y:2017,s:'RX 500',a:'GCN 4 Polaris',c:'Ellesmere',sp:2304,v:8,mt:'GDDR5',bus:256,bw:256,ms:8.0,clk:1257,bst:1340,tdp:185,proc:'14nm',p:65,m:93,t:['主流'],mr:'2017–2018 与 2021–2022 两波矿潮最核心的“矿神卡”，出货量以百万计。2022 年后二手市场上大量所谓“全新库存 / 翻新卡 / 白牌卡”本质都是矿场退役件重新换壳换风扇。该型号建议 100% 按矿卡验货，重点查显存报错与 BIOS。'},
+{n:'Radeon RX 570 4GB',b:'AMD',y:2017,s:'RX 500',a:'GCN 4 Polaris',c:'Ellesmere',sp:2048,v:4,mt:'GDDR5',bus:256,bw:224,ms:7.0,clk:1168,bst:1244,tdp:150,proc:'14nm',p:57,m:93,t:['主流']},
+{n:'Radeon RX 560',b:'AMD',y:2017,s:'RX 500',a:'GCN 4 Polaris',c:'Baffin',sp:1024,v:4,mt:'GDDR5',bus:128,bw:112,ms:7.0,clk:1175,bst:1275,tdp:75,proc:'14nm',p:38,m:42,t:['主流']},
+{n:'Radeon RX 550',b:'AMD',y:2017,s:'RX 500',a:'GCN 4 Polaris',c:'Lexa',sp:512,v:2,mt:'GDDR5',bus:128,bw:112,ms:7.0,clk:1100,bst:1183,tdp:50,proc:'14nm',p:20,m:12,t:['亮机卡']},
+{n:'Radeon RX 540',b:'AMD',y:2017,s:'RX 500 OEM',a:'GCN 4 Polaris',c:'Lexa',sp:512,v:2,mt:'GDDR5',bus:128,bw:96,ms:6.0,tdp:50,proc:'14nm',p:12,m:4,t:['OEM/马甲','小众'],note:'仅面向 OEM 整机的型号，无零售盒装版本。'},
+{n:'Radeon RX Vega 64',b:'AMD',y:2017,s:'RX Vega',a:'GCN 5 Vega',c:'Vega 10',sp:4096,v:8,mt:'HBM2',bus:2048,bw:484,ms:1.9,clk:1247,bst:1546,tdp:295,proc:'14nm',p:85,m:82,t:['旗舰/发烧','HBM'],note:'HBM2 高带宽在部分算法上算力惊人，2017–2018 挖矿热门；但 295W 功耗与发热使长期矿用的显存/供电老化明显。'},
+{n:'Radeon RX Vega 56',b:'AMD',y:2017,s:'RX Vega',a:'GCN 5 Vega',c:'Vega 10',sp:3584,v:8,mt:'HBM2',bus:2048,bw:410,ms:1.6,clk:1156,bst:1471,tdp:210,proc:'14nm',p:75,m:82,t:['主流','HBM']},
+{n:'Radeon Vega Frontier Edition',b:'AMD',y:2017,s:'Radeon Pro',a:'GCN 5 Vega',c:'Vega 10',sp:4096,v:16,mt:'HBM2',bus:2048,bw:480,ms:1.9,clk:1382,bst:1600,tdp:300,proc:'14nm',p:90,m:45,t:['专业/工作站','小众'],ai:2,note:'16GB HBM2 的准专业卡，游戏 / 计算双定位，驱动支持与游戏卡不同。'},
+{n:'Radeon RX 580 2048SP',b:'AMD',y:2018,s:'RX 500',a:'GCN 4 Polaris',c:'Ellesmere',sp:2048,v:8,mt:'GDDR5',bus:256,bw:224,ms:7.0,clk:1168,bst:1284,tdp:150,proc:'14nm',p:58,m:95,t:['地区特供','翻新/白牌'],mr:'2018 年专为中国市场推出的 2048SP 版本，本质是 RX 570 规格换 580 名称，上市即与矿卡翻新产业链深度绑定。此后多年仍有厂商用回收 Polaris 核心生产全新白牌卡（2026 年仍有 6 HDMI 多屏商用版在售）。该型号流通个体中退役矿卡与翻新板占比极高。'},
+{n:'Radeon RX 590',b:'AMD',y:2018,s:'RX 500',a:'GCN 4 Polaris',c:'Ellesmere',sp:2304,v:8,mt:'GDDR5',bus:256,bw:256,ms:8.0,clk:1469,bst:1545,tdp:175,proc:'12nm',p:68,m:85,t:['主流']},
+{n:'Radeon RX 590 GME',b:'AMD',y:2019,s:'RX 500',a:'GCN 4 Polaris',c:'Ellesmere',sp:2304,v:8,mt:'GDDR5',bus:256,bw:256,ms:8.0,clk:1380,bst:1460,tdp:175,proc:'12nm',p:66,m:88,t:['地区特供'],note:'GME 后缀的亚洲 / 中国市场特供型号，规格与 RX 590 接近但频率略低；2019 年上市时正值矿卡翻新高峰，渠道鱼龙混杂。'},
+{n:'Radeon RX 560 XT',b:'AMD',y:2019,s:'RX 500',a:'GCN 4 Polaris',c:'Ellesmere',sp:1792,v:4,mt:'GDDR5',bus:256,bw:224,ms:7.0,tdp:150,proc:'14nm',p:45,m:80,t:['地区特供'],note:'中国市场特供，实为屏蔽核心的 Ellesmere，与 RX 470D 同源；大量由矿卡板卡翻新而来。'},
+{n:'Radeon VII',b:'AMD',y:2019,s:'Radeon VII',a:'GCN 5 Vega',c:'Vega 20',sp:3840,v:16,mt:'HBM2',bus:4096,bw:1024,ms:2.0,clk:1400,bst:1750,tdp:300,proc:'7nm',p:135,m:55,t:['旗舰/发烧','HBM','小众'],ai:2,note:'全球首款 7nm 游戏卡，16GB HBM2 / 4096bit / 1TB/s 带宽，规格远超同期游戏需求，明显面向内容创作与计算。产量小、流通少，2023 年后因大显存被 AI 玩家追捧。'},
+{n:'AMD BC-160 矿卡',b:'AMD',y:2021,s:'BC 矿卡',a:'RDNA 2',c:'Navi 12',sp:2304,v:8,mt:'GDDR6',bus:128,bw:224,ms:14.0,tdp:185,proc:'7nm',p:null,m:100,t:['纯矿卡','无显示输出','小众'],mr:'AMD 面向区块链计算推出的专用矿卡，无显示输出、无零售渠道，出厂即用于挖矿，100% 矿卡。规格以第三方拆解汇总为准，官方未公开完整数据表。'},
+
+/* ---------- AMD · RDNA / RDNA2 ---------- */
+{n:'Radeon RX 5700 XT',b:'AMD',y:2019,s:'RX 5000',a:'RDNA 1',c:'Navi 10',sp:2560,v:8,mt:'GDDR6',bus:256,bw:448,ms:14.0,clk:1605,bst:1905,tdp:225,proc:'7nm',p:105,m:78,t:['主流'],note:'公版涡轮散热噪音大，非公版差异明显；2020–2022 矿潮中因算力/功耗比优秀被大量采购。'},
+{n:'Radeon RX 5700',b:'AMD',y:2019,s:'RX 5000',a:'RDNA 1',c:'Navi 10',sp:2304,v:8,mt:'GDDR6',bus:256,bw:448,ms:14.0,clk:1465,bst:1725,tdp:180,proc:'7nm',p:92,m:78,t:['主流'],note:'可通过刷 5700 XT BIOS 解锁部分性能，二手市场存在不少刷过 BIOS 的个体。'},
+{n:'Radeon RX 5600 XT',b:'AMD',y:2020,s:'RX 5000',a:'RDNA 1',c:'Navi 10',sp:2304,v:6,mt:'GDDR6',bus:192,bw:288,ms:12.0,clk:1375,bst:1560,tdp:150,proc:'7nm',p:78,m:72,t:['主流'],note:'发布后通过 BIOS 更新提升了显存频率与功耗上限，早期媒体评测数据与零售版存在差异。'},
+{n:'Radeon RX 5500 XT 8GB',b:'AMD',y:2019,s:'RX 5000',a:'RDNA 1',c:'Navi 14',sp:1408,v:8,mt:'GDDR6',bus:128,bw:224,ms:14.0,clk:1717,bst:1845,tdp:130,proc:'7nm',p:45,m:48,t:['主流']},
+{n:'Radeon RX 6800 XT',b:'AMD',y:2020,s:'RX 6000',a:'RDNA 2',c:'Navi 21',sp:4608,v:16,mt:'GDDR6',bus:256,bw:512,ms:16.0,clk:1825,bst:2250,tdp:300,proc:'7nm',p:175,m:75,t:['主流'],note:'配 128MB Infinity Cache，16GB 大显存；2021 年 ETH 挖矿算力突出，是第二波矿潮的 A 卡主力。'},
+{n:'Radeon RX 6800',b:'AMD',y:2020,s:'RX 6000',a:'RDNA 2',c:'Navi 21',sp:3840,v:16,mt:'GDDR6',bus:256,bw:512,ms:16.0,clk:1700,bst:2105,tdp:250,proc:'7nm',p:155,m:72,t:['主流']},
+{n:'Radeon RX 6900 XT',b:'AMD',y:2020,s:'RX 6000',a:'RDNA 2',c:'Navi 21',sp:5120,v:16,mt:'GDDR6',bus:256,bw:512,ms:16.0,clk:1825,bst:2250,tdp:300,proc:'7nm',p:190,m:72,t:['旗舰/发烧']},
+{n:'Radeon RX 6700 XT',b:'AMD',y:2021,s:'RX 6000',a:'RDNA 2',c:'Navi 22',sp:2560,v:12,mt:'GDDR6',bus:192,bw:384,ms:16.0,clk:2321,bst:2581,tdp:230,proc:'7nm',p:135,m:75,t:['主流']},
+{n:'Radeon RX 6700 10GB',b:'AMD',y:2022,s:'RX 6000',a:'RDNA 2',c:'Navi 22',sp:2304,v:10,mt:'GDDR6',bus:160,bw:320,ms:16.0,clk:2174,bst:2495,tdp:175,proc:'7nm',p:118,m:58,t:['地区特供','OEM/马甲'],note:'主要在中国市场与 OEM 渠道流通的特殊 10GB / 160bit 版本。'},
+{n:'Radeon RX 6600 XT',b:'AMD',y:2021,s:'RX 6000',a:'RDNA 2',c:'Navi 23',sp:2048,v:8,mt:'GDDR6',bus:128,bw:256,ms:16.0,clk:1968,bst:2589,tdp:160,proc:'7nm',p:108,m:68,t:['主流']},
+{n:'Radeon RX 6600',b:'AMD',y:2021,s:'RX 6000',a:'RDNA 2',c:'Navi 23',sp:1792,v:8,mt:'GDDR6',bus:128,bw:224,ms:14.0,clk:1626,bst:2491,tdp:132,proc:'7nm',p:95,m:65,t:['主流']},
+{n:'Radeon RX 6750 XT',b:'AMD',y:2022,s:'RX 6000',a:'RDNA 2',c:'Navi 22',sp:2560,v:12,mt:'GDDR6',bus:192,bw:432,ms:18.0,clk:2390,bst:2600,tdp:250,proc:'7nm',p:142,m:45,t:['主流']},
+{n:'Radeon RX 6650 XT',b:'AMD',y:2022,s:'RX 6000',a:'RDNA 2',c:'Navi 23',sp:2048,v:8,mt:'GDDR6',bus:128,bw:280,ms:17.5,clk:2055,bst:2635,tdp:180,proc:'7nm',p:112,m:45,t:['主流']},
+{n:'Radeon RX 6950 XT',b:'AMD',y:2022,s:'RX 6000',a:'RDNA 2',c:'Navi 21',sp:5120,v:16,mt:'GDDR6',bus:256,bw:576,ms:18.0,clk:1890,bst:2310,tdp:335,proc:'7nm',p:200,m:42,t:['旗舰/发烧']},
+{n:'Radeon RX 6500 XT',b:'AMD',y:2022,s:'RX 6000',a:'RDNA 2',c:'Navi 24',sp:1024,v:4,mt:'GDDR6',bus:64,bw:144,ms:18.0,clk:2310,bst:2815,tdp:107,proc:'6nm',p:40,m:10,t:['主流'],note:'仅 PCIe 4.0 x4，插在 PCIe 3.0 平台上性能损失明显；4GB 显存也限制了挖矿用途。'},
+{n:'Radeon RX 6400',b:'AMD',y:2022,s:'RX 6000',a:'RDNA 2',c:'Navi 24',sp:768,v:4,mt:'GDDR6',bus:64,bw:128,ms:16.0,clk:2039,bst:2321,tdp:53,proc:'6nm',p:25,m:5,t:['OEM/马甲','亮机卡'],note:'半高免供电刀卡，多为 OEM 整机与老平台升级用途。'},
+{n:'Radeon Pro W5500',b:'AMD',y:2020,s:'Radeon Pro',a:'RDNA 1',c:'Navi 14',sp:1408,v:8,mt:'GDDR6',bus:128,bw:224,ms:14.0,tdp:125,proc:'7nm',p:45,m:5,t:['专业/工作站','小众']},
+{n:'Radeon Pro W6600',b:'AMD',y:2021,s:'Radeon Pro',a:'RDNA 2',c:'Navi 23',sp:1792,v:8,mt:'GDDR6',bus:128,bw:224,ms:14.0,tdp:100,proc:'7nm',p:85,m:5,t:['专业/工作站','小众']},
+{n:'Radeon Pro W6800',b:'AMD',y:2021,s:'Radeon Pro',a:'RDNA 2',c:'Navi 21',sp:3840,v:32,mt:'GDDR6',bus:256,bw:512,ms:16.0,tdp:250,proc:'7nm',p:155,m:5,t:['专业/工作站','小众'],ai:2,note:'32GB 大显存专业卡，单槽涡轮、6× miniDP 输出，面向工作站与多屏；2023 年后也被用于本地 AI。'},
+
+/* ---------- AMD · RDNA 3 / RDNA 4 ---------- */
+{n:'Radeon RX 7900 XTX',b:'AMD',y:2022,s:'RX 7000',a:'RDNA 3',c:'Navi 31',sp:6144,v:24,mt:'GDDR6',bus:384,bw:960,ms:20.0,clk:1855,bst:2500,tdp:355,proc:'5nm',p:265,m:5,t:['旗舰/发烧'],ai:2,note:'Chiplet 设计（1×GCD + 6×MCD），24GB 显存；2023 年后也常被用于本地大模型推理。'},
+{n:'Radeon RX 7900 XT',b:'AMD',y:2022,s:'RX 7000',a:'RDNA 3',c:'Navi 31',sp:5376,v:20,mt:'GDDR6',bus:320,bw:800,ms:20.0,clk:1500,bst:2400,tdp:315,proc:'5nm',p:230,m:5,t:['主流']},
+{n:'Radeon RX 7900 GRE',b:'AMD',y:2023,s:'RX 7000',a:'RDNA 3',c:'Navi 31',sp:5120,v:16,mt:'GDDR6',bus:256,bw:640,ms:18.0,clk:1880,bst:2245,tdp:260,proc:'5nm',p:195,m:4,t:['地区特供'],note:'最初为中国市场特供的 GRE（Golden Rabbit Edition）型号，后陆续在其他地区上市，规格介于 7900 XT 与 7800 XT 之间。'},
+{n:'Radeon RX 7800 XT',b:'AMD',y:2023,s:'RX 7000',a:'RDNA 3',c:'Navi 32',sp:3840,v:16,mt:'GDDR6',bus:256,bw:624,ms:19.5,clk:2124,bst:2430,tdp:263,proc:'5nm',p:180,m:3,t:['主流']},
+{n:'Radeon RX 7700 XT',b:'AMD',y:2023,s:'RX 7000',a:'RDNA 3',c:'Navi 32',sp:3456,v:12,mt:'GDDR6',bus:192,bw:432,ms:18.0,clk:2171,bst:2544,tdp:245,proc:'5nm',p:150,m:3,t:['主流']},
+{n:'Radeon RX 7600',b:'AMD',y:2023,s:'RX 7000',a:'RDNA 3',c:'Navi 33',sp:2048,v:8,mt:'GDDR6',bus:128,bw:288,ms:18.0,clk:2250,bst:2655,tdp:165,proc:'6nm',p:100,m:3,t:['主流']},
+{n:'Radeon RX 7600 XT',b:'AMD',y:2024,s:'RX 7000',a:'RDNA 3',c:'Navi 33',sp:2048,v:16,mt:'GDDR6',bus:128,bw:288,ms:18.0,clk:2470,bst:2755,tdp:190,proc:'6nm',p:110,m:3,t:['主流']},
+{n:'Radeon RX 7500F',b:'AMD',y:2023,s:'RX 7000',a:'RDNA 3',c:'Navi 33',sp:2048,v:8,mt:'GDDR6',bus:128,bw:288,ms:18.0,tdp:180,proc:'6nm',p:90,m:3,t:['地区特供'],note:'中国市场特供型号，规格接近 RX 7600 但频率与功耗设定不同，无官方全球零售版本。'},
+{n:'Radeon RX 7400',b:'AMD',y:2025,s:'RX 7000 OEM',a:'RDNA 3',c:'Navi 33',sp:1792,v:8,mt:'GDDR6',bus:128,bw:216,ms:13.5,tdp:43,proc:'6nm',p:45,m:1,t:['OEM/马甲','小众'],uv:1,note:'面向 OEM 整机的低功耗型号，规格来自第三方公开汇总，官方资料有限。'},
+{n:'Radeon RX 9070 XT',b:'AMD',y:2025,s:'RX 9000',a:'RDNA 4',c:'Navi 48',sp:4096,v:16,mt:'GDDR6',bus:256,bw:640,ms:20.0,clk:2400,bst:2970,tdp:304,proc:'4nm',p:230,m:2,t:['主流'],note:'RDNA 4 回归单芯片设计，64 CU / 4096 流处理器，配 64MB Infinity Cache，支持 FSR 4；光栅性能对标 RTX 5070 Ti。'},
+{n:'Radeon RX 9070',b:'AMD',y:2025,s:'RX 9000',a:'RDNA 4',c:'Navi 48',sp:3584,v:16,mt:'GDDR6',bus:256,bw:640,ms:20.0,clk:2100,bst:2520,tdp:220,proc:'4nm',p:205,m:2,t:['主流']},
+{n:'Radeon RX 9070 GRE',b:'AMD',y:2025,s:'RX 9000',a:'RDNA 4',c:'Navi 48',sp:3072,v:12,mt:'GDDR6',bus:192,bw:432,ms:18.0,clk:2220,bst:2790,tdp:220,proc:'4nm',p:175,m:2,t:['地区特供'],note:'48 CU / 3072 流处理器、12GB 192bit，2025 年先在中国市场上市，2026 年扩展至全球；显存规格低于 RX 9070。'},
+{n:'Radeon RX 9060 XT 16GB',b:'AMD',y:2025,s:'RX 9000',a:'RDNA 4',c:'Navi 44',sp:2048,v:16,mt:'GDDR6',bus:128,bw:320,ms:20.0,clk:2530,bst:3130,tdp:160,proc:'4nm',p:125,m:2,t:['主流']},
+{n:'Radeon RX 9060 XT 8GB',b:'AMD',y:2025,s:'RX 9000',a:'RDNA 4',c:'Navi 44',sp:2048,v:8,mt:'GDDR6',bus:128,bw:320,ms:20.0,clk:2530,bst:3130,tdp:150,proc:'4nm',p:120,m:2,t:['主流']},
+{n:'Radeon RX 9060',b:'AMD',y:2025,s:'RX 9000 OEM',a:'RDNA 4',c:'Navi 44',sp:1792,v:8,mt:'GDDR6',bus:128,bw:288,ms:18.0,tdp:132,proc:'4nm',p:105,m:1,t:['OEM/马甲','待核实'],uv:1,note:'主要面向 OEM / 区域渠道的精简版，规格来自第三方公开汇总，性能指数为估算。'},
+
+/* ---------- Intel Arc ---------- */
+{n:'Intel Arc A770 16GB',b:'Intel',y:2022,s:'Arc Alchemist',a:'Xe-HPG',c:'ACM-G10',sp:4096,v:16,mt:'GDDR6',bus:256,bw:560,ms:17.5,clk:2100,bst:0,tdp:225,proc:'6nm',p:105,m:8,t:['小众'],note:'32 个 Xe 核心 / 4096 着色单元。发布初期 DX9/DX11 驱动表现不佳，后续驱动大幅改善；需开启 Resizable BAR 才能发挥性能。'},
+{n:'Intel Arc A770 8GB',b:'Intel',y:2022,s:'Arc Alchemist',a:'Xe-HPG',c:'ACM-G10',sp:4096,v:8,mt:'GDDR6',bus:256,bw:560,ms:17.5,clk:2100,bst:0,tdp:225,proc:'6nm',p:100,m:8,t:['小众']},
+{n:'Intel Arc A750',b:'Intel',y:2022,s:'Arc Alchemist',a:'Xe-HPG',c:'ACM-G10',sp:3584,v:8,mt:'GDDR6',bus:256,bw:512,ms:16.0,clk:2050,bst:0,tdp:225,proc:'6nm',p:92,m:8,t:['小众']},
+{n:'Intel Arc A580',b:'Intel',y:2023,s:'Arc Alchemist',a:'Xe-HPG',c:'ACM-G10',sp:3072,v:8,mt:'GDDR6',bus:256,bw:512,ms:16.0,clk:1700,bst:0,tdp:185,proc:'6nm',p:70,m:5,t:['地区特供','OEM/马甲','小众'],note:'最先在中国市场与 OEM 渠道上市的型号，海外零售很少见。'},
+{n:'Intel Arc A380',b:'Intel',y:2022,s:'Arc Alchemist',a:'Xe-HPG',c:'ACM-G11',sp:1024,v:6,mt:'GDDR6',bus:96,bw:186,ms:15.5,clk:2000,bst:0,tdp:75,proc:'6nm',p:35,m:3,t:['地区特供','小众'],note:'中国市场首发的入门 Arc 卡，8 Xe 核心 / 1024 着色单元，AV1 硬编码能力在同价位突出。'},
+{n:'Intel Arc A310',b:'Intel',y:2023,s:'Arc Alchemist',a:'Xe-HPG',c:'ACM-G11',sp:512,v:4,mt:'GDDR6',bus:64,bw:124,ms:15.5,clk:2000,bst:0,tdp:75,proc:'6nm',p:22,m:2,t:['OEM/马甲','小众']},
+{n:'Intel Arc B580',b:'Intel',y:2024,s:'Arc Battlemage',a:'Xe2-HPG',c:'BMG-G21',sp:2560,v:12,mt:'GDDR6',bus:192,bw:456,ms:19.0,clk:2670,bst:2850,tdp:190,proc:'5nm',p:125,m:2,t:['小众'],note:'20 个 Xe2 核心 / 2560 着色单元，12GB 显存；依赖 Resizable BAR 与较新 CPU 平台，老平台性能损失明显。'},
+{n:'Intel Arc B570',b:'Intel',y:2025,s:'Arc Battlemage',a:'Xe2-HPG',c:'BMG-G21',sp:2304,v:10,mt:'GDDR6',bus:160,bw:380,ms:19.0,clk:2500,bst:2750,tdp:150,proc:'5nm',p:105,m:2,t:['小众']},
+{n:'Intel Arc B770',b:'Intel',y:2026,s:'Arc Battlemage',a:'Xe2-HPG',c:'BMG-G31',sp:4096,v:16,mt:'GDDR6',bus:256,bw:512,ms:16.0,clk:2100,bst:2400,tdp:225,proc:'5nm',p:175,m:1,t:['待核实','小众'],uv:1,note:'2026 年第三方数据库收录的 Battlemage 大核心型号，规格与上市状态以官方发布为准，性能指数为估算。'},
+{n:'Intel Arc Pro B50',b:'Intel',y:2025,s:'Arc Pro',a:'Xe2-HPG',c:'BMG-G21',sp:2048,v:16,mt:'GDDR6',bus:128,bw:288,ms:18.0,tdp:70,proc:'5nm',p:60,m:2,t:['专业/工作站','待核实','小众'],uv:1,note:'工作站 / 本地 AI 推理定位的低功耗 16GB 卡，规格来自第三方公开汇总。'},
+{n:'Intel Arc Pro B60 24GB',b:'Intel',y:2025,s:'Arc Pro',a:'Xe2-HPG',c:'BMG-G21',sp:2560,v:24,mt:'GDDR6',bus:192,bw:456,ms:19.0,tdp:200,proc:'5nm',p:120,m:2,t:['专业/工作站','待核实','小众'],uv:1,ai:2,note:'24GB 大显存专业卡，还有双芯 B60 Dual 版本；主要面向本地 AI 推理与工作站，规格来自第三方公开汇总。'},
+
+/* ---------- 国产 / 其他 ---------- */
+{n:'摩尔线程 MTT S80',b:'其他',y:2022,s:'MTT S 系列',a:'MUSA 统一架构',c:'春晓',sp:4096,v:16,mt:'GDDR6',bus:256,bw:448,ms:14.0,clk:1800,bst:0,tdp:255,proc:'12nm',p:35,m:0,t:['国产','性能不可比','小众'],soft:1,note:'国产全功能 GPU，4096 个 MUSA 核心。驱动与 DirectX / Vulkan 支持持续完善中，游戏兼容性差异极大，跨平台性能不可与 N/A 卡直接比较；性能指数仅为大致定位估算。'},
+{n:'摩尔线程 MTT S70',b:'其他',y:2023,s:'MTT S 系列',a:'MUSA 统一架构',c:'春晓',sp:3584,v:7,mt:'GDDR6',bus:160,bw:392,ms:19.6,clk:1600,bst:0,tdp:160,proc:'12nm',p:28,m:0,t:['国产','性能不可比','待核实','小众'],uv:1,soft:1,note:'7GB / 160bit 的非标准显存配置，规格以公开资料为准；游戏性能口径不可比，指数为估算。'},
+{n:'摩尔线程 MTT S30',b:'其他',y:2023,s:'MTT S 系列',a:'MUSA 统一架构',c:'苏堤',sp:1024,v:4,mt:'GDDR6',bus:128,bw:192,ms:12.0,tdp:40,proc:'12nm',p:10,m:0,t:['国产','性能不可比','小众'],soft:1,note:'面向办公与轻量图形处理的国产入门卡，游戏兼容性有限，性能指数为估算。'},
+{n:'Radeon AI PRO R9700',b:'AMD',y:2025,s:'Radeon AI PRO',a:'RDNA 4',c:'Navi 48',sp:4096,v:32,mt:'GDDR6',bus:256,bw:640,ms:20.0,tdp:300,proc:'4nm',p:null,m:2,t:['专业/工作站','待核实','小众'],uv:1,ai:3,note:'面向本地 AI 推理 / 工作站的 32GB 大显存专业卡，非游戏定位，不参与游戏天梯；规格来自第三方公开汇总。'},
+/* ---------- 增补：NVIDIA · 2014–2015 入门 / OEM / Quadro ---------- */
+{n:'GeForce GT 710',b:'NVIDIA',y:2014,s:'GT 700',a:'Kepler',c:'GK208',sp:192,v:2,mt:'DDR3',bus:64,bw:14,ms:1.8,clk:954,bst:0,tdp:19,proc:'28nm',p:3,m:2,t:['亮机卡','OEM/马甲'],note:'同型号存在 Fermi 与 Kepler、DDR3 与 GDDR5 多个版本，规格差异极大；这里是常见的 DDR3 版。'},
+{n:'GeForce GT 720',b:'NVIDIA',y:2014,s:'GT 700',a:'Kepler',c:'GK208',sp:192,v:2,mt:'DDR3',bus:64,bw:14,ms:1.8,clk:797,bst:0,tdp:19,proc:'28nm',p:4,m:2,t:['亮机卡','OEM/马甲']},
+{n:'GeForce GT 740',b:'NVIDIA',y:2014,s:'GT 700',a:'Kepler',c:'GK107',sp:384,v:2,mt:'GDDR5',bus:128,bw:80,ms:5.0,clk:993,bst:0,tdp:64,proc:'28nm',p:8,m:3,t:['亮机卡','OEM/马甲'],note:'另有 DDR3 版本的 OEM 卡，带宽仅约 21GB/s，性能差距接近一倍。'},
+{n:'GeForce GTX 745',b:'NVIDIA',y:2014,s:'GTX 700 OEM',a:'Maxwell 1',c:'GM107',sp:384,v:4,mt:'DDR3',bus:128,bw:21,ms:1.8,clk:1033,bst:0,tdp:55,proc:'28nm',p:15,m:3,t:['OEM/马甲','小众'],note:'仅随品牌整机出货的 OEM 型号，4GB DDR3 显存带宽极低，容易与零售 GTX 750 混淆。'},
+{n:'Quadro K620',b:'NVIDIA',y:2014,s:'Quadro K',a:'Maxwell 1',c:'GM107',sp:384,v:2,mt:'DDR3',bus:128,bw:29,ms:1.8,tdp:41,proc:'28nm',p:10,m:2,t:['专业/工作站','小众']},
+{n:'Quadro K2200',b:'NVIDIA',y:2014,s:'Quadro K',a:'Maxwell 1',c:'GM107',sp:640,v:4,mt:'GDDR5',bus:128,bw:80,ms:5.0,tdp:68,proc:'28nm',p:25,m:3,t:['专业/工作站','小众']},
+
+/* ---------- 增补：NVIDIA · Pascal 变体与专业卡 ---------- */
+{n:'GeForce GTX 1050 3GB',b:'NVIDIA',y:2018,s:'GTX 10',a:'Pascal',c:'GP107',sp:768,v:3,mt:'GDDR5',bus:96,bw:84,ms:7.0,clk:1392,bst:1518,tdp:75,proc:'14nm',p:35,m:25,t:['主流','小众'],note:'后期推出的 3GB / 96bit 变体，核心规格与 1050 Ti 相同但位宽被削减。'},
+{n:'GeForce GTX 1060 6GB 9Gbps',b:'NVIDIA',y:2018,s:'GTX 10',a:'Pascal',c:'GP106',sp:1280,v:6,mt:'GDDR5',bus:192,bw:216,ms:9.0,clk:1506,bst:1708,tdp:120,proc:'16nm',p:74,m:85,t:['主流'],note:'2018 年换装 9Gbps 显存颗粒的后期批次，带宽由 192 提升至 216GB/s，对 Ethash 算力有额外增益，矿场偏好该批次。'},
+{n:'Quadro P400',b:'NVIDIA',y:2017,s:'Quadro P',a:'Pascal',c:'GP107',sp:256,v:2,mt:'GDDR5',bus:64,bw:32,ms:4.0,tdp:30,proc:'14nm',p:8,m:2,t:['专业/工作站','小众']},
+{n:'Quadro P2000',b:'NVIDIA',y:2017,s:'Quadro P',a:'Pascal',c:'GP106',sp:1024,v:5,mt:'GDDR5',bus:160,bw:140,ms:7.0,tdp:75,proc:'16nm',p:45,m:5,t:['专业/工作站','小众']},
+{n:'Quadro P4000',b:'NVIDIA',y:2017,s:'Quadro P',a:'Pascal',c:'GP104',sp:1792,v:8,mt:'GDDR5',bus:256,bw:243,ms:7.6,tdp:105,proc:'16nm',p:80,m:8,t:['专业/工作站','小众']},
+{n:'Quadro P5000',b:'NVIDIA',y:2016,s:'Quadro P',a:'Pascal',c:'GP104',sp:2560,v:16,mt:'GDDR5',bus:256,bw:288,ms:9.0,tdp:180,proc:'16nm',p:105,m:10,t:['专业/工作站','小众'],ai:1},
+{n:'Quadro GP100',b:'NVIDIA',y:2016,s:'Quadro P',a:'Pascal',c:'GP100',sp:3584,v:16,mt:'HBM2',bus:4096,bw:717,ms:1.4,tdp:235,proc:'16nm',p:120,m:8,t:['专业/工作站','HBM','小众'],ai:2,note:'带 NVLink 与 FP64 能力的高端计算卡，16GB HBM2 / 4096bit，二手多来自工作站与实验室。'},
+{n:'Tesla P4 8GB（魔改）',b:'NVIDIA',y:2016,s:'Tesla 魔改',a:'Pascal',c:'GP104',sp:2560,v:8,mt:'GDDR5',bus:256,bw:192,ms:8.0,tdp:75,proc:'16nm',p:null,m:5,t:['无显示输出','魔改/改装','小众'],ai:2,note:'被动散热的推理加速卡，无显示输出，需改装散热与驱动；75W 低功耗使其常被塞进服务器或 NAS 做转码与推理。'},
+{n:'Tesla P100 16GB（魔改）',b:'NVIDIA',y:2016,s:'Tesla 魔改',a:'Pascal',c:'GP100',sp:3584,v:16,mt:'HBM2',bus:4096,bw:732,ms:1.4,tdp:250,proc:'16nm',p:null,m:5,t:['无显示输出','魔改/改装','小众'],ai:3,note:'数据中心计算卡，无显示输出；16GB HBM2 在 2023 年后被少量用于本地 LLM 推理，但驱动与游戏兼容性基本为零。'},
+{n:'Tesla V100 16GB（魔改）',b:'NVIDIA',y:2017,s:'Tesla 魔改',a:'Volta',c:'GV100',sp:5120,v:16,mt:'HBM2',bus:4096,bw:900,ms:1.75,tdp:250,proc:'12nm',p:null,m:4,t:['无显示输出','魔改/改装','小众'],ai:3,note:'带 Tensor Core 的深度学习卡，无显示输出；二手均为服务器退役件，需改装散热，几乎不具备游戏可用性。'},
+
+/* ---------- 增补：NVIDIA · Turing 专业卡与变体 ---------- */
+{n:'Quadro RTX 4000',b:'NVIDIA',y:2018,s:'Quadro RTX',a:'Turing',c:'TU104',sp:2304,v:8,mt:'GDDR6',bus:256,bw:416,ms:13.0,tdp:160,proc:'12nm',p:100,m:8,t:['专业/工作站','小众']},
+{n:'Quadro RTX 5000',b:'NVIDIA',y:2018,s:'Quadro RTX',a:'Turing',c:'TU104',sp:3072,v:16,mt:'GDDR6',bus:256,bw:448,ms:14.0,tdp:230,proc:'12nm',p:120,m:8,t:['专业/工作站','小众'],ai:1},
+{n:'Quadro RTX 6000',b:'NVIDIA',y:2018,s:'Quadro RTX',a:'Turing',c:'TU102',sp:4608,v:24,mt:'GDDR6',bus:384,bw:672,ms:14.0,tdp:260,proc:'12nm',p:165,m:10,t:['专业/工作站','小众'],ai:2},
+{n:'Quadro RTX 8000',b:'NVIDIA',y:2018,s:'Quadro RTX',a:'Turing',c:'TU102',sp:4608,v:48,mt:'GDDR6',bus:384,bw:672,ms:14.0,tdp:260,proc:'12nm',p:165,m:8,t:['专业/工作站','小众'],ai:3,note:'48GB 超大显存的渲染 / 仿真专业卡，2023 年后因大显存被本地 AI 市场大量搜罗，二手需确认是否为服务器退役件。'},
+{n:'GeForce GTX 1650 GDDR6',b:'NVIDIA',y:2020,s:'GTX 16',a:'Turing',c:'TU117',sp:896,v:4,mt:'GDDR6',bus:128,bw:192,ms:12.0,clk:1410,bst:1590,tdp:75,proc:'12nm',p:40,m:22,t:['主流','小众'],note:'后期 GDDR6 版本，带宽较早期 GDDR5 版提升，但核心规格不变；购买时需确认显存类型。'},
+
+/* ---------- 增补：NVIDIA · Ampere 专业卡与变体 ---------- */
+{n:'RTX A4500 20GB',b:'NVIDIA',y:2021,s:'RTX A 系列',a:'Ampere',c:'GA102',sp:7168,v:20,mt:'GDDR6',bus:320,bw:640,ms:16.0,tdp:200,proc:'8nm',p:155,m:8,t:['专业/工作站','小众'],ai:2},
+{n:'RTX A5000 24GB',b:'NVIDIA',y:2021,s:'RTX A 系列',a:'Ampere',c:'GA102',sp:8192,v:24,mt:'GDDR6',bus:384,bw:768,ms:16.0,tdp:230,proc:'8nm',p:165,m:8,t:['专业/工作站','小众'],ai:2},
+{n:'RTX A5500 24GB',b:'NVIDIA',y:2022,s:'RTX A 系列',a:'Ampere',c:'GA102',sp:10240,v:24,mt:'GDDR6',bus:384,bw:768,ms:16.0,tdp:230,proc:'8nm',p:180,m:8,t:['专业/工作站','小众'],ai:2},
+{n:'RTX A6000 48GB',b:'NVIDIA',y:2020,s:'RTX A 系列',a:'Ampere',c:'GA102',sp:10752,v:48,mt:'GDDR6',bus:384,bw:768,ms:16.0,tdp:300,proc:'8nm',p:195,m:8,t:['专业/工作站','小众'],ai:3,note:'48GB GDDR6 + NVLink，双槽涡轮工作站旗舰；2020–2022 也少量进入高端矿场，2023 年后成为本地大模型推理热门卡。'},
+{n:'GeForce RTX 3080 12GB',b:'NVIDIA',y:2022,s:'RTX 30',a:'Ampere',c:'GA102',sp:8960,v:12,mt:'GDDR6X',bus:384,bw:912,ms:19.0,clk:1260,bst:1710,tdp:350,proc:'8nm',p:178,m:72,t:['主流'],note:'2022 年初推出的 12GB 变体，位宽由 320bit 扩至 384bit；上市时仍在矿潮尾段，GPU 缺货严重。'},
+{n:'GeForce RTX 3060 Ti GDDR6X',b:'NVIDIA',y:2022,s:'RTX 30',a:'Ampere',c:'GA104',sp:4864,v:8,mt:'GDDR6X',bus:256,bw:608,ms:19.0,clk:1410,bst:1665,tdp:200,proc:'8nm',p:133,m:75,t:['主流','小众'],note:'换装 GDDR6X 的后期批次，带宽由 448 提升至 608GB/s，算力表现更好，同样处于矿潮尾段。'},
+{n:'NVIDIA A100 40GB（魔改）',b:'NVIDIA',y:2020,s:'A100 魔改',a:'Ampere',c:'GA100',sp:6912,v:40,mt:'HBM2e',bus:5120,bw:1555,ms:2.4,tdp:250,proc:'7nm',p:null,m:3,t:['无显示输出','魔改/改装','小众'],ai:3,note:'数据中心训练卡，无显示输出、被动散热，需改装涡轮散热；40GB HBM2e 与 NVLink 面向 AI 训练而非图形，游戏性能口径完全不可比。'},
+
+/* ---------- 增补：NVIDIA · Ada / Blackwell 专业卡 ---------- */
+{n:'RTX 4000 Ada 20GB',b:'NVIDIA',y:2023,s:'RTX Ada 专业',a:'Ada Lovelace',c:'AD104',sp:6144,v:20,mt:'GDDR6',bus:160,bw:360,ms:18.0,tdp:130,proc:'4N',p:145,m:2,t:['专业/工作站','小众'],ai:2},
+{n:'RTX 4500 Ada 24GB',b:'NVIDIA',y:2023,s:'RTX Ada 专业',a:'Ada Lovelace',c:'AD104',sp:7680,v:24,mt:'GDDR6',bus:192,bw:432,ms:18.0,tdp:210,proc:'4N',p:180,m:2,t:['专业/工作站','小众'],ai:2},
+{n:'RTX 5000 Ada 32GB',b:'NVIDIA',y:2023,s:'RTX Ada 专业',a:'Ada Lovelace',c:'AD102',sp:12800,v:32,mt:'GDDR6',bus:256,bw:576,ms:18.0,tdp:250,proc:'4N',p:230,m:2,t:['专业/工作站','小众'],ai:3},
+{n:'RTX 6000 Ada 48GB',b:'NVIDIA',y:2022,s:'RTX Ada 专业',a:'Ada Lovelace',c:'AD102',sp:18176,v:48,mt:'GDDR6',bus:384,bw:960,ms:20.0,tdp:300,proc:'4N',p:300,m:2,t:['专业/工作站','小众'],ai:3,note:'Ada 时代工作站旗舰，18176 CUDA + 48GB GDDR6，双槽主动散热；主要面向渲染、仿真与本地大模型。'},
+{n:'NVIDIA L40S 48GB',b:'NVIDIA',y:2023,s:'数据中心',a:'Ada Lovelace',c:'AD102',sp:18176,v:48,mt:'GDDR6',bus:384,bw:864,ms:18.0,tdp:350,proc:'4N',p:null,m:2,t:['无显示输出','专业/工作站','小众'],ai:3,note:'面向 AI 推理与图形渲染的数据中心卡，无显示输出、被动散热；二手几乎全部来自服务器退役。'},
+{n:'RTX PRO 6000 Blackwell 96GB',b:'NVIDIA',y:2025,s:'RTX PRO Blackwell',a:'Blackwell',c:'GB202',sp:24064,v:96,mt:'GDDR7',bus:512,bw:1792,ms:28.0,tdp:600,proc:'4N',p:null,m:1,t:['专业/工作站','小众'],ai:3,note:'工作站版 96GB GDDR7 ECC / 512bit / 1792GB/s、24064 CUDA、600W，4×DP 2.1；另有服务器版带宽 1597GB/s。不面向游戏，性能指数不可比。'},
+{n:'RTX PRO 4500 Blackwell 32GB',b:'NVIDIA',y:2025,s:'RTX PRO Blackwell',a:'Blackwell',c:'GB203',sp:10752,v:32,mt:'GDDR7',bus:256,bw:896,ms:28.0,tdp:200,proc:'4N',p:null,m:1,t:['专业/工作站','待核实','小众'],uv:1,ai:2,note:'32GB GDDR7 / 896GB/s / 200W 双槽工作站卡；核心规模为第三方汇总值，规格待核实。'},
+{n:'RTX PRO 4000 Blackwell 24GB',b:'NVIDIA',y:2025,s:'RTX PRO Blackwell',a:'Blackwell',c:'GB203',sp:8960,v:24,mt:'GDDR7',bus:192,bw:672,ms:28.0,tdp:145,proc:'4N',p:null,m:1,t:['专业/工作站','待核实','小众'],uv:1,ai:2,note:'24GB GDDR7 / 672GB/s / 145W 单槽工作站卡；另有 70W 的 SFF 半高版本（带宽 432GB/s）。核心规模待核实。'},
+{n:'RTX PRO 2000 Blackwell 16GB',b:'NVIDIA',y:2025,s:'RTX PRO Blackwell',a:'Blackwell',c:'GB206',sp:4352,v:16,mt:'GDDR7',bus:128,bw:448,ms:28.0,tdp:70,proc:'4N',p:null,m:1,t:['专业/工作站','待核实','小众'],uv:1,note:'70W 半高 SFF 工作站卡，16GB GDDR7；核心规模为第三方汇总值，规格待核实。'},
+
+/* ---------- 增补：AMD · 2014–2016 OEM / 入门 ---------- */
+{n:'Radeon R5 230',b:'AMD',y:2014,s:'R5 200 OEM',a:'TeraScale 2',c:'Caicos',sp:160,v:1,mt:'DDR3',bus:64,bw:10,ms:1.3,tdp:19,proc:'40nm',p:4,m:2,t:['OEM/马甲','亮机卡','小众'],note:'老核心换名的 OEM 亮机卡，仅支持旧版 API，无统一着色器架构意义上的流处理器计数口径。'},
+{n:'Radeon R7 350',b:'AMD',y:2016,s:'R7 300 OEM',a:'GCN 1',c:'Oland',sp:512,v:2,mt:'GDDR5',bus:128,bw:72,ms:4.5,tdp:55,proc:'28nm',p:15,m:5,t:['OEM/马甲','小众']},
+{n:'Radeon R5 340X',b:'AMD',y:2016,s:'R5 300 OEM',a:'GCN 1',c:'Oland',sp:384,v:2,mt:'DDR3',bus:64,bw:16,ms:2.0,tdp:40,proc:'28nm',p:6,m:3,t:['OEM/马甲','亮机卡','小众']},
+{n:'Radeon RX 455',b:'AMD',y:2016,s:'RX 400 OEM',a:'GCN 4 Polaris',c:'Baffin',sp:768,v:2,mt:'GDDR5',bus:128,bw:104,ms:6.5,tdp:75,proc:'14nm',p:28,m:12,t:['OEM/马甲','小众'],note:'仅面向品牌整机的 OEM 型号，无零售盒装版本。'},
+{n:'Radeon R9 380 4GB',b:'AMD',y:2015,s:'R9 300',a:'GCN 3',c:'Antigua',sp:1792,v:4,mt:'GDDR5',bus:256,bw:176,ms:5.5,clk:918,bst:0,tdp:190,proc:'28nm',p:44,m:68,t:['主流'],note:'4GB 非公版是市面主流，显存容量足够覆盖 2016 年早期 ETH DAG 文件，是矿潮早期常见型号。'},
+
+/* ---------- 增补：AMD · Polaris / Vega 变体与专业卡 ---------- */
+{n:'Radeon RX 480 4GB',b:'AMD',y:2016,s:'RX 400',a:'GCN 4 Polaris',c:'Ellesmere',sp:2304,v:4,mt:'GDDR5',bus:256,bw:224,ms:7.0,clk:1120,bst:1266,tdp:150,proc:'14nm',p:60,m:88,t:['主流'],note:'首发 4GB 版本，后期矿用中常被刷成 8GB 或改装显存颗粒，验货时需核对颗粒批次。'},
+{n:'Radeon RX 470 8GB',b:'AMD',y:2016,s:'RX 400',a:'GCN 4 Polaris',c:'Ellesmere',sp:2048,v:8,mt:'GDDR5',bus:256,bw:224,ms:7.0,clk:926,bst:1206,tdp:120,proc:'14nm',p:59,m:92,t:['主流'],note:'8GB 版本在 2017 年后 DAG 继续增长时仍有挖矿价值，是非公版矿卡的主力配置之一。'},
+{n:'Radeon RX 570 8GB',b:'AMD',y:2017,s:'RX 500',a:'GCN 4 Polaris',c:'Ellesmere',sp:2048,v:8,mt:'GDDR5',bus:256,bw:224,ms:7.0,clk:1168,bst:1244,tdp:150,proc:'14nm',p:58,m:94,t:['主流']},
+{n:'Radeon RX 550 4GB',b:'AMD',y:2017,s:'RX 500',a:'GCN 4 Polaris',c:'Lexa',sp:512,v:4,mt:'GDDR5',bus:128,bw:112,ms:7.0,clk:1100,bst:1183,tdp:50,proc:'14nm',p:21,m:12,t:['亮机卡']},
+{n:'Radeon RX Vega 64 Liquid',b:'AMD',y:2017,s:'RX Vega',a:'GCN 5 Vega',c:'Vega 10',sp:4096,v:8,mt:'HBM2',bus:2048,bw:484,ms:1.9,clk:1406,bst:1677,tdp:345,proc:'14nm',p:88,m:78,t:['旗舰/发烧','HBM','小众'],note:'一体式水冷限量版，功耗放宽到 345W；产量小，二手多为收藏或改装件，水泵老化是重点检查项。'},
+{n:'Radeon Pro WX 8200',b:'AMD',y:2018,s:'Radeon Pro',a:'GCN 5 Vega',c:'Vega 10',sp:3584,v:8,mt:'HBM2',bus:2048,bw:512,ms:2.0,tdp:230,proc:'14nm',p:88,m:8,t:['专业/工作站','HBM','小众'],ai:1},
+{n:'Radeon Pro WX 9100',b:'AMD',y:2017,s:'Radeon Pro',a:'GCN 5 Vega',c:'Vega 10',sp:4096,v:16,mt:'HBM2',bus:2048,bw:484,ms:1.9,tdp:250,proc:'14nm',p:95,m:10,t:['专业/工作站','HBM','小众'],ai:2},
+{n:'Radeon Pro SSG 16GB',b:'AMD',y:2017,s:'Radeon Pro',a:'GCN 5 Vega',c:'Vega 10',sp:4096,v:16,mt:'HBM2',bus:2048,bw:484,ms:1.9,tdp:250,proc:'14nm',p:95,m:8,t:['专业/工作站','HBM','小众'],ai:2,note:'板载 2TB NVMe SSD 的实验性专业卡，面向超大素材实时编辑；产量极少，属于收藏级小众型号。'},
+{n:'Radeon RX 580 8GB 白牌翻新',b:'AMD',y:2019,s:'白牌/翻新',a:'GCN 4 Polaris',c:'Ellesmere',sp:2048,v:8,mt:'GDDR5',bus:256,bw:224,ms:7.0,tdp:150,proc:'14nm',p:56,m:100,t:['翻新/白牌','小众'],mr:'这不是官方零售型号，而是 2019 年后由第三方用退役矿卡核心、回收 PCB 或全新白牌 PCB 拼装的 RX 580 类显卡。出厂即来自矿卡拆解产业链，100% 存在矿用或翻新件历史，通常无品牌保修、BIOS 混乱、显存颗粒批次混杂。购买时务必核对设备 ID、BIOS 版本与显存报错。'},
+{n:'Radeon RX 570 4G 矿卡定制版',b:'AMD',y:2018,s:'矿卡定制',a:'GCN 4 Polaris',c:'Ellesmere',sp:2048,v:4,mt:'GDDR5',bus:256,bw:224,ms:7.0,tdp:120,proc:'14nm',p:null,m:100,t:['纯矿卡','小众'],mr:'厂商直接面向矿场出货的定制版本，常见单 HDMI / DVI 接口、简化供电、无零售包装与保修，部分批次甚至取消显示输出。100% 矿卡，2022 年后以极低价格流入二手市场。'},
+
+/* ---------- 增补：AMD · RDNA 变体与专业卡 ---------- */
+{n:'Radeon RX 5500 XT 4GB',b:'AMD',y:2019,s:'RX 5000',a:'RDNA 1',c:'Navi 14',sp:1408,v:4,mt:'GDDR6',bus:128,bw:224,ms:14.0,clk:1717,bst:1845,tdp:130,proc:'7nm',p:43,m:45,t:['主流']},
+{n:'Radeon RX 5700 XT 50th',b:'AMD',y:2019,s:'RX 5000',a:'RDNA 1',c:'Navi 10',sp:2560,v:8,mt:'GDDR6',bus:256,bw:448,ms:14.0,clk:1680,bst:1980,tdp:225,proc:'7nm',p:107,m:65,t:['小众','旗舰/发烧'],note:'AMD 50 周年纪念限量版，金色外壳与签名，频率略高于公版；流通量小，收藏属性强于实用。'},
+{n:'Radeon RX 6900 XT LC',b:'AMD',y:2021,s:'RX 6000',a:'RDNA 2',c:'Navi 21',sp:5120,v:16,mt:'GDDR6',bus:256,bw:512,ms:16.0,clk:2050,bst:2435,tdp:330,proc:'7nm',p:195,m:60,t:['小众','旗舰/发烧'],note:'AMD 官方液冷限量版，120mm 一体水冷、330W 功耗；仅少量出货，二手需检查水泵与冷头密封。'},
+{n:'Radeon RX 6300',b:'AMD',y:2022,s:'RX 6000 OEM',a:'RDNA 2',c:'Navi 24',sp:768,v:2,mt:'GDDR6',bus:32,bw:64,ms:16.0,tdp:32,proc:'6nm',p:18,m:2,t:['OEM/马甲','亮机卡','小众'],note:'32bit 位宽、PCIe 4.0 x4 的 OEM 亮机卡，带宽极低，仅用于整机多屏输出。'},
+{n:'Radeon Pro W5700',b:'AMD',y:2019,s:'Radeon Pro',a:'RDNA 1',c:'Navi 10',sp:2304,v:8,mt:'GDDR6',bus:256,bw:448,ms:14.0,tdp:205,proc:'7nm',p:85,m:8,t:['专业/工作站','小众']},
+{n:'Radeon RX 7650 GRE',b:'AMD',y:2025,s:'RX 7000',a:'RDNA 3',c:'Navi 33',sp:2048,v:8,mt:'GDDR6',bus:128,bw:288,ms:18.0,clk:2350,bst:2695,tdp:170,proc:'6nm',p:104,m:3,t:['地区特供'],note:'2025 年 2 月中国市场专属型号，32 CU / 2048 流处理器、8GB GDDR6 128bit、32MB Infinity Cache；本质是 RX 7600 的官方提频版，功耗 170W。'},
+{n:'Radeon Pro W7600',b:'AMD',y:2023,s:'Radeon Pro',a:'RDNA 3',c:'Navi 33',sp:2048,v:8,mt:'GDDR6',bus:128,bw:288,ms:18.0,tdp:130,proc:'6nm',p:95,m:2,t:['专业/工作站','小众']},
+{n:'Radeon Pro W7700',b:'AMD',y:2023,s:'Radeon Pro',a:'RDNA 3',c:'Navi 32',sp:3072,v:16,mt:'GDDR6',bus:256,bw:576,ms:18.0,tdp:190,proc:'5nm',p:145,m:2,t:['专业/工作站','小众'],ai:1},
+{n:'Radeon Pro W7800',b:'AMD',y:2023,s:'Radeon Pro',a:'RDNA 3',c:'Navi 31',sp:4480,v:32,mt:'GDDR6',bus:256,bw:576,ms:18.0,tdp:260,proc:'5nm',p:215,m:2,t:['专业/工作站','小众'],ai:2},
+{n:'Radeon Pro W7900',b:'AMD',y:2023,s:'Radeon Pro',a:'RDNA 3',c:'Navi 31',sp:6144,v:48,mt:'GDDR6',bus:384,bw:864,ms:18.0,tdp:295,proc:'5nm',p:250,m:2,t:['专业/工作站','小众'],ai:3,note:'48GB GDDR6 工作站旗舰，2023 年后在本地大模型推理市场很受欢迎；二手常见长时间高负载工作站拆机件。'},
+{n:'Radeon PRO W7900D',b:'AMD',y:2025,s:'Radeon Pro',a:'RDNA 3',c:'Navi 31',sp:5632,v:48,mt:'GDDR6',bus:384,bw:864,ms:18.0,tdp:295,proc:'5nm',p:null,m:1,t:['地区特供','专业/工作站','待核实','小众'],uv:1,ai:3,note:'面向中国市场的工作站型号，48GB 显存、295W；核心规模与上市范围以官方资料为准，规格待核实。'},
+{n:'Radeon AI PRO R9600D',b:'AMD',y:2025,s:'Radeon AI PRO',a:'RDNA 4',c:'Navi 48',sp:3072,v:32,mt:'GDDR6',bus:256,bw:640,ms:20.0,tdp:150,proc:'4nm',p:null,m:1,t:['地区特供','专业/工作站','待核实','小众'],uv:1,ai:3,note:'面向本地 AI 推理的 32GB 专业卡，规格来自第三方公开汇总，官方资料有限。'},
+{n:'Radeon RX 9060 XT LP',b:'AMD',y:2025,s:'RX 9000',a:'RDNA 4',c:'Navi 44',sp:2048,v:8,mt:'GDDR6',bus:128,bw:320,ms:20.0,tdp:140,proc:'4nm',p:118,m:1,t:['待核实','小众'],uv:1,note:'低功耗 / 半高版本的第三方汇总型号，官方零售信息有限，性能指数为估算。'},
+{n:'AMD Instinct MI50 16GB（魔改）',b:'AMD',y:2018,s:'Instinct 魔改',a:'GCN 5 Vega',c:'Vega 20',sp:3840,v:16,mt:'HBM2',bus:4096,bw:1024,ms:2.0,tdp:300,proc:'7nm',p:null,m:6,t:['无显示输出','魔改/改装','小众'],ai:3,note:'数据中心加速卡，无显示输出、被动散热。因 16GB HBM2 与 1TB/s 带宽在 2023 年后成为廉价本地 LLM 推理卡，需改装散热与驱动，游戏兼容性差。'},
+{n:'AMD Instinct MI60 32GB（魔改）',b:'AMD',y:2018,s:'Instinct 魔改',a:'GCN 5 Vega',c:'Vega 20',sp:4096,v:32,mt:'HBM2',bus:4096,bw:1024,ms:2.0,tdp:300,proc:'7nm',p:null,m:5,t:['无显示输出','魔改/改装','小众'],ai:3,note:'32GB HBM2 计算卡，无显示输出；二手全部为服务器退役件，主要用于大模型推理而非图形。'},
+{n:'AMD Instinct MI100 32GB',b:'AMD',y:2020,s:'Instinct 魔改',a:'CDNA 1',c:'Arcturus',sp:7680,v:32,mt:'HBM2',bus:4096,bw:1229,ms:2.4,tdp:300,proc:'7nm',p:null,m:3,t:['无显示输出','待核实','小众'],uv:1,ai:3,note:'CDNA 架构纯计算卡，120 CU / 32GB HBM2，无显示输出；流处理器数量按第三方汇总口径给出，与游戏卡不可直接比较。'},
+
+/* ---------- 增补：Intel ---------- */
+{n:'Intel Iris Xe MAX (DG1)',b:'Intel',y:2020,s:'DG1',a:'Xe-LP',c:'DG1',sp:768,v:4,mt:'LPDDR4X',bus:128,bw:68,ms:4.26,tdp:25,proc:'10nm',p:18,m:2,t:['小众','待核实','OEM/马甲'],uv:1,note:'Intel 首款独立 GPU，96 EU / 768 着色单元，主要面向轻薄本与 OEM 桌面；规格以公开汇总为准，驱动支持已停止。'},
+{n:'Intel Arc Pro A40',b:'Intel',y:2022,s:'Arc Pro',a:'Xe-HPG',c:'ACM-G11',sp:1024,v:6,mt:'GDDR6',bus:96,bw:186,ms:15.5,tdp:50,proc:'6nm',p:35,m:2,t:['专业/工作站','小众']},
+{n:'Intel Arc Pro A50',b:'Intel',y:2022,s:'Arc Pro',a:'Xe-HPG',c:'ACM-G11',sp:1024,v:6,mt:'GDDR6',bus:96,bw:192,ms:16.0,tdp:75,proc:'6nm',p:40,m:2,t:['专业/工作站','小众']},
+{n:'Intel Arc Pro A60',b:'Intel',y:2023,s:'Arc Pro',a:'Xe-HPG',c:'ACM-G10',sp:2048,v:12,mt:'GDDR6',bus:192,bw:336,ms:14.0,tdp:130,proc:'6nm',p:75,m:2,t:['专业/工作站','小众'],ai:1},
+{n:'Intel Arc Pro B60 Dual 48GB',b:'Intel',y:2025,s:'Arc Pro',a:'Xe2-HPG',c:'2×BMG-G21',sp:5120,v:48,mt:'GDDR6',bus:384,bw:912,ms:19.0,tdp:400,proc:'5nm',p:null,m:2,t:['专业/工作站','双芯','待核实','小众'],uv:1,ai:3,note:'单卡双芯 48GB 的工作站 / 本地 AI 推理卡，400W 功耗；规格来自第三方公开汇总，不参与游戏天梯。'},
+{n:'Intel Arc B370',b:'Intel',y:2026,s:'Arc Xe3',a:'Xe3-LPG',c:'待公布',sp:null,v:null,mt:'未公开',bus:null,bw:null,tdp:25,proc:'待公布',p:null,m:0,t:['待核实','小众'],uv:1,note:'第三方数据库收录的 2026 年 Xe3 入门型号，官方规格尚未公开，显存与流处理器数量均标记为未公开。'},
+{n:'Intel Arc B390',b:'Intel',y:2026,s:'Arc Xe3',a:'Xe3-LPG',c:'待公布',sp:null,v:null,mt:'未公开',bus:null,bw:null,tdp:80,proc:'待公布',p:null,m:0,t:['待核实','小众'],uv:1,note:'第三方数据库收录的 2026 年 Xe3 型号，官方规格尚未公开，显存与流处理器数量均标记为未公开。'},
+
+/* ---------- 增补：国产 GPU ---------- */
+{n:'摩尔线程 MTT S50',b:'其他',y:2023,s:'MTT S 系列',a:'MUSA 统一架构',c:'春晓',sp:2048,v:8,mt:'GDDR6',bus:128,bw:224,ms:14.0,tdp:120,proc:'12nm',p:20,m:0,t:['国产','性能不可比','待核实','小众'],uv:1,soft:1,note:'国产入门游戏 / 图形卡，规格来自公开资料汇总；驱动与 API 兼容性持续完善，跨平台性能不可直接比较。'},
+{n:'景嘉微 JM9100',b:'其他',y:2021,s:'JM 系列',a:'国产自主架构',c:'JM9100',sp:null,v:null,mt:'未公开',bus:null,bw:null,tdp:null,proc:'未公开',p:null,m:0,t:['国产','性能不可比','待核实','小众'],uv:1,soft:1,note:'面向信创 / 行业市场的国产图形卡，官方未公开完整显存与流处理器规格，因此全部标记为未公开；不参与性能天梯。'},
+{n:'景嘉微 JM9200',b:'其他',y:2022,s:'JM 系列',a:'国产自主架构',c:'JM9200',sp:null,v:null,mt:'未公开',bus:null,bw:null,tdp:null,proc:'未公开',p:null,m:0,t:['国产','性能不可比','待核实','小众'],uv:1,soft:1,note:'JM9 系列后续型号，主要面向党政与行业图形应用，完整规格未公开；与消费级游戏卡性能口径不可比。'},
+{n:'芯动科技 风华一号',b:'其他',y:2021,s:'风华系列',a:'Innosilicon 自主架构',c:'Fantasy One',sp:null,v:8,mt:'GDDR6',bus:null,bw:null,tdp:null,proc:'未公开',p:null,m:0,t:['国产','性能不可比','待核实','小众'],uv:1,soft:1,note:'国产桌面图形 GPU，公开资料仅确认 8GB GDDR6 显存，流处理器数量与位宽未披露；驱动生态与游戏兼容性有限。'},
+{n:'砺算科技 7G100',b:'其他',y:2025,s:'7G 系列',a:'TrueGPU 自主架构',c:'7G100',sp:null,v:null,mt:'未公开',bus:null,bw:null,tdp:null,proc:'未公开',p:null,m:0,t:['国产','性能不可比','待核实','小众'],uv:1,soft:1,note:'2025 年发布的国产 GPU，面向图形渲染与 AI 计算，完整规格与零售上市状态尚待官方确认，暂不参与性能天梯。'}
+];
+
+/* ================= 应用逻辑 ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dash=(v,u='')=>(v==null||v===''||v===0)?'—':(typeof v==='number'?v.toLocaleString():v)+u;
+const BRAND={NVIDIA:{c:'var(--nv)'},AMD:{c:'var(--amd)'},Intel:{c:'var(--intel)'},'其他':{c:'var(--other)'}};
+const COLS=[
+  {title:'NVIDIA',test:g=>g.b==='NVIDIA'},
+  {title:'AMD',test:g=>g.b==='AMD'},
+  {title:'Intel · 国产 · 其他',test:g=>g.b==='Intel'||g.b==='其他'}
+];
+const TIERS=[
+  {min:320,lv:'T0',nm:'天花板',c:'#7a5af8'},
+  {min:250,lv:'T1',nm:'旗舰',c:'#2563eb'},
+  {min:190,lv:'T2',nm:'高端',c:'#0b6bcb'},
+  {min:145,lv:'T3',nm:'次高端',c:'#0e9384'},
+  {min:110,lv:'T4',nm:'高性能',c:'#12a670'},
+  {min:85, lv:'T5',nm:'主流',c:'#669f2a'},
+  {min:60, lv:'T6',nm:'中端',c:'#dc9a05'},
+  {min:40, lv:'T7',nm:'入门',c:'#e8590c'},
+  {min:20, lv:'T8',nm:'低端',c:'#d92d20'},
+  {min:0,  lv:'T9',nm:'亮机',c:'#98a2b3'}
+];
+const CATS=['全部型号','地区特供','OEM/马甲','纯矿卡','翻新/白牌','专业/工作站','魔改/改装','国产','双芯','亮机卡','旗舰/发烧','HBM','无显示输出','性能不可比','待核实','小众'];
+const YEARS=[
+  {v:'all',t:'全部年代',f:()=>true},
+  {v:'14_16',t:'2014–2016',f:g=>g.y>=2014&&g.y<=2016},
+  {v:'17_19',t:'2017–2019',f:g=>g.y>=2017&&g.y<=2019},
+  {v:'20_22',t:'2020–2022',f:g=>g.y>=2020&&g.y<=2022},
+  {v:'23_26',t:'2023–2026',f:g=>g.y>=2023}
+];
+const VRAMS=[
+  {v:'all',t:'全部显存',f:()=>true},
+  {v:'4',t:'≥ 4GB',f:g=>g.v>=4},
+  {v:'8',t:'≥ 8GB',f:g=>g.v>=8},
+  {v:'12',t:'≥ 12GB',f:g=>g.v>=12},
+  {v:'16',t:'≥ 16GB',f:g=>g.v>=16},
+  {v:'24',t:'≥ 24GB',f:g=>g.v>=24}
+];
+const CHECKS=[
+  '看 PCB 与散热器：长期矿用的卡常见散热鳍片积尘板结、硅脂干裂、PCB 局部发黄或助焊剂残留；拆洗过度的“水洗卡”反而要警惕。',
+  '检查显存颗粒：颗粒品牌/批次是否一致，周边是否有重新植球、补焊、松香残留。矿卡最常见的后遗症就是显存虚焊。',
+  '用 GPU-Z 核对设备 ID、BIOS 版本、默认频率与显存类型；矿版 BIOS 常被刷成低核心频率 + 高显存频率，CMP 改装卡的设备 ID 也与零售型号不同。',
+  '跑 OCCT VRAM / HWiNFO 错误计数 20 分钟以上，显存报错、驱动重置、花屏是最直接的淘汰信号。',
+  'FurMark / 3DMark 压力测试 20 分钟，观察频率能否稳定维持、温度是否异常、风扇有无轴承异响。',
+  '检查供电 MOS、电感、电容有无烧蚀鼓包，以及散热器固定螺丝与背板是否有反复拆装痕迹。',
+  '查看视频接口氧化程度、挡板划痕与螺丝拧痕；矿架批量拆装的卡往往接口插拔痕迹明显。',
+  '核对序列号标签是否完整、能否与厂商保修系统匹配；同型号大批量现货、无包装“工包卡”要格外谨慎。',
+  '价格明显低于行情，或卖家使用“批量现货 / 工厂直供 / 库存全新 / 女生自用 99 新”话术时，默认按矿卡压价。',
+  '要求提供实物多角度实拍与上机测试视频，优先选择支持个人送保的个人卖家或可提供发票的渠道。'
+];
+const SORTERS={
+  riskDesc:(a,b)=>b.m-a.m||((perfOf(b)||0)-(perfOf(a)||0)),
+  riskAsc:(a,b)=>a.m-b.m||((perfOf(b)||0)-(perfOf(a)||0)),
+  yearDesc:(a,b)=>b.y-a.y||((perfOf(b)||0)-(perfOf(a)||0)),
+  yearAsc:(a,b)=>a.y-b.y||((perfOf(b)||0)-(perfOf(a)||0)),
+  sp:(a,b)=>(b.sp||0)-(a.sp||0),
+  procAsc:(a,b)=>{const x=procInfo(a).nm,y=procInfo(b).nm;return (x==null?999:x)-(y==null?999:y)||((perfOf(b)||0)-(perfOf(a)||0));}
+};
+const SORT_NAMES={riskDesc:'矿卡概率由高到低',riskAsc:'矿卡概率由低到高',yearDesc:'发布年份由新到旧',yearAsc:'发布年份由旧到新',sp:'流处理器数量',procAsc:'制程节点由先进到落后'};
+
+let state={q:'',brand:'ALL',cat:'全部型号',year:'all',vram:'all',proc:'all',low:false,sort:'ladder'};
+let cmp=[];
+
+function risk(m){
+  if(m>=85)return{k:5,lv:'极高',c:'var(--risk5)',short:'建议默认按矿卡验货'};
+  if(m>=65)return{k:4,lv:'高',c:'var(--risk4)',short:'二手中矿卡占比高'};
+  if(m>=35)return{k:3,lv:'中',c:'var(--risk3)',short:'存在一定比例矿用个体'};
+  if(m>=12)return{k:2,lv:'低',c:'var(--risk2)',short:'矿用比例较低'};
+  return{k:1,lv:'极低',c:'var(--risk1)',short:'基本无矿卡风险'};
+}
+function tierIdx(p){const s=tierScale();for(let i=0;i<TIERS.length;i++)if(p>=TIERS[i].min*s)return i;return TIERS.length-1;}
+function spLabel(g){return g.b==='NVIDIA'?'CUDA 核心':g.b==='AMD'?'流处理器':g.b==='Intel'?'着色单元':'MUSA 核心';}
+function eras(g){
+  if(g.y<=2015)return['2013–2015 Scrypt 余波','2016 早期 Ethash'];
+  if(g.y<=2019)return['2016–2018 ETH 第一波','2020–2022 ETH 第二波'];
+  if(g.y<=2022)return['2020–2022 ETH 第二波','2022.09 The Merge','LHR 转挖其他币种'];
+  return['2022.09 后 PoS 时代','2023+ 本地 AI 负载'];
+}
+function mineReason(g){
+  if(g.mr)return g.mr;
+  let s;
+  if(g.y>=2023){
+    s='发布于 '+g.y+' 年，晚于 2022 年 9 月以太坊合并（The Merge），ETH 已转为 PoS 共识，该型号的生命周期内基本不存在大规模 GPU 挖矿窗口。二手风险主要来自正常使用、运输与售后，而非矿场 7×24 小时高负载。';
+  }else if(g.y===2022){
+    s='发布于 2022 年，正处在 The Merge 前后。上半年上市的批次仍可能被矿场采购，9 月之后出货的批次基本没有矿用记录；建议结合序列号生产日期与卖家渠道判断。';
+  }else if(g.y>=2020){
+    s='发布于 '+g.y+' 年，正逢 2020–2022 第二波以太坊牛市矿潮。'+memTxt(g)+' '+g.mt+' 显存当时足以容纳 DAG 文件，算力/功耗比具备经济性，属于矿场采购清单内的型号；2022 年 9 月后这批卡集中流入二手市场。';
+  }else if(g.y>=2016){
+    s='发布于 '+g.y+' 年，覆盖 2016–2018 第一波与 2020–2022 第二波两轮以太坊挖矿潮。'+memTxt(g)+' 显存与 '+(g.bw==null?'未公开带宽':g.bw+'GB/s')+' 带宽对 Ethash 类算法适配良好，是同时期矿场常见选型；第二波行情中又有大量存量卡被重新启用。';
+  }else{
+    s='发布于 '+g.y+' 年，处在 Scrypt（LTC / DOGE）挖矿尾声与早期 Ethash 交替阶段。GCN 架构在整数运算上有优势，部分大显存型号曾被矿场采用，但整体规模明显小于 2016 年之后的两波行情。';
+  }
+  if(g.v!=null&&g.v<=4&&g.m<50)s+=' 该卡显存容量偏小，随 DAG 文件增长很快失去挖矿经济性，因此矿用比例低于同代大显存型号。';
+  if(g.t&&g.t.indexOf('OEM/马甲')>=0)s+=' 该型号主要经 OEM 整机 / 区域渠道流通，来源可追溯性较差，验货时更需核对 BIOS 与序列号。';
+  if(g.t&&g.t.indexOf('地区特供')>=0)s+=' 作为地区特供型号，流通范围小、渠道分散，市场上存在翻新板与白牌卡混卖的情况。';
+  if(g.ai>=2)s+=' 另需注意：该卡大显存规格在 2023 年后被大量用于本地 AI 推理 / 训练，属于与挖矿不同的另一类高强度负载。';
+  return s+' 以上为型号层面的群体概率估计，不代表某一张卡的真实使用史。';
+}
+function aiNote(g){
+  if(g.ai>=3)return'该型号显存容量与算力规格非常适合本地大模型推理 / 微调，2023 年后大量进入 AI 工作站与推理租用环境。矿卡概率虽低，但累计高负载时长可能很长，建议重点检查显存报错、供电老化与散热器状态，并确认是否为改装 / 涡轮 / 服务器退役件。';
+  if(g.ai===2)return'大显存规格使其在 AI 推理、渲染与计算场景中有额外需求，二手个体可能来自工作站或长时间高负载环境，建议核对来源与累计使用时长。';
+  if(g.ai===1)return'显存规格对入门级本地 AI 应用有一定吸引力，可顺带确认卖家是否用于长时间推理负载。';
+  return'';
+}
+
+/* ---------- 卡片 ---------- */
+function cardHTML(i){
+  const g=DATA[i],r=risk(g.m);
+  const tags=(g.t||[]).filter(t=>t!=='主流'&&t!=='旗舰/发烧'&&t!=='小众').slice(0,2);
+  const tagHTML=tags.map(t=>'<span class="tag '+(t==='待核实'?'unverified':'special')+'">'+esc(t)+'</span>').join('');
+  return '<div class="card '+(g.soft?'soft ':'')+(cmp.indexOf(i)>=0?'picked':'')+'" data-i="'+i+'" data-vendor="'+(g.b==='NVIDIA'?'NV':g.b==='AMD'?'AMD':g.b==='Intel'?'INTEL':'ALT')+'" style="--brand:'+BRAND[g.b].c+'">'
+    +'<div class="card-top"><span class="idx">#'+String(i+1).padStart(3,'0')+'</span><span class="name">'+esc(g.n)+'</span><span class="yr">'+g.y+'</span></div>'
+    +'<div class="spec"><span><b>'+memTxt(g)+'</b> '+esc(g.mt)+'</span><span>'+busTxt(g)+'</span></div>'
+    +'<div class="spec"><span>'+spTxt(g)+'</span>'+(perfOf(g)!=null?'<span>指数 <b class="pi">'+perfOf(g)+'</b></span>':'<span>不参与天梯</span>')+'<span class="proc-chip">'+esc(procInfo(g).short)+'</span></div>'
+    +(tagHTML?'<div class="tagline">'+tagHTML+'</div>':'')
+    +'<div class="risk"><div class="track"><i style="width:'+Math.max(3,g.m)+'%;background:'+r.c+'"></i></div><span class="txt">矿卡 '+g.m+'% · '+r.lv+'</span></div>'
+    +'<button class="addcmp '+(cmp.indexOf(i)>=0?'on':'')+'" data-cmp="'+i+'" title="加入对比" type="button">'+(cmp.indexOf(i)>=0?'✓':'+')+'</button>'
+  +'</div>';
+}
+
+/* ---------- 筛选 ---------- */
+function filtered(){
+  const q=state.q.trim().toLowerCase();
+  const yf=(YEARS.find(o=>o.v===state.year)||YEARS[0]).f;
+  const vf=(VRAMS.find(o=>o.v===state.vram)||VRAMS[0]).f;
+  const pf=(PROCS.find(o=>o.v===state.proc)||PROCS[0]).f;
+  return DATA.map((g,i)=>({g,i})).filter(({g})=>{
+    if(state.brand!=='ALL'&&g.b!==state.brand)return false;
+    if(state.cat!=='全部型号'&&(g.t||[]).indexOf(state.cat)<0)return false;
+    if(!yf(g)||!vf(g)||!pf(g))return false;
+    if(state.low&&g.m>20)return false;
+    if(q){
+      const hay=(g.n+' '+g.a+' '+g.c+' '+g.s+' '+(g.t||[]).join(' ')+' '+g.mt+' '+g.b+' '+(g.proc||'')+' '+procInfo(g).node+' '+procInfo(g).fabCN).toLowerCase();
+      if(hay.indexOf(q)<0)return false;
+    }
+    return true;
+  });
+}
+function renderTier(list){
+  const groups=TIERS.map(()=>[[],[],[]]);
+  list.forEach(({g,i})=>{const pv=perfOf(g);if(pv==null)return;const t=tierIdx(pv);COLS.forEach((c,k)=>{if(c.test(g))groups[t][k].push(i);});});
+  let html='';
+  TIERS.forEach((t,k)=>{
+    const total=groups[k].reduce((s,a)=>s+a.length,0);
+    if(!total)return;
+    const s=tierScale(),lo=Math.round(t.min*s),hv=k===0?null:Math.round(TIERS[k-1].min*s)-1;
+    const hi=k===0?Math.round(TIERS[0].min*s)+'+':lo+'–'+hv;
+    html+='<section class="tier" data-tier="'+t.lv+'"><div class="axis-cell" style="--tier-color:'+t.c+'">'
+      +'<div class="lv">'+t.lv+'</div><div class="nm">'+t.nm+'</div><div class="rg">指数 '+hi+'</div></div>';
+    COLS.forEach((c,ci)=>{
+      const arr=groups[k][ci].slice().sort((x,y)=>(perfOf(DATA[y])||0)-(perfOf(DATA[x])||0));
+      html+='<div class="col '+(arr.length?'has':'')+'" data-brand="'+esc(c.title)+'">'
+        +(arr.length?'<div class="cards">'+arr.map(cardHTML).join('')+'</div>':'<div class="col-empty">// NO DATA</div>')
+      +'</div>';
+    });
+    html+='</section>';
+  });
+  return html||'<div class="panel empty"><b>没有符合条件的型号</b>试试放宽筛选条件，或点击「重置全部筛选」。</div>';
+}
+function renderFlat(list){
+  const arr=list.slice().sort(SORTERS[state.sort]||SORTERS.riskDesc).map(x=>x.i);
+  if(!arr.length)return'<div class="panel empty"><b>没有符合条件的型号</b>试试放宽筛选条件。</div>';
+  return '<div class="panel" style="padding:14px;margin-bottom:12px"><div style="font-size:13px;font-weight:700;margin-bottom:10px">'+esc(SORT_NAMES[state.sort])+' · 共 '+arr.length+' 款</div>'
+    +'<div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">'+arr.map(cardHTML).join('')+'</div></div>';
+}
+function render(){
+  const list=filtered();
+  const main=list.filter(x=>x.g.p!=null);
+  const special=list.filter(x=>x.g.p==null);
+  $('#ladder').innerHTML=state.sort==='ladder'?renderTier(main):renderFlat(main);
+  $('#special').innerHTML=special.length
+    ?'<div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));width:100%">'+special.map(x=>cardHTML(x.i)).join('')+'</div>'
+    :'<div style="grid-column:1/-1;color:var(--muted);font-size:12.5px;padding:8px">当前筛选条件下没有特别收录型号。</div>';
+  $('#resultText').innerHTML='MODE <b>'+esc(PERF_MODES[perfMode].short)+'</b> @ <b>'+esc(RES[resMode].short)+'</b> · 归一化分档 · 主天梯 <b>'+main.length+'</b> 款 · 特别收录 <b>'+special.length+'</b> 款'
+    +(state.brand!=='ALL'?' · 品牌：'+esc(state.brand):'')
+    +(state.cat!=='全部型号'?' · 分类：'+esc(state.cat):'')
+    +(state.year!=='all'?' · '+esc((YEARS.find(o=>o.v===state.year)||{}).t):'')
+    +(state.vram!=='all'?' · '+esc((VRAMS.find(o=>o.v===state.vram)||{}).t):'')
+    +(state.proc!=='all'?' · '+esc((PROCS.find(o=>o.v===state.proc)||{}).t):'')
+    +(state.low?' · 仅低矿卡风险':'')
+    +(state.sort!=='ladder'?' · 按'+esc(SORT_NAMES[state.sort]):'');
+}
+
+/* ---------- 详情抽屉 ---------- */
+function specRow(k,v){return '<div class="spec-row"><span class="k">'+k+'</span><span class="v">'+v+'</span></div>';}
+function openDetail(i){
+  const g=DATA[i],r=risk(g.m),pv=perfOf(g),t=TIERS[tierIdx(pv||0)];
+  const perf=pv!=null?Math.min(100,Math.round(pv/400*100)):0;
+  const rivals=DATA.map((x,j)=>({x,j})).filter(({x,j})=>j!==i&&perfOf(x)!=null&&pv!=null&&x.b!==g.b&&Math.abs((perfOf(x)||0)-(pv||0))<=22*tierScale()).slice(0,6);
+  const checks=CHECKS.slice(0,r.k>=4?10:r.k===3?8:r.k===2?6:4);
+  const an=aiNote(g);
+  const C=2*Math.PI*42;
+  $('#drawer').innerHTML=
+    '<div class="dhead"><div class="row1">'
+      +'<span class="brand-pill" style="background:'+BRAND[g.b].c+'">'+esc(g.b)+'</span>'
+      +'<span>'+esc(g.s)+' · '+g.y+' 年发布</span>'
+      +'<button class="close" id="closeDrawer" type="button" aria-label="关闭">×</button></div>'
+    +'<h2>'+esc(g.n)+'</h2>'
+    +'<div class="meta">'+esc(g.a)+' · '+esc(g.c)+(g.p!=null?' · 性能档位 '+t.lv+' '+t.nm:' · 不参与游戏天梯')+'</div>'
+    +'<div class="tagline" style="margin-top:9px">'+(g.t||[]).map(x=>'<span class="tag '+(x==='待核实'?'unverified':'special')+'">'+esc(x)+'</span>').join('')+'</div>'
+    +'</div>'
+    +'<div class="dbody">'
+      +'<div class="dblock"><h3>性能定位</h3>'
+        +(pv!=null
+          ?'<div class="perf-track"><i style="width:'+perf+'%"></i></div><div class="perf-labels"><span>亮机卡</span><span>指数 <b>'+pv+'</b> / 400 · '+esc(PERF_MODES[perfMode].name)+' @ '+esc(RES[resMode].short)+'</span><span>天花板</span></div>'
+          :'<div style="font-size:12.5px;color:var(--muted)">该型号无官方显示输出或不面向游戏市场，无法给出可比的性能指数。</div>')
+        +'<div style="font-size:11.5px;color:var(--faint);margin-top:8px">'+esc(modeNote())+'</div>'
+      +'</div>'
+      +procBlock(g)
+      +techBlock(g,pv)
+      +resBlock(g,pv)
+      +'<div class="dblock"><h3>矿卡概率评估</h3>'
+        +'<div class="risk-hero"><div class="gauge">'
+          +'<svg width="112" height="112" viewBox="0 0 112 112"><circle cx="56" cy="56" r="42" fill="none" stroke="var(--line)" stroke-width="10"/>'
+          +'<circle cx="56" cy="56" r="51" fill="none" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 6"/>'
+          +'<circle cx="56" cy="56" r="42" fill="none" stroke="'+r.c+'" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-g.m/100))+'"/></svg>'
+          +'<div class="val"><b style="color:'+r.c+'">'+g.m+'%</b><small>矿卡概率</small></div></div>'
+        +'<div class="risk-info"><span class="risk-level" style="background:'+r.c+'">'+r.lv+'风险</span>'
+          +'<p>'+esc(mineReason(g))+'</p><div class="era">'+eras(g).map(e=>'<span>'+esc(e)+'</span>').join('')+'</div></div></div>'
+        +(an?'<div class="ai-warn"><b>AI / 算力负载提示：</b>'+esc(an)+'</div>':'')
+        +(g.uv?'<div class="ai-warn" style="background:#f5f0ff"><b>规格待核实：</b>该型号规格来自第三方公开汇总或传闻，官方尚未完整确认，参数与性能指数均可能与实际零售产品有出入。</div>':'')
+      +'</div>'
+      +'<div class="dblock"><h3>完整规格</h3><div class="spec-grid">'
+        +'<div class="group-title">核心规格</div>'
+        +specRow('架构',esc(g.a))+specRow('核心代号',esc(g.c))
+        +specRow(spLabel(g),spFull(g))
+        +specRow('制程',esc(procInfo(g).short))
+        +specRow('基础频率',dash(g.clk,' MHz'))+specRow('加速频率',dash(g.bst,' MHz'))
+        +'<div class="group-title">显存规格</div>'
+        +specRow('显存容量',vramFull(g))+specRow('显存类型','<b>'+esc(g.mt)+'</b>')
+        +specRow('显存位宽',busFull(g))+specRow('显存带宽',bwFull(g))
+        +specRow('等效速率',dash(g.ms,' Gbps'))+specRow('带宽/容量比',(g.v!=null&&g.bw!=null)?Math.round(g.bw/g.v)+' GB/s 每 GB':'—')
+        +'<div class="group-title">功耗与定位</div>'
+        +specRow('整板功耗',dash(g.tdp,' W'))+specRow('发布年份',g.y)
+        +specRow('性能指数(光栅)',g.p==null?'不可比':'<b>'+g.p+'</b>')+specRow('RT+超分指数@1080p',modeRaw(g)==null?'不可比':'<b>'+modeRaw(g)+'</b>')
+        +specRow('矿卡概率','<span style="color:'+r.c+'"><b>'+g.m+'%</b> · '+r.lv+'</span>')
+      +'</div>'
+      +(g.note?'<div class="note-box"><b>型号备注：</b>'+esc(g.note)+'</div>':'')
+      +'</div>'
+      +'<div class="dblock"><h3>二手验卡清单 · '+r.short+'</h3><ul class="checklist">'+checks.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul>'
+        +(r.k===1?'<div style="font-size:12px;color:var(--muted);margin-top:10px">该型号矿卡风险很低，完成以上常规检查即可；若为 2023 年后的新卡，优先核对保修与购买凭证。</div>':'')
+      +'</div>'
+      +(rivals.length?'<div class="dblock"><h3>同档位竞品</h3><div class="rivals">'+rivals.map(o=>'<button class="rival" data-rival="'+o.j+'" type="button">'+esc(o.x.n)+' <span style="color:var(--faint)">'+perfOf(o.x)+'</span></button>').join('')+'</div></div>':'')
+      +'<div class="dactions"><button class="btn-primary" id="addFromDetail" type="button">'+(cmp.indexOf(i)>=0?'已加入对比 ✓':'加入对比')+'</button>'
+      +'<button class="btn-ghost" id="closeDrawer2" type="button">关闭</button></div>'
+      +'<div style="text-align:center;font-size:11px;color:var(--faint);margin-top:14px">点击任意卡片可切换型号 · 按 Esc 关闭</div>'
+    +'</div>';
+  $('#drawer').dataset.cur=i;
+  $('#drawer').classList.add('show');$('#overlay').classList.add('show');
+  $('#drawer').scrollTop=0;
+  $('#closeDrawer').onclick=closeDetail;
+  $('#closeDrawer2').onclick=closeDetail;
+  $('#addFromDetail').onclick=()=>{toggleCmp(i);$('#addFromDetail').textContent=cmp.indexOf(i)>=0?'已加入对比 ✓':'加入对比';};
+}
+function closeDetail(){$('#drawer').classList.remove('show');$('#overlay').classList.remove('show');}
+
+/* ---------- 对比 ---------- */
+function toggleCmp(i){
+  const k=cmp.indexOf(i);
+  if(k>=0)cmp.splice(k,1);
+  else{if(cmp.length>=2)cmp.shift();cmp.push(i);}
+  updateCmpBar();render();
+}
+function updateCmpBar(){
+  $('#cmpbar').classList.toggle('show',cmp.length>0);
+  ['A','B'].forEach((slot,k)=>{
+    const el=$('#cmp'+slot);
+    el.innerHTML='<small>对比位 '+slot+'</small>'+(cmp[k]!=null?esc(DATA[cmp[k]].n):'未选择');
+  });
+  $('#cmpGo').disabled=cmp.length<2;
+}
+const CMP_ROWS=[
+  ['型号',g=>g.n],['品牌 / 年份',g=>g.b+' · '+g.y],['架构 / 核心',g=>g.a+' / '+g.c],
+  ['工艺节点',g=>procInfo(g).node],
+  ['晶圆代工',g=>procInfo(g).fabCN],
+  ['等效节点',g=>procInfo(g).nm==null?'未公开':procInfo(g).nm+'nm 级','min',g=>procInfo(g).nm==null?999:procInfo(g).nm],
+  ['制程类别',g=>procInfo(g).cls],
+  ['晶体管 / 面积',g=>{const d=dieInfo(g);return d?d.tr+' B / '+d.die+' mm²':'未公开';}],
+  ['流处理器',g=>spTxt(g),'max',g=>g.sp||0],
+  ['显存容量',g=>g.v==null?'未公开':g.v+' GB','max',g=>g.v||0],['显存类型',g=>g.mt],
+  ['显存位宽',g=>g.bus==null?'未公开':g.bus+' bit','max',g=>g.bus||0],['显存带宽',g=>g.bw==null?'未公开':g.bw+' GB/s','max',g=>g.bw||0],
+  ['显存等效速率',g=>dash(g.ms,' Gbps'),'max',g=>g.ms||0],
+  ['基础 / 加速频率',g=>dash(g.clk,' / ')+dash(g.bst,' MHz')],
+  ['整板功耗',g=>dash(g.tdp,' W'),'min',g=>g.tdp||9999],
+  ['性能指数(当前模式)',g=>perfOf(g)==null?'不可比':String(perfOf(g)),'max',g=>perfOf(g)||0],
+  ['性能指数(光栅基准)',g=>g.p==null?'不可比':String(g.p),'max',g=>g.p||0],
+  ['RT+超分指数',g=>modeRaw(g)==null?'不可比':String(modeRaw(g)),'max',g=>modeRaw(g)||0],
+  ['超分 / 帧生成技术',g=>techProfile(g).up],
+  ['硬件光追',g=>techProfile(g).rtLabel],
+  ['2K 指数',g=>perfAt(g,perfMode,'qhd')==null?'不可比':String(perfAt(g,perfMode,'qhd')),'max',g=>perfAt(g,perfMode,'qhd')||0],
+  ['4K 指数',g=>perfAt(g,perfMode,'uhd')==null?'不可比':String(perfAt(g,perfMode,'uhd')),'max',g=>perfAt(g,perfMode,'uhd')||0],
+  ['8K 指数',g=>perfAt(g,perfMode,'fuhd')==null?'不可比':String(perfAt(g,perfMode,'fuhd')),'max',g=>perfAt(g,perfMode,'fuhd')||0],
+  ['当前组合',g=>PERF_MODES[perfMode].short+' @ '+RES[resMode].short],
+  ['矿卡概率',g=>g.m+'% · '+risk(g.m).lv,'min',g=>g.m],
+  ['型号分类',g=>(g.t||[]).join(' / ')],['备注',g=>g.note||'—']
+];
+function openCompare(){
+  if(cmp.length<2)return;
+  const a=DATA[cmp[0]],b=DATA[cmp[1]];
+  let rows='';
+  CMP_ROWS.forEach(([k,fn,mode,num])=>{
+    const va=fn(a),vb=fn(b);
+    let ca='',cb='';
+    if(mode&&num){
+      const x=num(a),y=num(b);
+      if(x!==y){const winner=(mode==='max'?x>y:x<y)?'a':'b';if(winner==='a')ca='win';else cb='win';}
+    }
+    rows+='<tr><td>'+esc(k)+'</td><td class="'+ca+'">'+esc(va)+'</td><td class="'+cb+'">'+esc(vb)+'</td></tr>';
+  });
+  $('#cmpModal').innerHTML='<header><h3>规格对比</h3><button class="close" id="closeCmp" type="button">×</button></header>'
+    +'<div class="cmp-inner"><table class="cmp-table"><thead><tr><th>项目</th><th>'+esc(a.n)+'</th><th>'+esc(b.n)+'</th></tr></thead><tbody>'+rows+'</tbody></table>'
+    +'<div style="padding:12px 20px;font-size:11.5px;color:var(--faint)">蓝色高亮表示该项数值更优；矿卡概率与整板功耗按更低为优。</div></div>';
+  $('#cmpOverlay').classList.add('show');
+  $('#closeCmp').onclick=()=>$('#cmpOverlay').classList.remove('show');
+}
+
+/* ---------- 初始化 ---------- */
+/* ============ 增强模块：空值兼容 / CSV 导出 / 快捷键 / 系统状态 ============ */
+function spTxt(g){return g.sp==null?'未公开':g.sp.toLocaleString()+' '+spLabel(g);}
+function memTxt(g){return g.v==null?'未公开':g.v+'GB';}
+function busTxt(g){return (g.bus==null?'—':g.bus+'bit')+' · '+(g.bw==null?'—':g.bw+'GB/s');}
+function spFull(g){return g.sp==null?'未公开':'<b>'+g.sp.toLocaleString()+'</b>';}
+function vramFull(g){return g.v==null?'未公开':'<b>'+g.v+' GB</b>';}
+function busFull(g){return g.bus==null?'未公开':'<b>'+g.bus+' bit</b>';}
+function bwFull(g){return g.bw==null?'未公开':'<b>'+g.bw+' GB/s</b>';}
+
+function exportCSV(){
+  const cols=[
+    ['型号',g=>g.n],['品牌',g=>g.b],['年份',g=>g.y],['系列',g=>g.s],
+    ['架构',g=>g.a],['核心代号',g=>g.c],
+    ['工艺节点',g=>procInfo(g).node],['晶圆代工',g=>procInfo(g).fabCN],
+    ['等效节点(nm)',g=>procInfo(g).nm],['制程类别',g=>procInfo(g).cls],
+    ['晶体管数(B)',g=>{const d=dieInfo(g);return d?d.tr:'';}],
+    ['核心面积(mm2)',g=>{const d=dieInfo(g);return d?d.die:'';}],
+    ['数据内制程',g=>g.proc],['流处理器数量',g=>g.sp],
+    ['显存容量(GB)',g=>g.v],['显存类型',g=>g.mt],['显存位宽(bit)',g=>g.bus],
+    ['显存带宽(GB/s)',g=>g.bw],['显存速率(Gbps)',g=>g.ms],
+    ['基础频率(MHz)',g=>g.clk],['加速频率(MHz)',g=>g.bst],['整板功耗(W)',g=>g.tdp],['制程',g=>g.proc],
+    ['性能指数(光栅基准)',g=>g.p],['RT+超分指数',g=>modeRaw(g)],
+    ['超分/帧生成技术',g=>techProfile(g).up],['硬件光追',g=>techProfile(g).rtLabel],
+    ['帧生成',g=>techProfile(g).fg],
+    ['2K指数',g=>perfAt(g,perfMode,'qhd')],['4K指数',g=>perfAt(g,perfMode,'uhd')],['8K指数',g=>perfAt(g,perfMode,'fuhd')],
+    ['当前组合',g=>PERF_MODES[perfMode].short+'@'+RES[resMode].short],['矿卡概率(%)',g=>g.m],['矿卡等级',g=>risk(g.m).lv],
+    ['AI负载风险',g=>g.ai||0],['分类标签',g=>(g.t||[]).join('|')],
+    ['规格待核实',g=>g.uv?'是':'否'],['备注',g=>g.note||''],['矿卡依据',g=>mineReason(g)]
+  ];
+  const cell=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const lines=[cols.map(c=>cell(c[0])).join(',')];
+  DATA.forEach(g=>lines.push(cols.map(c=>cell(c[1](g))).join(',')));
+  const csv='\ufeff'+lines.join('\r\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='gpu-ladder-2014plus-v3.0.csv';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(()=>{try{URL.revokeObjectURL(url);}catch(err){}try{a.remove();}catch(err){}},1200);
+}
+function tickClock(){
+  const d=new Date(),p=n=>String(n).padStart(2,'0');
+  const el=document.getElementById('sysClock');
+  if(el)el.textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())+' UTC+8';
+}
+
+function initUI(){
+  const nicheTags=['地区特供','OEM/马甲','纯矿卡','专业/工作站','魔改/改装','国产','双芯','小众','待核实','翻新/白牌'];
+  const niche=DATA.filter(g=>(g.t||[]).some(t=>nicheTags.indexOf(t)>=0)).length;
+  const high=DATA.filter(g=>g.m>=65).length;
+  const special=DATA.filter(g=>g.p==null).length;
+  $('#stats').innerHTML=[
+    [DATA.length,'RECORDS','收录型号'],
+    ['2014–2026','SPAN','年份跨度'],
+    [niche,'NICHE','小众 / 特供'],
+    [high,'RISK>=65','高矿卡风险'],
+    [special,'NO-RANK','特别收录'],
+    [4,'VENDORS','品牌阵营']
+  ].map(x=>'<div class="stat"><b class="num">'+x[0]+'</b><small>'+x[1]+' // '+x[2]+'</small></div>').join('');
+  $('#sysCount').textContent=String(DATA.length).padStart(4,'0')+' RECORDS';
+  $('#footerStat').textContent='数据整理时间：2026 年 12 月 · 共 '+DATA.length+' 条记录，其中 '+special+' 条不参与游戏天梯。';
+
+  const brands=[['ALL','全部品牌',''],['NVIDIA','NVIDIA','nv'],['AMD','AMD','amd'],['Intel','INTEL','intel'],['其他','国产 / 其他','other']];
+  $('#brandChips').innerHTML=brands.map(b=>'<button class="chip '+b[2]+(b[0]==='ALL'?' on':'')+'" data-brand="'+b[0]+'" type="button">'+b[1]+'</button>').join('');
+  $('#catSel').innerHTML=CATS.map(c=>'<option value="'+esc(c)+'">'+(c==='全部型号'?'全部分类 // ALL':esc(c))+'</option>').join('');
+  $('#yearSel').innerHTML=YEARS.map(o=>'<option value="'+o.v+'">'+o.t+'</option>').join('');
+  $('#vramSel').innerHTML=VRAMS.map(o=>'<option value="'+o.v+'">'+o.t+'</option>').join('');
+  $('#procSel').innerHTML=PROCS.map(o=>'<option value="'+o.v+'">'+o.t+'</option>').join('');
+  $('#legend').innerHTML='<span>VENDOR//</span>'
+    +[['NVIDIA','var(--nv)'],['AMD','var(--amd)'],['INTEL','var(--intel)'],['国产 / 其他','var(--other)']].map(x=>'<span><i style="background:'+x[1]+'"></i>'+x[0]+'</span>').join('')
+    +'<span style="margin-left:12px">MINING_RISK//</span>'
+    +[['极高 85–100','var(--risk5)'],['高 65–84','var(--risk4)'],['中 35–64','var(--risk3)'],['低 12–34','var(--risk2)'],['极低 <12','var(--risk1)']].map(x=>'<span><i style="background:'+x[1]+'"></i>'+x[0]+'</span>').join('')
+    +'<span style="margin-left:12px">// 斜纹模块 = 性能口径不可比；紫色标签 = 规格待核实；「未公开」表示厂商未披露该参数。</span>';
+}
+
+function bind(){
+  $('#q').addEventListener('input',e=>{state.q=e.target.value;render();});
+  $('#brandChips').addEventListener('click',e=>{
+    const b=e.target.closest('[data-brand]');if(!b)return;
+    state.brand=b.dataset.brand;
+    document.querySelectorAll('#brandChips .chip').forEach(c=>c.classList.toggle('on',c===b));
+    render();
+  });
+  $('#catSel').addEventListener('change',e=>{state.cat=e.target.value;render();});
+  $('#yearSel').addEventListener('change',e=>{state.year=e.target.value;render();});
+  $('#vramSel').addEventListener('change',e=>{state.vram=e.target.value;render();});
+  $('#procSel').addEventListener('change',e=>{state.proc=e.target.value;render();});
+  $('#sortSel').addEventListener('change',e=>{state.sort=e.target.value;render();});
+  $('#lowRisk').addEventListener('change',e=>{state.low=e.target.checked;render();});
+  $('#resetBtn').addEventListener('click',()=>{
+    state={q:'',brand:'ALL',cat:'全部型号',year:'all',vram:'all',proc:'all',low:false,sort:'ladder'};
+    $('#q').value='';$('#catSel').value='全部型号';$('#yearSel').value='all';$('#vramSel').value='all';$('#procSel').value='all';$('#sortSel').value='ladder';$('#lowRisk').checked=false;
+    document.querySelectorAll('#brandChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.brand==='ALL'));
+    render();
+  });
+  document.addEventListener('click',e=>{
+    const add=e.target.closest('[data-cmp]');
+    if(add){e.stopPropagation();toggleCmp(+add.dataset.cmp);return;}
+    const rival=e.target.closest('[data-rival]');
+    if(rival){openDetail(+rival.dataset.rival);return;}
+    const card=e.target.closest('.card[data-i]');
+    if(card){openDetail(+card.dataset.i);return;}
+  });
+  $('#overlay').addEventListener('click',closeDetail);
+  $('#cmpGo').addEventListener('click',openCompare);
+  $('#cmpClear').addEventListener('click',()=>{cmp=[];updateCmpBar();render();});
+  $('#cmpOverlay').addEventListener('click',e=>{if(e.target.id==='cmpOverlay')$('#cmpOverlay').classList.remove('show');});
+  $('#exportBtn').addEventListener('click',exportCSV);
+  $('#modeSwitch').addEventListener('click',e=>{
+    const b=e.target.closest('[data-mode]');if(!b)return;
+    switchMode(b.getAttribute('data-mode'));
+  });
+  $('#resSwitch').addEventListener('click',e=>{
+    const b=e.target.closest('[data-res]');if(!b)return;
+    switchRes(b.getAttribute('data-res'));
+  });
+  $('#themeBtn').addEventListener('click',()=>{
+    const light=document.body.classList.toggle('light');
+    $('#themeBtn').textContent=light?'◐ 硬核模式':'◐ 蓝图模式';
+    try{localStorage.setItem('gpuLadderTheme',light?'light':'hardwire');}catch(err){}
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){
+      if($('#cmpOverlay').classList.contains('show'))$('#cmpOverlay').classList.remove('show');
+      else closeDetail();
+      return;
+    }
+    const tag=(e.target&&e.target.tagName||'').toLowerCase();
+    if(tag==='input'||tag==='select'||tag==='textarea')return;
+    if(e.key==='/'){e.preventDefault();$('#q').focus();}
+    else if(e.key==='c'||e.key==='C'){cmp=[];updateCmpBar();render();}
+    else if(e.key==='e'||e.key==='E'){exportCSV();}
+    else if(e.key==='t'||e.key==='T'){$('#themeBtn').click();}
+    else if(e.key==='m'||e.key==='M'){switchMode(perfMode==='rt'?'raster':'rt');}
+    else if(e.key==='r'||e.key==='R'){const k=RES_ORDER.indexOf(resMode);switchRes(RES_ORDER[(k+1)%4]);}
+    else if(e.key==='1'){switchRes('fhd');}
+    else if(e.key==='2'){switchRes('qhd');}
+    else if(e.key==='3'){switchRes('uhd');}
+    else if(e.key==='4'){switchRes('fuhd');}
+  });
+  try{
+    if(localStorage.getItem('gpuLadderTheme')==='light'){
+      document.body.classList.add('light');
+      $('#themeBtn').textContent='◐ 硬核模式';
+    }
+  }catch(err){}
+}
+/* ============ v2.7 视觉增强逻辑 ============ */
+function tmBlock(head,unit,segs){
+  const total=segs.reduce((s,x)=>s+x.n,0)||1;
+  const bar=segs.map(x=>'<i style="width:'+(x.n/total*100).toFixed(2)+'%;background:'+x.c+';color:'+x.c+'" title="'+esc(x.k)+' '+x.n+'"></i>').join('');
+  const lg=segs.map(x=>'<span><i style="background:'+x.c+'"></i>'+esc(x.k)+' <b>'+x.n+'</b></span>').join('');
+  return '<div class="tm"><div class="tm-head"><span>'+esc(head)+'</span><b>'+total+' '+esc(unit)+'</b></div>'
+    +'<div class="tm-bar">'+bar+'</div><div class="tm-legend">'+lg+'</div></div>';
+}
+function renderTelemetry(){
+  const el=document.getElementById('telemetry');
+  if(!el)return;
+  const cnt=k=>DATA.filter(g=>g.b===k).length;
+  const era=n=>DATA.filter(g=>{if(n===0)return g.y<=2016;if(n===1)return g.y>=2017&&g.y<=2019;if(n===2)return g.y>=2020&&g.y<=2022;return g.y>=2023;}).length;
+  const rk=k=>DATA.filter(g=>risk(g.m).k===k).length;
+  el.innerHTML=
+    tmBlock('VENDOR // 品牌分布','款',[
+      {k:'NVIDIA',n:cnt('NVIDIA'),c:'var(--nv)'},
+      {k:'AMD',n:cnt('AMD'),c:'var(--amd)'},
+      {k:'Intel',n:cnt('Intel'),c:'var(--intel)'},
+      {k:'国产/其他',n:cnt('其他'),c:'var(--other)'}
+    ])
+    +tmBlock('ERA // 发布年代分布','款',[
+      {k:'14–16',n:era(0),c:'#007a5c'},
+      {k:'17–19',n:era(1),c:'#00a884'},
+      {k:'20–22',n:era(2),c:'#00c8ff'},
+      {k:'23–26',n:era(3),c:'#b98cff'}
+    ])
+    +tmBlock('MINING_RISK // 矿卡风险分布','款',[
+      {k:'极高',n:rk(5),c:'var(--risk5)'},
+      {k:'高',n:rk(4),c:'var(--risk4)'},
+      {k:'中',n:rk(3),c:'var(--risk3)'},
+      {k:'低',n:rk(2),c:'var(--risk2)'},
+      {k:'极低',n:rk(1),c:'var(--risk1)'}
+    ])
+    +tmBlock('PROCESS // 制程节点分布','款',[
+      {k:'≤4nm',n:DATA.filter(g=>procSeg(g)===0).length,c:'#b98cff'},
+      {k:'5–7nm',n:DATA.filter(g=>procSeg(g)===1).length,c:'#00c8ff'},
+      {k:'8–12nm',n:DATA.filter(g=>procSeg(g)===2).length,c:'#00e5a0'},
+      {k:'14–16nm',n:DATA.filter(g=>procSeg(g)===3).length,c:'#ffb000'},
+      {k:'≥20nm/未公开',n:DATA.filter(g=>procSeg(g)===4).length,c:'#ff7a1a'}
+    ]);
+}
+function renderTierNav(){
+  const nav=document.getElementById('tierNav');
+  if(!nav)return;
+  nav.innerHTML=TIERS.map(t=>'<button type="button" data-tier="'+t.lv+'" title="'+esc(t.lv+' '+t.nm)+'">'+t.lv+'</button>').join('');
+}
+function onVisualScroll(){
+  const doc=document.documentElement||{};
+  const max=(doc.scrollHeight||0)-(window.innerHeight||0);
+  const y=window.scrollY||window.pageYOffset||0;
+  const bar=document.getElementById('scrollProgress');
+  if(bar&&bar.style)bar.style.width=(max>0?Math.min(100,Math.max(0,y/max*100)):0)+'%';
+  const secs=document.querySelectorAll('.tier[data-tier]')||[];
+  let cur='';
+  for(let k=0;k<secs.length;k++){
+    const r=secs[k].getBoundingClientRect?secs[k].getBoundingClientRect():null;
+    if(r&&r.top<=190)cur=secs[k].getAttribute('data-tier');
+  }
+  (document.querySelectorAll('.tier-nav button')||[]).forEach(b=>b.classList.toggle('on',b.getAttribute('data-tier')===cur));
+}
+function initVisual(){
+  renderTelemetry();
+  renderTierNav();
+  onVisualScroll();
+  if(window.addEventListener){
+    window.addEventListener('scroll',onVisualScroll,{passive:true});
+    window.addEventListener('resize',onVisualScroll);
+  }
+  document.addEventListener('click',e=>{
+    if(!e.target||!e.target.closest)return;
+    const nb=e.target.closest('.tier-nav button');
+    if(nb){
+      const sec=document.querySelector('.tier[data-tier="'+nb.getAttribute('data-tier')+'"]');
+      if(sec&&sec.scrollIntoView)sec.scrollIntoView({behavior:'smooth',block:'start'});
+      return;
+    }
+    const li=e.target.closest('.checklist li');
+    if(li)li.classList.toggle('done');
+  });
+  if(window.MutationObserver){
+    const ladder=document.getElementById('ladder');
+    if(ladder)new window.MutationObserver(onVisualScroll).observe(ladder,{childList:true});
+  }
+}
+
+/* ============ v2.8 性能模式：光栅基准 / RT + DLSS·FSR ============ */
+const PERF_MODES={
+  raster:{name:'光栅基准',short:'RASTER'},
+  rt:{name:'RT + DLSS/FSR',short:'RT+UPSCALE'}
+};
+let perfMode='raster';
+/* 归一化常数：RTX 3060 光栅 100 × Ampere 光追系数 1.00 × DLSS2 增益 1.55 = 155 → 换算回 100 */
+const MODE_K=100/155;
+
+function techProfile(g){
+  const tag=((g.a||'')+' '+(g.s||'')+' '+(g.c||'')+' '+(g.n||'')).toLowerCase();
+  const tx=g.t||[];
+  if(tx.indexOf('无显示输出')>=0||tx.indexOf('纯矿卡')>=0)
+    return{rtLabel:'不适用（无显示输出 / 专用矿卡）',up:'不适用',fg:'不适用',gen:0,rtCap:0.30,upCap:1.10};
+  if(g.b==='其他')
+    return{rtLabel:'无硬件光追单元',up:'无商用超分 / 帧生成',fg:'不支持',gen:0,rtCap:0.20,upCap:1.10};
+  if(g.b==='NVIDIA'){
+    if(tag.indexOf('blackwell')>=0)
+      return{rtLabel:'RT Core 第 4 代',up:'DLSS 4 / 5 多帧生成 + 超分',fg:'支持（多帧生成）',gen:4,rtCap:1.55,upCap:2.60};
+    if(tag.indexOf('ada')>=0)
+      return{rtLabel:'RT Core 第 3 代',up:'DLSS 3 帧生成 + DLSS 2 超分',fg:'支持',gen:3,rtCap:1.35,upCap:2.10};
+    if(tag.indexOf('ampere')>=0)
+      return{rtLabel:'RT Core 第 2 代',up:'DLSS 2 超分（无帧生成）',fg:'不支持',gen:2,rtCap:1.00,upCap:1.55};
+    if(tag.indexOf('turing')>=0&&tag.indexOf('gtx 16')<0)
+      return{rtLabel:'RT Core 第 1 代',up:'DLSS 2 超分（无帧生成）',fg:'不支持',gen:1,rtCap:0.85,upCap:1.45};
+    return{rtLabel:'无硬件光追单元',up:'FSR 1/2 兼容（无 Tensor Core）',fg:'不支持',gen:0,rtCap:0.35,upCap:1.25};
+  }
+  if(g.b==='AMD'){
+    if(tag.indexOf('rdna 4')>=0)
+      return{rtLabel:'RT 加速器 第 3 代',up:'FSR 4（FP8 硬件加速）+ 帧生成',fg:'支持',gen:3,rtCap:1.05,upCap:2.00};
+    if(tag.indexOf('rdna 3')>=0)
+      return{rtLabel:'RT 加速器 第 2 代',up:'FSR 3 超分 + 帧生成',fg:'游戏支持时可用',gen:2,rtCap:0.75,upCap:1.85};
+    if(tag.indexOf('rdna 2')>=0)
+      return{rtLabel:'RT 加速器 第 1 代',up:'FSR 3 超分 + 帧生成',fg:'游戏支持时可用',gen:1,rtCap:0.65,upCap:1.75};
+    if(tag.indexOf('rdna 1')>=0)
+      return{rtLabel:'无硬件光追单元',up:'FSR 2/3 超分',fg:'不支持',gen:0,rtCap:0.35,upCap:1.45};
+    return{rtLabel:'无硬件光追单元',up:'FSR 1/2 兼容',fg:'不支持',gen:0,rtCap:0.30,upCap:1.30};
+  }
+  if(g.b==='Intel'){
+    if(tag.indexOf('xe3')>=0||tag.indexOf('xe2')>=0)
+      return{rtLabel:'RT Unit 第 2 代',up:'XeSS 2 帧生成 + FSR 3',fg:'支持',gen:2,rtCap:1.00,upCap:1.85};
+    if(tag.indexOf('xe-hpg')>=0)
+      return{rtLabel:'RT Unit 第 1 代',up:'XeSS 超分 + FSR 3',fg:'游戏支持时可用',gen:1,rtCap:0.80,upCap:1.70};
+    return{rtLabel:'无硬件光追单元',up:'XeSS / FSR 兼容',fg:'不支持',gen:0,rtCap:0.30,upCap:1.20};
+  }
+  return{rtLabel:'无硬件光追单元',up:'不适用',fg:'不支持',gen:0,rtCap:0.25,upCap:1.10};
+}
+function modeRaw(g){
+  if(g.p==null)return null;
+  const t=techProfile(g);
+  return Math.max(1,Math.round(g.p*t.rtCap*t.upCap*MODE_K));
+}
+let _modeMaxCache=null;
+function modeMax(){
+  if(_modeMaxCache==null){let mx=1;DATA.forEach(g=>{const v=modeRaw(g);if(v!=null&&v>mx)mx=v;});_modeMaxCache=mx;}
+  return _modeMaxCache;
+}
+/* ============ v2.9 分辨率画质模式 ============ */
+const RES={
+  fhd:{short:'1080P',name:'1080p / FHD',px:'1920×1080',mp:'2.07',ratio:1,vram:4,bw:0,color:'#00e5a0'},
+  qhd:{short:'2K',name:'2K / QHD',px:'2560×1440',mp:'3.69',ratio:1.78,vram:6,bw:250,color:'#00c8ff'},
+  uhd:{short:'4K',name:'4K / UHD',px:'3840×2160',mp:'8.29',ratio:4,vram:10,bw:450,color:'#ffb000'},
+  fuhd:{short:'8K',name:'8K / FUHD',px:'7680×4320',mp:'33.18',ratio:16,vram:20,bw:900,color:'#ff4d9d'}
+};
+const RES_ORDER=['fhd','qhd','uhd','fuhd'];
+const RES_ALIAS={'1080p':'fhd','fhd':'fhd','2k':'qhd','qhd':'qhd','1440p':'qhd','4k':'uhd','uhd':'uhd','2160p':'uhd','8k':'fuhd','fuhd':'fuhd','4320p':'fuhd'};
+let resMode='fhd';
+
+/* 原始衰减值：帧率随像素量按幂律下降；超分降低内部渲染分辨率，衰减更缓 */
+function rawAt(g,pm,res){
+  const base=(pm==='rt')?modeRaw(g):g.p;
+  if(base==null)return null;
+  const R=RES[res]||RES.fhd;
+  const alpha=(pm==='rt')?0.55:0.85;
+  let v=base/Math.pow(R.ratio,alpha);
+  if(g.v!=null&&g.v<R.vram){
+    const deficit=(R.vram-g.v)/R.vram;
+    v*=Math.max(0.35,1-deficit*((pm==='rt')?0.35:0.55));
+  }
+  if(g.bw!=null&&R.bw>0&&g.bw<R.bw){
+    v*=Math.max(0.45,0.60+0.40*g.bw/R.bw);
+  }
+  return v;
+}
+const _resScaleCache={};
+function resScale(pm,res){
+  const key=pm+'@'+res;
+  if(_resScaleCache[key]==null){
+    let mx=0;DATA.forEach(g=>{const v=rawAt(g,pm,res);if(v!=null&&v>mx)mx=v;});
+    _resScaleCache[key]=mx>0?400/mx:1;
+  }
+  return _resScaleCache[key];
+}
+/* 每个「性能模式 × 分辨率」组合各自归一化到最强卡 = 400，天梯十档恒定均衡 */
+function perfAt(g,pm,res){
+  const v=rawAt(g,pm,res);
+  return v==null?null:Math.max(1,Math.round(v*resScale(pm,res)));
+}
+function perfOf(g){return perfAt(g,perfMode,resMode);}
+function tierScale(){return 1;}
+
+function absAt(g,pm,res){
+  const v=rawAt(g,pm,res);
+  return v==null?null:Math.max(1,Math.round(v*resScale(pm,'fhd')));
+}
+function resBlock(g,pv){
+  const R=RES[resMode],f=absAt(g,perfMode,'fhd'),ab=absAt(g,perfMode,resMode);
+  const curve=RES_ORDER.map(k=>{
+    const r=RES[k],v=absAt(g,perfMode,k);
+    const w=v==null?0:Math.min(100,Math.round(f?v/f*100:0));
+    return '<div class="res-row'+(k===resMode?' on':'')+'"><span class="rk">'+r.short+'</span>'
+      +'<div class="rtrack"><i style="width:'+w+'%;background:'+r.color+'"></i></div>'
+      +'<span class="rv">'+(v==null?'—':v)+(v!=null&&f?' <em>'+Math.round(v/f*100)+'%</em>':'')+'</span></div>';
+  }).join('');
+  const vOK=g.v==null?'未公开':(g.v>=R.vram?'达标 '+g.v+'GB':'不足 '+g.v+'GB / 建议 '+R.vram+'GB');
+  const bOK=(g.bw==null||R.bw===0)?'—':(g.bw>=R.bw?'达标 '+g.bw+'GB/s':'偏低 '+g.bw+'GB/s / 建议 '+R.bw+'GB/s');
+  return '<div class="dblock"><h3>RESOLUTION PROFILE</h3>'
+    +'<div class="res-curve-hint">ABSOLUTE_FPS_INDEX // 以 1080p 同模式最强卡 = 400 为基准</div>'
+    +'<div class="res-curve">'+curve+'</div>'
+    +'<div class="spec-grid">'
+    +specRow('当前输出',esc(R.name)+' · '+R.px)
+    +specRow('像素量',R.mp+' MPixel（1080p 的 '+R.ratio+'×）')
+    +specRow('显存评估',esc(vOK))+specRow('带宽评估',esc(bOK))
+    +specRow('衰减系数',perfMode==='rt'?'α 0.55（超分）':'α 0.85（原生）')
+    +specRow('当前组合分档指数',pv==null?'不可比':'<b>'+pv+'</b>')
+    +specRow('当前组合绝对指数',ab==null?'不可比':'<b>'+ab+'</b>')
+    +specRow('相对1080p帧率',ab&&f?Math.round(ab/f*100)+'%':'—')
+    +'</div>'
+    +'<div class="note-box"><b>推算口径：</b>帧率随像素量按幂律衰减（原生光栅 α=0.85；开启超分后内部渲染分辨率下降，α=0.55），再按该卡显存容量与带宽是否满足该分辨率建议值施加折减。上方曲线与「绝对指数」是<b>未归一化</b>的帧率衰减，用于观察分辨率带来的实际下降；天梯卡片显示的是「分档指数」，每个「性能模式 × 分辨率」组合各自归一化到该组合最强卡 = 400，以保证十档天梯在任何组合下都均衡。此为估算而非实测帧率；8K 实际还受显示接口、DSC、游戏优化与 CPU 瓶颈影响。</div>'
+  +'</div>';
+}
+function modeNote(){
+  const R=RES[resMode];
+  return '当前组合：'+PERF_MODES[perfMode].name+' @ '+R.name+'（'+R.px+'，'+R.mp+' MPixel）。'
+    +(perfMode==='rt'
+      ?'已计入硬件光追、超分与帧生成；超分降低内部渲染分辨率，因此高分辨率衰减较缓。'
+      :'原生光栅渲染，帧率按像素量幂律衰减，显存与带宽不足会额外折减。')
+    +'指数按该组合最强卡 = 400 归一化，仅用于分档排序，非实测帧率。';
+}
+function techBlock(g,pv){
+  const tp=techProfile(g),rtv=modeRaw(g);
+  const dl=(g.p!=null&&rtv!=null)?Math.round((rtv/g.p-1)*100):null;
+  const dTxt=dl==null?'—':(dl>=0?'+':'')+dl+'%';
+  return '<div class="dblock"><h3>RT + UPSCALING PROFILE</h3>'
+    +'<div class="spec-grid">'
+    +specRow('当前模式指数',pv==null?'不可比':'<b>'+pv+'</b>')
+    +specRow('光栅基准指数',g.p==null?'不可比':String(g.p))
+    +specRow('RT+超分指数@1080p',rtv==null?'不可比':'<b>'+rtv+'</b>')
+    +specRow('相对光栅变化',dTxt)
+    +specRow('硬件光追',esc(tp.rtLabel))
+    +specRow('超分 / 帧生成',esc(tp.up))
+    +specRow('帧生成',esc(tp.fg))
+    +'</div>'
+    +'<div class="note-box"><b>推算口径：</b>RT 模式指数 = 光栅基准 × 硬件光追效率系数 × 超分/帧生成增益，再按 RTX 3060 = 100 归一化。系数按架构代际（Turing / Ampere / Ada / Blackwell、RDNA 2 / 3 / 4、Xe-HPG / Xe2）与该代可用的 DLSS、FSR、XeSS 技术栈分级给出。这是<b>面向分档排序的估算</b>，不是实测帧率：实际表现受游戏是否支持、画质档位、分辨率、驱动版本与帧生成延迟影响极大；无硬件光追单元的老卡会被大幅折减。</div>'
+  +'</div>';
+}
+function updateModeUI(){
+  const isRT=perfMode==='rt',R=RES[resMode];
+  document.body.classList.toggle('mode-rt',isRT);
+  RES_ORDER.forEach(k=>document.body.classList.toggle('res-'+k,k===resMode));
+  (document.querySelectorAll('#modeSwitch button')||[]).forEach(b=>b.classList.toggle('on',b.getAttribute('data-mode')===perfMode));
+  (document.querySelectorAll('#resSwitch button')||[]).forEach(b=>b.classList.toggle('on',b.getAttribute('data-res')===resMode));
+  const d=document.getElementById('modeDesc');
+  if(d)d.textContent=PERF_MODES[perfMode].name+' @ '+R.short+' · '+(isRT?'光追 + 超分/帧生成':'原生光栅')+' · 归一化分档 · 非实测';
+  const sm=document.getElementById('sysMode');
+  if(sm)sm.textContent='MODE '+(isRT?'RT+UPSCALE':'RASTER');
+  const sr=document.getElementById('sysRes');
+  if(sr)sr.textContent='RES '+R.short;
+}
+function switchMode(m){
+  perfMode=(m==='rt')?'rt':'raster';
+  updateModeUI();render();
+  try{localStorage.setItem('gpuPerfMode',perfMode);}catch(err){}
+}
+function switchRes(r){
+  resMode=RES[r]?r:'fhd';
+  updateModeUI();render();
+  try{localStorage.setItem('gpuResMode',resMode);}catch(err){}
+}
+function initMode(){
+  let m='raster',r='fhd';
+  try{m=localStorage.getItem('gpuPerfMode')||'raster';r=localStorage.getItem('gpuResMode')||'fhd';}catch(err){}
+  const um=(location.search||'').match(/[?&]mode=([^&]+)/);
+  const ur=(location.search||'').match(/[?&]res=([^&]+)/);
+  if(um)m=decodeURIComponent(um[1]);
+  if(ur)r=decodeURIComponent(ur[1]).toLowerCase();
+  perfMode=(m==='rt')?'rt':'raster';
+  resMode=RES_ALIAS[r]||'fhd';
+  updateModeUI();render();
+}
+
+/* ============ v3.0 制程工艺数据库 ============ */
+const FAB_CN={TSMC:'台积电 TSMC',Samsung:'三星 Samsung',GF:'格芯 GlobalFoundries',Intel:'英特尔 Intel',Unknown:'未公开'};
+/* 核心代号 → [晶体管数(十亿), 核心面积(mm²)]；仅收录公开资料明确的量产核心 */
+const DIE_TABLE={
+  'GB202':[92.2,750],'GB203':[45.6,378],
+  'AD102':[76.3,608.5],'AD103':[45.9,378.6],'AD104':[35.8,294.5],'AD106':[22.9,190],'AD107':[18.9,156],
+  'GA100':[54.2,826],'GA102':[28.3,628.4],'GA104':[17.4,392.5],'GA106':[12.0,276.4],'GA107':[8.7,200],
+  'TU102':[18.6,754],'TU104':[13.6,545],'TU106':[10.8,445],'TU116':[6.6,284],'TU117':[4.7,200],
+  'GV100':[21.1,815],
+  'GP100':[15.3,610],'GP102':[12.0,471],'GP104':[7.2,314],'GP106':[4.4,200],'GP107':[3.3,132],'GP108':[1.8,74],
+  'GM200':[8.0,601],'GM204':[5.2,398],'GM206':[2.94,227],'GM107':[1.87,148],
+  'GK110':[7.1,561],'GK104':[3.54,294],'GK208':[1.02,87],'GF108':[0.585,116],
+  'Navi 48':[53.9,350],'Navi 31':[57.7,529],'Navi 32':[28.1,346],'Navi 33':[13.3,204],
+  'Navi 21':[26.8,520],'Navi 22':[17.2,335],'Navi 23':[11.06,237],'Navi 24':[5.4,107],
+  'Navi 10':[10.3,251],'Navi 14':[6.4,158],
+  'Vega 20':[13.23,331],'Vega 10':[12.5,495],'Arcturus':[25.6,750],
+  'Ellesmere':[5.7,232],'Baffin':[3.0,123],'Lexa':[2.2,101],
+  'Fiji':[8.9,596],'Hawaii':[6.2,438],'Tonga':[5.0,359],'Antigua':[5.0,359],'Grenada':[6.2,438],
+  'Trinidad':[2.8,212],'Tobago':[1.55,125],'Oland':[1.04,77],'Caicos':[0.37,67],
+  'ACM-G10':[21.7,406],'ACM-G11':[7.2,157],
+  'DG1':[1.4,92]
+};
+const PROC_STEPS=[
+  {k:'40nm',nm:40},{k:'28nm',nm:28},{k:'16nm',nm:16},{k:'14nm',nm:14},{k:'12nm',nm:12},
+  {k:'10nm',nm:10},{k:'8nm',nm:8},{k:'7nm',nm:7},{k:'6nm',nm:6},{k:'5nm',nm:5},{k:'4nm',nm:4}
+];
+const PROC_CLASS=[
+  {max:4,t:'EUV FinFET · 4nm 级',d:'台积电 4N / N4P 属 5nm 家族改良节点，多层 EUV 曝光，能效与频率较 7nm 明显提升；RTX 40 / 50 与 RX 9000 系列使用。'},
+  {max:6,t:'EUV FinFET · 5/6nm 级',d:'EUV 规模导入，晶体管密度大幅提高。AMD RDNA 3 采用 5nm GCD + 6nm MCD 的 chiplet 设计，Intel Battlemage 亦为台积电 N5/N6 级。'},
+  {max:8,t:'FinFET · 7/8nm 级',d:'7nm 世代：台积电 N7（A100、RDNA 1/2、Radeon VII）与三星 8N（GeForce RTX 30 消费卡，实为 10nm 级改良）并存，同名「7/8nm」实际密度差异不小。'},
+  {max:12,t:'FinFET · 10/12nm 级',d:'台积电 12nm FFN 为 16nm 改良节点，Turing / Volta 使用；Intel 10nm SuperFin 用于 DG1。'},
+  {max:16,t:'第一代 FinFET · 14/16nm',d:'首代量产 FinFET：台积电 16FF+（Pascal 大核心）、三星 14LPP（GP107/108）、格芯 14LPP（Polaris / Vega）。相较 28nm 是能效跃迁。'},
+  {max:28,t:'平面 HKMG · 28nm',d:'末代平面大节点，Maxwell / Kepler / GCN 1–3 长期使用，生命周期极长、马甲与 OEM 型号极多。'},
+  {max:40,t:'平面 CMOS · 40nm',d:'早期 40nm 平面工艺，Fermi 与 TeraScale 老核心，仅见于亮机卡与 OEM 马甲。'},
+  {max:999,t:'未公开 / 其他',d:'官方未公开制程信息，或为第三方汇总的待核实型号。'}
+];
+function procClass(nm){
+  if(nm==null)return PROC_CLASS[PROC_CLASS.length-1];
+  return PROC_CLASS.find(x=>nm<=x.max)||PROC_CLASS[PROC_CLASS.length-1];
+}
+const _procCache=new Map();
+function procInfo(g){
+  if(_procCache.has(g.n))return _procCache.get(g.n);
+  const tag=((g.a||'')+' '+(g.c||'')+' '+(g.s||'')+' '+(g.n||'')).toLowerCase();
+  let fab='Unknown',node='未公开',short='—',nm=null;
+  if(g.b==='NVIDIA'){
+    if(tag.indexOf('blackwell')>=0){fab='TSMC';node='TSMC 4N（定制 5nm 级）';short='4N';nm=4;}
+    else if(tag.indexOf('ada')>=0){fab='TSMC';node='TSMC 4N（定制 5nm 级）';short='4N';nm=4;}
+    else if(tag.indexOf('ampere')>=0){
+      if(tag.indexOf('ga100')>=0){fab='TSMC';node='TSMC N7（7nm）';short='N7';nm=7;}
+      else{fab='Samsung';node='Samsung 8N（10nm 级改良）';short='8N';nm=8;}
+    }
+    else if(tag.indexOf('turing')>=0){fab='TSMC';node='TSMC 12nm FFN';short='12nm';nm=12;}
+    else if(tag.indexOf('volta')>=0){fab='TSMC';node='TSMC 12nm FFN';short='12nm';nm=12;}
+    else if(tag.indexOf('pascal')>=0){
+      if(tag.indexOf('gp107')>=0||tag.indexOf('gp108')>=0){fab='Samsung';node='Samsung 14LPP（14nm FinFET）';short='14LPP';nm=14;}
+      else{fab='TSMC';node='TSMC 16FF+（16nm FinFET）';short='16FF+';nm=16;}
+    }
+    else if(tag.indexOf('maxwell')>=0){fab='TSMC';node='TSMC 28nm HPM';short='28nm';nm=28;}
+    else if(tag.indexOf('kepler')>=0){fab='TSMC';node='TSMC 28nm HPM';short='28nm';nm=28;}
+    else{fab='TSMC';node='TSMC 40nm';short='40nm';nm=40;}
+  }else if(g.b==='AMD'){
+    if(tag.indexOf('rdna 4')>=0){fab='TSMC';node='TSMC N4P（4nm）';short='N4P';nm=4;}
+    else if(tag.indexOf('rdna 3')>=0){fab='TSMC';node='TSMC N5 GCD + N6 MCD（chiplet）';short='N5/N6';nm=5;}
+    else if(tag.indexOf('rdna 2')>=0){
+      if(tag.indexOf('navi 24')>=0){fab='TSMC';node='TSMC N6（6nm）';short='N6';nm=6;}
+      else{fab='TSMC';node='TSMC N7（7nm）';short='N7';nm=7;}
+    }
+    else if(tag.indexOf('rdna 1')>=0){fab='TSMC';node='TSMC N7（7nm）';short='N7';nm=7;}
+    else if(tag.indexOf('cdna')>=0){fab='TSMC';node='TSMC N7（7nm）';short='N7';nm=7;}
+    else if(tag.indexOf('gcn 5')>=0||tag.indexOf('vega')>=0){
+      if(tag.indexOf('vega 20')>=0){fab='TSMC';node='TSMC N7（7nm）';short='N7';nm=7;}
+      else{fab='GF';node='GlobalFoundries 14LPP（14nm FinFET）';short='14LPP';nm=14;}
+    }
+    else if(tag.indexOf('gcn 4')>=0||tag.indexOf('polaris')>=0){fab='GF';node='GlobalFoundries 14LPP（14nm FinFET）';short='14LPP';nm=14;}
+    else if(tag.indexOf('gcn')>=0){fab='TSMC';node='TSMC 28nm HPM';short='28nm';nm=28;}
+    else if(tag.indexOf('terascale')>=0){fab='TSMC';node='TSMC 40nm';short='40nm';nm=40;}
+  }else if(g.b==='Intel'){
+    if(tag.indexOf('xe3')>=0){fab='Unknown';node='未公开（Xe3 待核实）';short='待核实';nm=null;}
+    else if(tag.indexOf('xe2')>=0){fab='TSMC';node='TSMC N5（5nm 级）';short='N5';nm=5;}
+    else if(tag.indexOf('xe-hpg')>=0){fab='TSMC';node='TSMC N6（6nm）';short='N6';nm=6;}
+    else{fab='Intel';node='Intel 10nm SuperFin';short='10SF';nm=10;}
+  }else{
+    if(tag.indexOf('musa')>=0){fab='Unknown';node='12nm（代工厂未公开）';short='12nm';nm=12;}
+    else{fab='Unknown';node='未公开';short='未公开';nm=null;}
+  }
+  const c=procClass(nm);
+  const out={fab,fabCN:FAB_CN[fab],node,short,nm,cls:c.t,desc:c.d};
+  _procCache.set(g.n,out);
+  return out;
+}
+function dieInfo(g){
+  const c=g.c||'';
+  const multi=c.indexOf('2×')>=0?2:1;
+  const key=Object.keys(DIE_TABLE).find(k=>c.indexOf(k)>=0);
+  if(!key)return null;
+  const v=DIE_TABLE[key];
+  return{tr:+(v[0]*multi).toFixed(2),die:Math.round(v[1]*multi),core:key,multi};
+}
+function procTimeline(nm){
+  return '<div class="proc-steps">'+PROC_STEPS.map(s=>
+    '<span class="ps'+(nm!=null&&Math.abs(nm-s.nm)<0.6?' on':'')+'" title="'+s.k+'">'+s.k+'</span>'
+  ).join('')+'</div>';
+}
+function procBlock(g){
+  const p=procInfo(g),d=dieInfo(g);
+  const density=d?(d.tr*1000/d.die).toFixed(1)+' MTr/mm²':'未公开';
+  return '<div class="dblock"><h3>PROCESS / 制程工艺</h3>'
+    +'<div class="spec-grid">'
+    +'<div class="group-title">工艺节点</div>'
+    +specRow('工艺节点','<b>'+esc(p.node)+'</b>')
+    +specRow('晶圆代工',esc(p.fabCN))
+    +specRow('等效节点',p.nm==null?'未公开':'<b>'+p.nm+'nm 级</b>')
+    +specRow('制程类别',esc(p.cls))
+    +'<div class="group-title">芯片规模</div>'
+    +specRow('晶体管数量',d?'<b>'+d.tr+' B</b>（'+(d.tr*10).toFixed(0)+' 亿）':'未公开')
+    +specRow('核心面积',d?'<b>'+d.die+' mm²</b>':'未公开')
+    +specRow('晶体管密度',d?'<b>'+density+'</b>':'未公开')
+    +specRow('核心代号',esc(g.c||'—')+(d?' · '+esc(d.core):''))
+    +'</div>'
+    +procTimeline(p.nm)
+    +'<div class="note-box"><b>制程说明：</b>'+esc(p.desc)
+      +(d?' 晶体管数与核心面积取自公开资料（' +esc(d.core)+(d.multi>1?'，双芯合计':'')+'），非公版或工程样品可能不同。':' 该核心的晶体管数量与面积未收录，显示为「未公开」。')
+      +' 等效节点用于筛选与排序，不代表实际栅极尺寸；同名节点在不同代工厂之间的密度差异较大。</div>'
+  +'</div>';
+}
+
+/* 制程筛选与分布分段 */
+const PROCS=[
+  {v:'all',t:'全部制程',f:()=>true},
+  {v:'p4',t:'≤ 4nm',f:g=>{const n=procInfo(g).nm;return n!=null&&n<=4;}},
+  {v:'p6',t:'≤ 6nm',f:g=>{const n=procInfo(g).nm;return n!=null&&n<=6;}},
+  {v:'p7',t:'≤ 7nm',f:g=>{const n=procInfo(g).nm;return n!=null&&n<=7;}},
+  {v:'p8',t:'≤ 8nm',f:g=>{const n=procInfo(g).nm;return n!=null&&n<=8;}},
+  {v:'p12',t:'≤ 12nm',f:g=>{const n=procInfo(g).nm;return n!=null&&n<=12;}},
+  {v:'p16',t:'≤ 16nm',f:g=>{const n=procInfo(g).nm;return n!=null&&n<=16;}},
+  {v:'legacy',t:'> 16nm / 未公开',f:g=>{const n=procInfo(g).nm;return n==null||n>16;}}
+];
+function procSeg(g){
+  const n=procInfo(g).nm;
+  if(n==null)return 4;
+  if(n<=4)return 0;
+  if(n<=7)return 1;
+  if(n<=12)return 2;
+  if(n<=16)return 3;
+  return 4;
+}
+
+function bootExtras(){
+  initMode();
+  initVisual();
+  tickClock();
+  setInterval(tickClock,1000);
+  const dm=(location.search||'').match(/[?&]gpu=([^&]+)/);
+  if(dm){
+    const q=decodeURIComponent(dm[1].replace(/\+/g,' ')).toLowerCase();
+    const di=DATA.findIndex(g=>g.n.toLowerCase().indexOf(q)>=0);
+    if(di>=0)openDetail(di);
+  }
+  const hint=document.createElement('div');
+  hint.style.cssText='margin-top:12px;padding:8px 12px;border:1px dashed var(--line);color:var(--muted);font-size:10px;letter-spacing:.08em';
+  hint.innerHTML='SHORTCUTS // <b style="color:var(--accent)">/</b> 聚焦搜索 &nbsp;·&nbsp; <b style="color:var(--accent)">E</b> 导出 CSV &nbsp;·&nbsp; <b style="color:var(--accent)">C</b> 清空对比 &nbsp;·&nbsp; <b style="color:var(--accent)">T</b> 切换主题 &nbsp;·&nbsp; <b style="color:var(--accent)">ESC</b> 关闭面板 &nbsp;·&nbsp; <b style="color:var(--accent)">?gpu=型号</b> 直达详情 &nbsp;·&nbsp; <b style="color:var(--accent)">M</b> 性能 &nbsp;·&nbsp; <b style="color:var(--accent)">R / 1-4</b> 画质';
+  const f=document.querySelector('footer');
+  if(f)f.appendChild(hint);
+}
+
+initUI();bind();updateCmpBar();render();bootExtras();
+
+
+</script>
+</body>
+</html>
+
+# To get started with Next.js see: https://nextjs.org/docs/getting-started
+#
+name: Deploy Next.js site to Pages
+
+on:
+  # Runs on pushes targeting the default branch
+  push:
+    branches: ["main"]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # Build job
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Detect package manager
+        id: detect-package-manager
+        run: |
+          if [ -f "${{ github.workspace }}/yarn.lock" ]; then
+            echo "manager=yarn" >> $GITHUB_OUTPUT
+            echo "command=install" >> $GITHUB_OUTPUT
+            echo "runner=yarn" >> $GITHUB_OUTPUT
+            exit 0
+          elif [ -f "${{ github.workspace }}/package.json" ]; then
+            echo "manager=npm" >> $GITHUB_OUTPUT
+            echo "command=ci" >> $GITHUB_OUTPUT
+            echo "runner=npx --no-install" >> $GITHUB_OUTPUT
+            exit 0
+          else
+            echo "Unable to determine package manager"
+            exit 1
+          fi
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: ${{ steps.detect-package-manager.outputs.manager }}
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          # Automatically inject basePath in your Next.js configuration file and disable
+          # server side image optimization (https://nextjs.org/docs/api-reference/next/image#unoptimized).
+          #
+          # You may remove this line if you want to manage the configuration yourself.
+          static_site_generator: next
+      - name: Restore cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .next/cache
+          # Generate a new cache whenever packages or source files change.
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json', '**/yarn.lock') }}-${{ hashFiles('**.[jt]s', '**.[jt]sx') }}
+          # If source files changed but packages didn't, rebuild from a prior cache.
+          restore-keys: |
+            ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json', '**/yarn.lock') }}-
+      - name: Install dependencies
+        run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
+      - name: Build with Next.js
+        run: ${{ steps.detect-package-manager.outputs.runner }} next build
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./out
+
+  # Deployment job
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
